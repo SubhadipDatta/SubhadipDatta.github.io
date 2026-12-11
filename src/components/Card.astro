@@ -1,0 +1,60 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  tags?: string[];
+  link?: string;
+  linkLabel?: string;
+  badge?: string;
+  badgeType?: 'primary' | 'accent' | 'slate';
+  featured?: boolean;
+}
+const { title, description, image, imageAlt, tags = [], link, linkLabel, badge, badgeType = 'primary', featured } = Astro.props;
+---
+
+<article class={`card ${featured ? 'ring-2 ring-primary-200 dark:ring-primary-800' : ''} group ${link ? 'card-interactive' : ''}`}>
+  {image && (
+    <div class="relative h-48 overflow-hidden">
+      <img 
+        src={image} 
+        alt={imageAlt || title} 
+        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        loading="lazy"
+      />
+      {badge && (
+        <span class="absolute top-3 left-3 badge badge-{badgeType}">
+          {badge}
+        </span>
+      )}
+    </div>
+  )}
+  
+  <div class="p-6">
+    <h3 class="text-xl font-semibold text-slate-900 dark:text-slate-50 mb-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+      {title}
+    </h3>
+    
+    {description && (
+      <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4 line-clamp-3">
+        {description}
+      </p>
+    )}
+    
+    {tags.length > 0 && (
+      <div class="flex flex-wrap gap-2 mb-4">
+        {tags.map(tag => (
+          <span class="badge badge-slate">{tag}</span>
+        ))}
+      </div>
+    )}
+    
+    {link && linkLabel && (
+      <a href={link} class="inline-flex items-center gap-1.5 text-sm font-medium text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors group">
+        {linkLabel}
+        <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+    )}
+  </div>
+</article>

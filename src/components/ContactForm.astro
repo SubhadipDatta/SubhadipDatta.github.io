@@ -1,0 +1,76 @@
+---
+interface Props {
+  formspreeId?: string;
+}
+const { formspreeId = 'your-formspree-id' } = Astro.props;
+---
+
+<form action={`https://formspree.io/f/${formspreeId}`} method="POST" class="space-y-6" x-data="{
+  submitting: false,
+  submitted: false,
+  error: null,
+  async handleSubmit(event) {
+    event.preventDefault();
+    this.submitting = true;
+    this.error = null;
+    const formData = new FormData(event.target);
+    try {
+      const response = await fetch(event.target.action, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (response.ok) {
+        this.submitted = true;
+        event.target.reset();
+      } else {
+        this.error = 'Something went wrong. Please try again.';
+      }
+    } catch {
+      this.error = 'Network error. Please check your connection.';
+    } finally {
+      this.submitting = false;
+    }
+  }
+}">
+  <!-- Honeypot -->
+  <input type="checkbox" name="_gotcha" style="display: none" tabindex="-1" autocomplete="off" />
+  
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div>
+      <label for="name" class="label">Name</label>
+      <input type="text" id="name" name="name" class="input" placeholder="Your name" required />
+    </div>
+    <div>
+      <label for="email" class="label">Email</label>
+      <input type="email" id="email" name="email" class="input" placeholder="your@email.com" required />
+    </div>
+  </div>
+  
+  <div>
+    <label for="subject" class="label">Subject</label>
+    <select id="subject" name="subject" class="input" required>
+      <option value="">Select a topic</option>
+      <option value="research-collaboration">Research Collaboration</option>
+      <option value="consulting">Consulting / Project Inquiry</option>
+      <option value="training">Training & Mentorship</option>
+      <option value="speaking">Speaking / Workshop</option>
+      <option value="other">Other</option>
+    </select>
+  </div>
+  
+  <div>
+    <label for="message" class="label">Message</label>
+    <textarea id="message" name="message" rows="5" class="input" placeholder="Tell me about your project, research idea, or how I can help..." required></textarea>
+  </div>
+  
+  <div x-show="error" class="p-4 rounded-xl bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm" role="alert" x-transition>
+    <span x-text="error"></span>
+  </div>
+  
+  <div x-show="submitted" class="p-4 rounded-xl bg-accent-50 dark:bg-accent-900/30 border border-accent-200 dark:border-accent-800 text-accent-700 dark:text-accent-300 text-sm" role="status" x-transition>
+    Thank you! Your message has been sent. I'll get back to you soon.
+  </div>
+  
+  <button type="submit" class="btn-primary w-full sm:w-auto" :disabled="submitting || submitted" x-text="submitting ? 'Sending...' : (submitted ? 'Sent!' : 'Send Message')"></button>
+</form>

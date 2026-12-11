@@ -1,0 +1,123 @@
+{
+  "overview": "6+ years in Google Earth Engine, LULC Classification, Land Surface Temperature, SAR Analysis & Geospatial AI. Delivering accurate, publication-ready outputs for environmental, urban planning & academic projects.",
+  "services": [
+    {
+      "title": "Google Earth Engine Scripting",
+      "description": "Custom GEE scripts for large-scale geospatial analysis, time-series processing, and cloud-native workflows.",
+      "icon": "code",
+      "tags": ["GEE", "JavaScript", "Python", "Big Data"]
+    },
+    {
+      "title": "Urban Heat Island (UHI) Mapping",
+      "description": "High-resolution LST mapping and UHI intensity analysis using Landsat, MODIS, and Sentinel-3 thermal data.",
+      "icon": "thermometer",
+      "tags": ["LST", "Urban Climate", "Thermal RS", "Time Series"]
+    },
+    {
+      "title": "Change Detection & Monitoring",
+      "description": "Multi-temporal change detection for deforestation, urban expansion, agricultural monitoring, and disaster assessment.",
+      "icon": "refresh",
+      "tags": ["Time Series", "Land Cover", "Monitoring", "Automation"]
+    },
+    {
+      "title": "GIS Digitization & Georeferencing",
+      "description": "Cadastral map digitization, 2D/3D building extraction, road network mapping, and legacy map georeferencing.",
+      "icon": "map",
+      "tags": ["Cadastral", "3D Buildings", "Road Networks", "Georeferencing"]
+    },
+    {
+      "title": "LULC Classification with AI",
+      "description": "Deep learning and machine learning based land use/land cover classification using optical and SAR data fusion.",
+      "icon": "cpu",
+      "tags": ["Deep Learning", "LULC", "Data Fusion", "SAR+Optical"]
+    },
+    {
+      "title": "SAR Analysis & InSAR Processing",
+      "description": "Sentinel-1 SAR processing, InSAR deformation monitoring, soil moisture retrieval, and GACOS atmospheric correction.",
+      "icon": "waveform",
+      "tags": ["SAR", "InSAR", "Deformation", "GACOS"]
+    },
+    {
+      "title": "Remote Sensing Training & Capacity Building",
+      "description": "1:1 virtual guidance in GIS, remote sensing, Python/R workflows, Google Earth Engine, WRF basics, and research methods.",
+      "icon": "graduation-cap",
+      "tags": ["Training", "GEE", "Python", "R", "WRF"]
+    },
+    {
+      "title": "Telecom & Infrastructure Route Planning",
+      "description": "Optical fibre route planning (FTTH), nearest service location analysis, and network optimization using GIS.",
+      "icon": "network",
+      "tags": ["Telecom", "FTTH", "Network Planning", "Optimization"]
+    },
+    {
+      "title": "Environmental Consulting & Modelling",
+      "description": "Water budget estimation, water quality monitoring, environmental impact assessment, and climate resilience support.",
+      "icon": "leaf",
+      "tags": ["Water Resources", "EIA", "Climate Resilience", "Modelling"]
+    }
+  ],
+  "engagementModels": [
+    {
+      "title": "Research Collaboration",
+      "description": "For work connected to research articles or academic outputs. Open to collaborations with appropriate authorship or joint research contribution.",
+      "icon": "flask",
+      "suitableFor": ["Academic papers", "Thesis support", "Grant proposals", "Joint publications"]
+    },
+    {
+      "title": "Applied Project Support",
+      "description": "For deliverable-oriented geospatial work \u2014 maps, analysis, models, databases, reports, or technical outputs. Scope, timeline, and professional terms agreed before starting.",
+      "icon": "briefcase",
+      "suitableFor": ["Client projects", "Government tenders", "NGO deliverables", "Commercial mapping"]
+    },
+    {
+      "title": "Training & Mentorship",
+      "description": "1:1 guidance, capacity-building sessions, and structured training arranged as professional engagements.",
+      "icon": "users",
+      "suitableFor": ["Skill development", "Team training", "Research guidance", "Workshop delivery"]
+    },
+    {
+      "title": "Exploratory Discussion (Free)",
+      "description": "Initial exploratory discussions offered at no cost to assess scope, research fit, and technical requirements.",
+      "icon": "message-circle",
+      "suitableFor": ["Project scoping", "Feasibility check", "Approach discussion", "Requirement gathering"]
+    }
+  ],
+  "whyChooseUs": [
+    "Research-grade approach, not generic processing",
+    "High-performance automation & AI/ML methods",
+    "Experience across academia, consultancy, and entrepreneurship",
+    "Open-source geospatial tools & reproducible workflows",
+    "Confidential, remote-friendly collaboration",
+    "4.7/5 client rating on LinkedIn (4 reviews)"
+  ],
+  "faq": [
+    {
+      "question": "What kinds of projects does BhuCognito Solutions support?",
+      "answer": "Projects related to remote sensing, GIS analysis, thematic mapping, AI/ML-based geospatial work, environmental modelling, water systems, urban climate, and infrastructure planning. Both research-oriented and applied commercial projects."
+    },
+    {
+      "question": "Does BhuCognito Solutions work remotely?",
+      "answer": "Yes. Most engagements are handled remotely through email, WhatsApp, online meetings, and shared cloud folders, depending on project needs."
+    },
+    {
+      "question": "How is the collaboration model decided?",
+      "answer": "It depends on the nature of the request. Research-article-oriented work may be considered on an authorship basis where appropriate, while applied deliverables follow professional consulting terms."
+    },
+    {
+      "question": "What should be shared before requesting a proposal?",
+      "answer": "Project objective, study area, available data, expected deliverables, timeline, and any specific technical requirements. This helps assess scope and provide accurate terms."
+    },
+    {
+      "question": "What is the typical turnaround time?",
+      "answer": "Varies by project scope. Small analyses: 1-2 weeks. Medium projects: 1-2 months. Large research collaborations: 3-6+ months. Discussed during exploratory call."
+    }
+  ],
+  "stats": {
+    "rating": 4.7,
+    "reviews": 4,
+    "knowledgeRating": 5.0,
+    "satisfactionRating": 4.8,
+    "communicationRating": 4.5,
+    "timelinessRating": 4.5
+  }
+}

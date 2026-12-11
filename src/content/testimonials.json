@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Dr. Muhammad Shuaib",
+    "role": "PhD (ML, AI, Remote Sensing, Responsible AI, Water Quality)",
+    "service": "Environmental Consulting",
+    "rating": 4.8,
+    "date": "2024-08-10",
+    "text": "He was very good, he had enough knowledge of ML AI and remote sensing, i strongly recommend him"
+  },
+  {
+    "name": "Swati Sharma",
+    "role": "Transportation Planning | Software Development | Data Analytics @ Modern Mobility Partners",
+    "service": "Engineering Design",
+    "rating": 5.0,
+    "date": "2023-03-22",
+    "text": "Subhadip worked with me for various Cadastral Map Digitization projects. He has a very thorough understanding of GIS and project delivery aspects. His outputs were very punctual, accurate and organised. He quickly grasped the project requirements and along with his team delivered the results better than expected. He is definitely gonna be an asset for any team he works in the future!"
+  },
+  {
+    "name": "Denada Limani",
+    "role": "Environmental Engineer | Water & Wastewater Specialist | Pipeline Inspection and Leak Detection Specialist",
+    "service": "Educational Consulting",
+    "rating": 5.0,
+    "date": "2023-02-08",
+    "text": "Its very good. I am very impressed of his knowledges. He is also correct and very much helpful. I can recommend to anyone his help."
+  },
+  {
+    "name": "Sanghati Banerjee",
+    "role": "GIS Technician",
+    "service": "Training",
+    "rating": 4.0,
+    "date": "2023-01-17",
+    "text": "good experience with good knowledge"
+  }
+]

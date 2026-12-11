@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://subhadipdatta.github.io/sitemap-index.xml

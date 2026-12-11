@@ -1,0 +1,23 @@
+[
+  {
+    "degree": "PhD in Climate Change",
+    "institution": "IIT Hyderabad",
+    "duration": "2023 \u2013 Present",
+    "details": "Research Title: Spatio-Temporal Analysis of Heterogeneity in Cooling Ecosystem Services of Urban and Peri-Urban Lentic Systems in Hyderabad Under Anthropogenic Stress",
+    "type": "doctorate"
+  },
+  {
+    "degree": "M.Sc. in Remote Sensing and GIS",
+    "institution": "Vidyasagar University",
+    "duration": "2017 \u2013 2019",
+    "details": "Project: \"Estimation of Soil Moisture from Sentinel-1 SAR Data and Development of Low-Cost Soil Moisture Sensor.\" Supervisor: Dr. Pulakesh Das",
+    "type": "masters"
+  },
+  {
+    "degree": "B.A. in Geography",
+    "institution": "Burdwan University",
+    "duration": "2014 \u2013 2017",
+    "details": "Core focus: Physical Geography, Cartography, Regional Planning",
+    "type": "bachelors"
+  }
+]

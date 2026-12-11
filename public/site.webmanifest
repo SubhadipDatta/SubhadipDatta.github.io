@@ -1,0 +1,16 @@
+{
+  "name": "Subhadip Datta | Urban Climate & Geospatial Researcher",
+  "short_name": "Subhadip Datta",
+  "description": "Climate Change and Geospatial Researcher with 6+ years in Earth Observation, Remote Sensing, GIS, AI/ML, and environmental modeling.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "urban-forests",
+    "title": "Urban Forests Monitoring & Management",
+    "description": "Comprehensive study on remote sensing and GIS applications for monitoring and managing urban forests. Published as a book chapter in Springer's Urban Forestry volume.",
+    "longDescription": "This work explores multi-sensor remote sensing approaches combined with GIS analytics to assess urban forest health, extent, and ecosystem services. The methodology integrates optical and SAR data for robust urban green infrastructure mapping.",
+    "tags": ["Remote Sensing", "GIS", "Urban Planning", "Book Chapter", "Springer"],
+    "image": "/images/works/urban-forests.jpg",
+    "link": "https://link.springer.com/chapter/10.1007/978-981-19-0465-2_12",
+    "linkLabel": "View Publication",
+    "year": 2022,
+    "featured": true,
+    "type": "research"
+  },
+  {
+    "id": "sentinel1-soil-moisture",
+    "title": "Surface Moisture Estimation (Sentinel-1 SAR + ML)",
+    "description": "Machine learning models for estimating surface soil moisture content using Sentinel-1 C-band SAR data. Peer-reviewed publication with 2.5 impact factor.",
+    "longDescription": "Developed and validated multiple ML algorithms (Random Forest, XGBoost, SVM) for soil moisture retrieval from SAR backscatter. The study demonstrates high accuracy across diverse land cover types and seasonal variations.",
+    "tags": ["SAR", "Machine Learning", "Soil Moisture", "Sentinel-1", "Peer Reviewed"],
+    "image": "/images/works/sentinel1-moisture.jpg",
+    "link": "https://doi.org/10.1007/s12524-020-01261-x",
+    "linkLabel": "Read Paper (DOI)",
+    "year": 2022,
+    "featured": true,
+    "type": "research"
+  },
+  {
+    "id": "bihar-water-sector",
+    "title": "Bihar Water Sector Action Plan",
+    "description": "Water budget estimation and projection using ground and remote sensing datasets for the State Specific Action Plan for Water Sector, Bihar.",
+    "longDescription": "As Senior Research Fellow at IIT Patna, contributed to comprehensive water resource assessment integrating satellite-derived precipitation, evapotranspiration, soil moisture, and groundwater data with ground observations for policy-level planning.",
+    "tags": ["Water Resources", "Remote Sensing", "Policy", "IIT Patna", "Government Project"],
+    "image": "/images/works/bihar-water.jpg",
+    "link": "/profile",
+    "linkLabel": "View Profile",
+    "year": 2021,
+    "featured": true,
+    "type": "research"
+  },
+  {
+    "id": "saranda-forest",
+    "title": "Saranda Forest Deforestation Monitoring",
+    "description": "Deforestation monitoring, mining area mapping, and restoration of hand-drawn maps for Saranda Forest Division, Forest Survey of India.",
+    "longDescription": "GIS Intern project utilizing multi-temporal satellite imagery to detect forest cover change, map illegal mining expansion, and digitize legacy cadastral maps for integration into modern GIS databases.",
+    "tags": ["Deforestation", "Mining Impact", "Map Digitization", "FSI", "Conservation"],
+    "image": "/images/works/saranda-forest.jpg",
+    "link": "/profile",
+    "linkLabel": "View Profile",
+    "year": 2019,
+    "featured": false,
+    "type": "project"
+  },
+  {
+    "id": "gait-biomass",
+    "title": "Forest Biomass & Carbon Mapping (GAIT Global)",
+    "description": "Forest biomass estimation and green carbon mapping using multi-sensor optical (MSI) and SAR remote sensing data.",
+    "longDescription": "Operationalized large-area biomass estimation workflows combining Sentinel-2 MSI and ALOS PALSAR data. Developed automated processing chains for periodic carbon stock monitoring supporting REDD+ and national forest inventory programs.",
+    "tags": ["Biomass", "Carbon Mapping", "MSI", "SAR", "REDD+", "GAIT Global"],
+    "image": "/images/works/gait-biomass.jpg",
+    "link": "/profile",
+    "linkLabel": "View Profile",
+    "year": 2023,
+    "featured": false,
+    "type": "project"
+  },
+  {
+    "id": "opensource-tools",
+    "title": "Open-Source Geospatial Tool Suite",
+    "description": "Five open-source tools published on CRAN, PyPI, and QGIS Plugin Repository: SatIOpsT, GInSARCorW, ReadDIM, ExtractTrainData, Path Sorting.",
+    "longDescription": "Authored and maintain a suite of interoperable geospatial tools addressing key workflow gaps: satellite image preprocessing (Python), InSAR atmospheric correction (R), SNAP data import (R), ML training data extraction (R), and network topology correction (QGIS Plugin). Combined 10k+ downloads.",
+    "tags": ["Open Source", "Python", "R", "QGIS", "CRAN", "PyPI", "10k+ Downloads"],
+    "image": "/images/works/opensource-tools.jpg",
+    "link": "https://github.com/SubhadipDatta",
+    "linkLabel": "View on GitHub",
+    "year": 2021,
+    "featured": true,
+    "type": "tools"
+  }
+]

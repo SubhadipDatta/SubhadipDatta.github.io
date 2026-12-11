@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#e0e7ff"/>
+  <text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui" font-size="28" fill="#6366f1" font-weight="600">Saranda Forest</text>
+  <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui" font-size="18" fill="#818cf8">Deforestation Monitoring</text>
+  <text x="50%" y="70%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui" font-size="14" fill="#a5b4fc">Add your project image (800x600)</text>
+</svg>

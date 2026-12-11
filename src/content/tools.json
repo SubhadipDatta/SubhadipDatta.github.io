@@ -1,0 +1,57 @@
+[
+  {
+    "name": "SatIOpsT",
+    "language": "Python",
+    "platform": "Anaconda / PyPI",
+    "version": "0.0.2",
+    "year": 2020,
+    "description": "Satellite Image Operations Toolbox for automated preprocessing, analysis, and visualization of multi-sensor satellite imagery",
+    "url": "https://anaconda.org/SubhadipDatta/satiopst",
+    "tags": ["Python", "Satellite Imagery", "Preprocessing", "Automation"],
+    "badge": "PyPI"
+  },
+  {
+    "name": "GInSARCorW",
+    "language": "R",
+    "platform": "CRAN",
+    "version": "1.15.7",
+    "year": 2020,
+    "description": "GACOS InSAR Correction Workflow for atmospheric correction of InSAR data using Generic Atmospheric Correction Online Service",
+    "url": "https://cran.r-project.org/web/packages/GInSARCorW/",
+    "tags": ["R", "InSAR", "Atmospheric Correction", "GACOS"],
+    "badge": "CRAN"
+  },
+  {
+    "name": "ReadDIM",
+    "language": "R",
+    "platform": "CRAN",
+    "version": "0.2.11",
+    "year": 2020,
+    "description": "Read ESA SNAP Processed Raster Format in R - enables direct import of SNAP-processed data into R workflows",
+    "url": "https://cran.r-project.org/web/packages/ReadDIM/",
+    "tags": ["R", "ESA SNAP", "Raster", "Data Import"],
+    "badge": "CRAN"
+  },
+  {
+    "name": "ExtractTrainData",
+    "language": "R",
+    "platform": "CRAN",
+    "version": "9.1.6",
+    "year": 2020,
+    "description": "Extract values from raster datasets for training machine learning models - streamlines sample extraction workflows",
+    "url": "https://cran.r-project.org/web/packages/ExtractTrainData/",
+    "tags": ["R", "Machine Learning", "Raster", "Training Data"],
+    "badge": "CRAN"
+  },
+  {
+    "name": "Path Sorting",
+    "language": "Python / QGIS",
+    "platform": "QGIS Plugin Repository",
+    "version": "0.3",
+    "year": 2021,
+    "description": "Change line direction if its end point intersects with a point in another point layer - topological network correction tool",
+    "url": "https://plugins.qgis.org/plugins/path_sorting/",
+    "tags": ["QGIS", "Network Analysis", "Topology", "Python"],
+    "badge": "QGIS Plugin"
+  }
+]

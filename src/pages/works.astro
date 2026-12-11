@@ -1,0 +1,24 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+const works = await import('../content/works.json');
+---
+
+<PageLayout 
+  title="Works Showcase | Subhadip Datta"
+  description="Selected projects showcasing research, applied geospatial work, and open-source tools in remote sensing, GIS, AI/ML, and environmental modelling."
+  hero={{
+    title: "Works Showcase",
+    subtitle: "Research projects, applied geospatial work, and open-source tools",
+    ctaPrimary: { label: "View Profile", href: "/profile" },
+    ctaSecondary: { label: "Services", href: "/services" }
+  }}
+>
+  <Section>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {works.default.map(w => (
+        <ProjectCard {...w} />
+      ))}
+    </div>
+  </Section>
+</PageLayout>

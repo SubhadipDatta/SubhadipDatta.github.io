@@ -1,0 +1,67 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { getCollection } from 'astro:content';
+import { CATEGORIES } from '../../utils/constants.ts';
+const posts = (await getCollection('blog')).filter(p => !p.data.draft).sort((a, b) => new Date(b.data.pubDate).valueOf() - new Date(a.data.pubDate).valueOf());
+---
+
+<PageLayout 
+  title="Blog & Tutorials | Subhadip Datta"
+  description="Tutorials, insights from research, achievements, and hands-on experience with geospatial and environmental tools."
+  hero={{
+    title: "Blog & Tutorials",
+    subtitle: "Practical tutorials, research insights, and technical guides",
+  }}
+>
+  <Section>
+    <div class="max-w-6xl mx-auto">
+      <!-- Category Filter -->
+      <div class="mb-8 flex flex-wrap gap-2" x-data="{ selected: [] }" role="group" aria-label="Filter posts by category">
+        <button 
+          @click="selected = []" 
+          :class="selected.length === 0 ? 'badge badge-primary' : 'badge badge-slate'"
+          class="transition-colors"
+        >All</button>
+        {CATEGORIES.map(cat => (
+          <button 
+            @click="selected.includes('{cat}') ? selected = selected.filter(c => c !== '{cat}') : selected.push('{cat}')" 
+            :class="selected.includes('{cat}') ? 'badge badge-primary' : 'badge badge-slate'"
+            class="transition-colors"
+          >{cat}</button>
+        ))}
+      </div>
+      
+      <!-- Posts Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" x-data="{ posts: {JSON.stringify(posts.map(p => ({ slug: p.slug, ...p.data })))} }">
+        <template x-for="post in posts" :key="post.slug">
+          <div 
+            x-show="selected.length === 0 || selected.some(c => post.categories.includes(c))" 
+            x-transition:enter="transition-opacity duration-300"
+            x-transition:leave="transition-opacity duration-300"
+          >
+            <BlogCard 
+              title={post.title}
+              description={post.description}
+              pubDate={post.pubDate}
+              author={post.author}
+              categories={post.categories}
+              tags={post.tags}
+              readTime={post.readTime}
+              coverImage={post.coverImage}
+              coverAlt={post.coverAlt}
+              slug={post.slug}
+              draft={post.draft}
+            />
+          </div>
+        </template>
+      </div>
+      
+      {posts.length === 0 && (
+        <div class="text-center py-12">
+          <p class="text-slate-500 dark:text-slate-400">No posts found. Check back soon!</p>
+        </div>
+      )}
+    </div>
+  </Section>
+</PageLayout>

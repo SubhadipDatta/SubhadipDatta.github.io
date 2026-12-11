@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Estimation of Surface Moisture Content using Sentinel-1 C-band SAR Data Through Machine Learning Models",
+    "authors": "Subhadip Datta, Pulakesh Das, Dipanwita Dutta, Rakesh Kr Giri",
+    "venue": "Journal of the Indian Society of Remote Sensing",
+    "year": 2022,
+    "doi": "10.1007/s12524-020-01261-x",
+    "impactFactor": 2.5,
+    "type": "journal",
+    "tags": ["SAR", "Machine Learning", "Soil Moisture", "Sentinel-1"]
+  },
+  {
+    "title": "Remote sensing and GIS applications for monitoring and managing urban forests",
+    "authors": "Subhadip Datta, Pradeep Kumar Dash",
+    "venue": "In: Urban Forestry - Recent Advances and Applications (Book Chapter)",
+    "year": 2022,
+    "editors": "A. Mahato, G. Patil, S. Upadhyay",
+    "publisher": "Springer",
+    "type": "book-chapter",
+    "tags": ["Urban Forestry", "Remote Sensing", "GIS", "Environmental Management"]
+  }
+]

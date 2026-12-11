@@ -1,0 +1,174 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Section from '../components/Section.astro';
+import Card from '../components/Card.astro';
+import Testimonial from '../components/Testimonial.astro';
+const experience = await import('../content/experience.json');
+const education = await import('../content/education.json');
+const publications = await import('../content/publications.json');
+const tools = await import('../content/tools.json');
+const reviewer = await import('../content/reviewer.json');
+const testimonials = await import('../content/testimonials.json');
+---
+
+<PageLayout 
+  title="Profile | Subhadip Datta"
+  description="PhD Scholar at IIT Hyderabad. 6+ years in Remote Sensing, GIS, AI/ML, and environmental modelling. Experience, publications, open-source tools, and testimonials."
+  hero={{
+    title: "Subhadip Datta",
+    subtitle: "PhD Scholar, IIT Hyderabad | Urban Climate & Geospatial Researcher",
+    ctaPrimary: { label: "Download CV", href: "/cv.pdf" },
+    ctaSecondary: { label: "View Works", href: "/works" }
+  }}
+>
+  <!-- Experience -->
+  <Section id="experience">
+    <h2 class="section-title">Experience</h2>
+    <div class="max-w-4xl mx-auto space-y-6">
+      {experience.default.map((exp, i) => (
+        <article class="card p-6 relative" style="animation-delay: {i * 100}ms;">
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-2">
+                <h3 class="text-xl font-semibold text-slate-900 dark:text-slate-50">{exp.role}</h3>
+                <span class="badge badge-primary">{exp.type.charAt(0).toUpperCase() + exp.type.slice(1)}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-4 text-sm text-slate-500 dark:text-slate-400 mb-3">
+                <span>{exp.organization}</span>
+                <span>\u2022</span>
+                <span>{exp.location}</span>
+                <span>\u2022</span>
+                <time>{exp.duration}</time>
+              </div>
+              <ul class="space-y-2">
+                {exp.highlights.map(h => (
+                  <li class="flex items-start gap-2 text-slate-600 dark:text-slate-400">
+                    <svg class="w-5 h-5 text-primary-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </Section>
+  
+  <!-- Education -->
+  <Section id="education" class="bg-slate-50 dark:bg-slate-900/50">
+    <h2 class="section-title">Education</h2>
+    <div class="max-w-3xl mx-auto space-y-6">
+      {education.default.map((edu, i) => (
+        <article class="card p-6">
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+            <div>
+              <h3 class="text-xl font-semibold text-slate-900 dark:text-slate-50 mb-1">{edu.degree}</h3>
+              <p class="text-primary-600 dark:text-primary-400 font-medium mb-1">{edu.institution}</p>
+              <p class="text-slate-500 dark:text-slate-400 text-sm">{edu.details}</p>
+            </div>
+            <div class="text-right md:text-left">
+              <span class="badge badge-accent">{edu.type.charAt(0).toUpperCase() + edu.type.slice(1)}</span>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">{edu.duration}</p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </Section>
+  
+  <!-- Publications -->
+  <Section id="publications">
+    <h2 class="section-title">Publications</h2>
+    <div class="max-w-4xl mx-auto space-y-6">
+      {publications.default.map(pub => (
+        <article class="card p-6">
+          <div class="flex flex-col md:flex-row gap-4">
+            <div class="flex-1">
+              <h3 class="text-lg font-semibold text-slate-900 dark:text-slate-50 mb-1">{pub.title}</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mb-2">{pub.authors}</p>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mb-2"><em>{pub.venue}</em>{pub.editors ? `, Eds. ${pub.editors}` : ''}{pub.publisher ? `, ${pub.publisher}` : ''} ({pub.year})</p>
+              {pub.doi && (
+                <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sm text-primary-600 dark:text-primary-400 hover:underline">
+                  DOI: {pub.doi}
+                </a>
+              )}
+              {pub.impactFactor && (
+                <span class="ml-4 text-sm text-slate-500 dark:text-slate-400">Impact Factor: {pub.impactFactor} ({pub.year})</span>
+              )}
+              <div class="flex flex-wrap gap-1.5 mt-3">
+                {pub.tags.map(tag => <span class="badge badge-primary">{tag}</span>)}
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </Section>
+  
+  <!-- Open-Source Tools -->
+  <Section id="tools" class="bg-slate-50 dark:bg-slate-900/50">
+    <h2 class="section-title">Open-Source Tools & Packages</h2>
+    <p class="section-subtitle mb-8">Published on CRAN, PyPI, and QGIS Plugin Repository</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+      {tools.default.map(tool => (
+        <article class="card p-6">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center text-primary-600 dark:text-primary-400">
+              {tool.badge === 'PyPI' && <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M14.6 16.6c-.7 1.6-2.1 2.5-3.5 2.5-1.9 0-3.2-1.2-3.6-2.8-.1 1.3-.9 2.3-2.1 2.9l1.8 1.4c1.2-.5 2.7-.8 4.3-.8 2.4 0 4 1.4 4 3.3 0 1.1-.6 1.9-1.4 2.2-.4.1-1.1.2-1.6.3v.5c.4 0 .9-.2 1.4-.2.6 0 1.1.1 1.5.3.5.2.8.7.8 1.2 0 .6-.4 1-.8 1.3-.4.2-.9.4-1.4.6v.4c.5-.1 1-.1 1.5-.1 1.5 0 2.7.8 3.3 2.1.3.6.5 1.3.5 2.1 0 1.4-.9 2.2-2.1 2.6l-1.6 1.1c.5.3 1.2.5 1.9.5 1.4 0 2.5-.9 2.9-2.1 0 0 0-.1 0-.2 0-2.4-2.3-3.9-5-3.9-1.6 0-2.8.6-3.6 1.5-.5.6-.7 1.4-.7 2.2 0 .8.1 1.5.4 2 .2.4.6.8 1.1.8 1.2 0 .6-.4 1-.9 1.3-.6.3-1.3.4-2 .4-1.2 0-2.1-.6-2.6-1.7l-1.7-1.1c-.5.3-1.1.5-1.7.5-1.3 0-2.3-.9-2.7-2.1-.1-.6.1-1.3.5-1.8.4-.5 1.1-.8 1.8-.8.7 0 1.3.3 1.6.8.3.5.4 1.2.4 2 0 1.8-1.2 3.1-3.2 3.1-.7 0-1.4-.2-1.9-.6l-.4-.2v-.6zm-1.3-2.5c-.3 0-.7-.1-.9-.3l-1.6 1.4c.2.2.5.4.9.5.8 0 1.4-.7 1.4-1.5 0-.7-.6-1.3-1.4-1.3-.5 0-.9.2-1.2.5l1.4-1.2zm-4.8 1.8c.7-.6 1.6-.9 2.8-.9 1.2 0 2.1.4 2.7 1.2.6.8.9 1.8.9 3.1 0 1.8-.9 2.9-2.5 3.2l1.6 1.2c.7-.2 1.6-.4 2.4-.4 2.5 0 4.4 1.6 4.4 4.3 0 1.8-1 2.9-2.4 3.3-.7.2-1.4.4-2.1.6v.5c.7-.1 1.4-.2 2-.2 2.5 0 4.2-1.6 4.2-4.4 0-1.5-.7-2.6-1.7-3.3-.7-.4-1.6-.6-2.4-.6-.9 0-1.7.2-2.4.7l-1.7-1.2c.4-.3.8-.7 1-1.2.3-.7.4-1.5.4-2.5 0-2.2-1.7-3.5-3.9-3.5-2.1 0-3.6 1.3-3.9 3.4l-1.8-1.1c.4-1.1 1.4-2 2.9-2.3zm-6.1-5.3L4.7 19h2l2.2-4.5h.1c0 .8 0 1.5.2 2.2.2.7.7 1.2 1.4 1.2.7 0 1.3-.5 1.3-1.3v-.5h2.2l-.4-2h-2.9c-.5 0-.9-.2-1.2-.5-.4-.4-.6-.9-.6-1.5 0-.7.3-1.3.8-1.6.6-.4 1.2-.7 2-.7 1.6 0 2.8 1 2.8 3.3v4.5h2V7.6h-2.2l-2.3 5h-.1v-5h-2.2zm11.4 6.8c0-1.8-1.1-2.9-2.7-2.9-1.4 0-2.5.8-2.8 2h-2c.3-1.5 1.4-2.5 3.1-2.5 2 0 3.3 1.6 3.3 3.8v.3h2v-.3c0-2.7-1.9-4.2-4.4-4.2-2.5 0-4.3 1.8-4.3 4.3 0 1.1.4 2.1 1.1 2.8h2c-.4-1.1-1.3-2-2.7-2-1.8 0-3.1 1.5-3.1 3.5 0 2.4 1.7 3.8 4 3.8 2.2 0 3.8-1.3 4.2-3.2h-2v-.3c0 1.7-1.2 2.9-3.4 2.9-2.2 0-3.8-1.9-3.8-4.3 0-1.1-.5-2.1-1.2-2.8h2zm1.7-8.5c0 .3-.1.5-.2.7l-2.3 1.9c.1-.2.3-.4.5-.5.6-.2 1.2-.3 1.7-.3.7 0 1.3.3 1.7.8.4.5.6 1.1.6 1.8 0 1-.6 1.6-1.6 1.6-.9 0-1.6-.6-1.8-1.5h-2c.2 1.2.9 2.1 2.1 2.1 1.2 0 2.1-.8 2.4-2h2v.3c-.8 2-2.7 3.3-5.2 3.3-2.8 0-4.9-1.7-5.4-4h-2v.3c0 2.5 1.7 4.2 4.3 4.2 2.6 0 4.5-1.9 4.8-4.2h2v-.3c-.5-1.9-2.5-3.5-5.1-3.5-2.5 0-4.3 1.6-4.6 3.6l-2-1.6c.5-.9 1.5-1.7 2.9-1.7 2.1 0 3.5 1.4 3.6 3.4v.3h2V7.6h-2v.3z"/></svg>}
+              {tool.badge === 'CRAN' && <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><text x="2" y="18" font-size="16" font-weight="bold">R</text></svg>}
+              {tool.badge === 'QGIS Plugin' && <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>}
+            </div>
+            <div>
+              <h4 class="font-semibold text-slate-900 dark:text-slate-50">{tool.name}</h4>
+              <span class="badge badge-{tool.badge === 'PyPI' ? 'primary' : tool.badge === 'CRAN' ? 'accent' : 'slate'}">{tool.badge}</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mb-3">{tool.description}</p>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            {tool.tags.map(tag => <span class="badge badge-slate">{tag}</span>)}
+          </div>
+          <a href={tool.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sm font-medium text-primary-600 dark:text-primary-400 hover:underline">
+            View Package
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </article>
+      ))}
+    </div>
+  </Section>
+  
+  <!-- Reviewer Roles -->
+  <Section id="reviewer">
+    <h2 class="section-title">Non-Editorial Journal Roles</h2>
+    <p class="section-subtitle mb-8">Reviewer for peer-reviewed journals</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+      {reviewer.default.map(r => (
+        <article class="card p-6 text-center">
+          <h3 class="font-semibold text-slate-900 dark:text-slate-50 mb-1">{r.journal}</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-1">{r.publisher}</p>
+          <p class="text-xs text-slate-400 dark:text-slate-500 mb-2">Impact Factor: {r.impactFactor}</p>
+          <p class="text-xs text-slate-400 dark:text-slate-500">{r.year}</p>
+        </article>
+      ))}
+    </div>
+  </Section>
+  
+  <!-- Testimonials -->
+  <Section id="testimonials" class="bg-slate-50 dark:bg-slate-900/50">
+    <h2 class="section-title">LinkedIn Testimonials</h2>
+    <p class="section-subtitle mb-8">4.7/5 overall rating from 4 reviews</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+      {testimonials.default.map(t => (
+        <Testimonial {...t} />
+      ))}
+    </div>
+  </Section>
+  
+  <!-- Download CV -->
+  <Section class="text-center">
+    <a href="/cv.pdf" class="btn-primary inline-flex items-center gap-2" download>
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+      Download CV (PDF)
+    </a>
+  </Section>
+</PageLayout>

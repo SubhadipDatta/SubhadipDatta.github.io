@@ -1,0 +1,62 @@
+[
+  {
+    "role": "GIS Engineer",
+    "organization": "GAIT Global",
+    "duration": "Apr 2023 \u2013 Dec 2023",
+    "location": "Remote",
+    "highlights": [
+      "Forest biomass estimation using MSI and SAR data",
+      "Green carbon mapping using remote sensing technologies",
+      "Large-scale geospatial data processing and analysis"
+    ],
+    "type": "full-time"
+  },
+  {
+    "role": "GIS Consultant",
+    "organization": "Freelance / Self-Employed",
+    "duration": "Dec 2022 \u2013 Mar 2023",
+    "location": "Remote",
+    "highlights": [
+      "Cadastral map digitization, 2D and 3D building extraction from satellite imagery",
+      "Road network digitization and spatial analysis",
+      "Online GIS training and capacity building"
+    ],
+    "type": "freelance"
+  },
+  {
+    "role": "Founder & Director",
+    "organization": "GeoEspacio Tech",
+    "duration": "Oct 2020 \u2013 Nov 2022",
+    "location": "India",
+    "highlights": [
+      "GIS business development, R&D, project & team management",
+      "Delivered geospatial solutions for urban planning, environment, and agriculture sectors",
+      "Built client relationships across government and private sectors"
+    ],
+    "type": "entrepreneurship"
+  },
+  {
+    "role": "Senior Research Fellow (Contractual)",
+    "organization": "IIT Patna",
+    "duration": "Dec 2020 \u2013 Jul 2022",
+    "location": "Patna, India",
+    "highlights": [
+      "State Specific Action Plan for Water Sector - Bihar",
+      "Water budget estimation and projection using ground and remote sensing datasets",
+      "Water quality monitoring and assessment"
+    ],
+    "type": "research"
+  },
+  {
+    "role": "GIS Intern",
+    "organization": "Saranda Forest Division (FSI)",
+    "duration": "Aug 2019 \u2013 Oct 2019",
+    "location": "Jharkhand, India",
+    "highlights": [
+      "Deforestation monitoring over Saranda Forest using satellite imagery",
+      "Mining divergent area mapping and impact assessment",
+      "Restoration and digitization of hand-drawn forest maps"
+    ],
+    "type": "internship"
+  }
+]

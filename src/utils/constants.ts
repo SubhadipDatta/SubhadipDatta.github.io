@@ -1,0 +1,40 @@
+export const SITE = {
+  name: 'Subhadip Datta',
+  title: 'Urban Climate & Geospatial Researcher',
+  description: 'Climate Change and Geospatial Researcher with 6+ years in Earth Observation, Remote Sensing, GIS, AI/ML, and environmental modeling. PhD scholar at IIT Hyderabad. Open-source contributor (CRAN, PyPI, QGIS). Author of peer-reviewed publications.',
+  url: 'https://subhadipdatta.github.io',
+  ogImage: '/images/og-image.jpg',
+  email: 'mr.subhadip.work@gmail.com',
+  location: 'Hyderabad, India',
+  availability: 'Remote / Open to collaborations'
+};
+
+export const SOCIAL = {
+  github: 'https://github.com/SubhadipDatta',
+  linkedin: 'https://www.linkedin.com/in/subhadip-datta',
+  instagram: 'https://www.instagram.com/isubhadipdatta/',
+  twitter: 'https://x.com/isubhadipdatta',
+  facebook: 'https://www.facebook.com/isubhadipdatta/',
+  email: 'mailto:mr.subhadip.work@gmail.com'
+};
+
+export const NAV_ITEMS = [
+  { label: 'Home', href: '/' },
+  { label: 'Profile', href: '/profile' },
+  { label: 'Works', href: '/works' },
+  { label: 'Services', href: '/services' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Contact', href: '/contact' }
+];
+
+export const CATEGORIES = [
+  'Weather and Climate',
+  'Programming',
+  'AI Summary',
+  'Remote Sensing and GIS',
+  'ESG',
+  'Tutorials',
+  'Blog',
+  'Report',
+  'Thoughts'
+];
