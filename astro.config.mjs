@@ -20,5 +20,7 @@ export default defineConfig({
     }
   },
   compressHTML: true,
-  prefetch: true
+  prefetch: true,
+  // Ensure .nojekyll is copied to dist
+  publicDir: './public',
 });
