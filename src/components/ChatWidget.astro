@@ -138,10 +138,12 @@ const { SITE } = await import('../utils/constants.ts');
       let best = null;
       let bestScore = 0;
       for (const intent of intents) {
-        let s = intent.boost(t);
+        let keyHits = 0;
         for (const k of intent.keys) {
-          if (t.includes(k)) s += 1;
+          if (t.includes(k)) keyHits += 1;
         }
+        if (keyHits === 0) continue;
+        const s = keyHits + intent.boost(t);
         if (s > bestScore) {
           bestScore = s;
           best = intent;
