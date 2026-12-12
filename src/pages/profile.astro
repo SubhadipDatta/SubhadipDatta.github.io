@@ -26,7 +26,7 @@ const testimonials = await import('../content/testimonials.json');
     <h2 class="section-title">Experience</h2>
     <div class="max-w-4xl mx-auto space-y-6">
       {experience.default.map((exp, i) => (
-        <article class="card p-6 relative" style="animation-delay: {i * 100}ms;">
+        <article class="card p-6 relative" style={`animation-delay: ${i * 100}ms;`}>
           <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
             <div class="flex-1">
               <div class="flex items-center gap-2 mb-2">
@@ -35,9 +35,9 @@ const testimonials = await import('../content/testimonials.json');
               </div>
               <div class="flex flex-wrap items-center gap-4 text-sm text-slate-500 dark:text-slate-400 mb-3">
                 <span>{exp.organization}</span>
-                <span>\u2022</span>
+                <span>•</span>
                 <span>{exp.location}</span>
-                <span>\u2022</span>
+                <span>•</span>
                 <time>{exp.duration}</time>
               </div>
               <ul class="space-y-2">
@@ -121,7 +121,7 @@ const testimonials = await import('../content/testimonials.json');
             </div>
             <div>
               <h4 class="font-semibold text-slate-900 dark:text-slate-50">{tool.name}</h4>
-              <span class="badge badge-{tool.badge === 'PyPI' ? 'primary' : tool.badge === 'CRAN' ? 'accent' : 'slate'}">{tool.badge}</span>
+              <span class={`badge badge-${tool.badge === 'PyPI' ? 'primary' : tool.badge === 'CRAN' ? 'accent' : 'slate'}`}>{tool.badge}</span>
             </div>
           </div>
           <p class="text-sm text-slate-600 dark:text-slate-400 mb-3">{tool.description}</p>

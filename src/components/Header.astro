@@ -4,7 +4,7 @@ const currentPath = Astro.url.pathname;
 ---
 
 <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 transition-colors">
-  <nav class="container-custom" aria-label="Main navigation">
+  <nav class="container-custom" aria-label="Main navigation" x-data="{ open: false }">
     <div class="flex items-center justify-between h-16 lg:h-20">
       <!-- Logo/Brand -->
       <a href="/" class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-slate-50 hover:opacity-80 transition-opacity no-print" aria-label="Subhadip Datta - Home">
@@ -17,7 +17,7 @@ const currentPath = Astro.url.pathname;
         {NAV_ITEMS.map(item => (
           <a 
             href={item.href} 
-            class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors relative py-2 {currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href)) ? 'text-primary-600 dark:text-primary-400' : ''}"
+            class={`text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors relative py-2 ${currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href)) ? 'text-primary-600 dark:text-primary-400' : ''}`}
             aria-current={currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href)) ? 'page' : undefined}
           >
             {item.label}
@@ -47,18 +47,18 @@ const currentPath = Astro.url.pathname;
         </button>
         
         <!-- Mobile Menu Button -->
-        <button type="button" class="lg:hidden p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle menu" @click="open = !open" x-data="{ open: false }">
-          <svg class="w-6 h-6 block" fill="none" stroke="currentColor" viewBox="0 0 24 24" x-show="!open"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-          <svg class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" x-show="open"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        <button type="button" class="lg:hidden p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle menu" @click="open = !open">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" x-show="!open"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" x-show="open" style="display: none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
     </div>
     
     <!-- Mobile Navigation -->
-    <div class="lg:hidden overflow-hidden transition-all duration-300" x-show="open" x-collapse x-data="{ open: false }">
+    <div class="lg:hidden overflow-hidden transition-all duration-300" x-show="open" style="display: none;">
       <div class="py-4 space-y-2 border-t border-slate-100 dark:border-slate-800">
         {NAV_ITEMS.map(item => (
-          <a href={item.href} class="block px-4 py-2 text-base font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-colors {currentPath === item.href ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20' : ''}" @click="open = false">
+          <a href={item.href} class={`block px-4 py-2 text-base font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-colors ${currentPath === item.href ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20' : ''}`} @click="open = false">
             {item.label}
           </a>
         ))}

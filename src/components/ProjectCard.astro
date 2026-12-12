@@ -31,7 +31,7 @@ const config = typeConfig[type];
       loading="lazy"
     />
     <div class="absolute top-3 left-3 flex gap-2">
-      <span class="badge badge-{config.color}">{config.label}</span>
+      <span class={`badge badge-${config.color}`}>{config.label}</span>
       {featured && <span class="badge badge-amber">Featured</span>}
     </div>
     <div class="absolute bottom-3 right-3">

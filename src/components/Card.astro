@@ -24,7 +24,7 @@ const { title, description, image, imageAlt, tags = [], link, linkLabel, badge, 
         loading="lazy"
       />
       {badge && (
-        <span class="absolute top-3 left-3 badge badge-{badgeType}">
+        <span class={`absolute top-3 left-3 badge badge-${badgeType}`}>
           {badge}
         </span>
       )}
