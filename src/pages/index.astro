@@ -99,12 +99,12 @@ const posts = (await getCollection('blog')).filter(p => !p.data.draft).sort((a, 
   
   <!-- Featured Works -->
   <Section id="featured-works">
-    <div class="flex items-center justify-between mb-8">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
       <div>
         <h2 class="section-title">Featured Works</h2>
         <p class="section-subtitle">Selected projects showcasing research, applied geospatial work, and open-source tools</p>
       </div>
-      <a href="/works" class="btn-outline">View All Works</a>
+      <a href="/works" class="btn-outline whitespace-nowrap flex-shrink-0 self-start sm:self-auto">View All Works</a>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {works.default.filter(w => w.featured).slice(0, 3).map(w => (
@@ -125,12 +125,12 @@ const posts = (await getCollection('blog')).filter(p => !p.data.draft).sort((a, 
   
   <!-- Latest Blog Posts -->
   <Section id="blog-preview">
-    <div class="flex items-center justify-between mb-8">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
       <div>
         <h2 class="section-title">Latest Insights</h2>
         <p class="section-subtitle">Tutorials, research summaries, and technical guides</p>
       </div>
-      <a href="/blog" class="btn-outline">View All Posts</a>
+      <a href="/blog" class="btn-outline whitespace-nowrap flex-shrink-0 self-start sm:self-auto">View All Posts</a>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {posts.slice(0, 3).map(post => (
