@@ -1,5 +1,15 @@
 [
   {
+    "title": "Time Dependent Settlement Analysis of a Coal Mine Overburden Dump of Jharia Coalfield Using C-Band SAR Data",
+    "authors": "Subodh Kumar, Subhadip Datta, Rahul Upadhyay, Kaushik Dey, Khanindra Pathak",
+    "venue": "Mining, Metallurgy & Exploration",
+    "year": 2026,
+    "doi": "10.1007/s42461-026-01776-w",
+    "publisher": "Springer",
+    "type": "journal",
+    "tags": ["C-Band SAR", "InSAR", "Settlement Analysis", "Jharia Coalfield"]
+  },
+  {
     "title": "Estimation of Surface Moisture Content using Sentinel-1 C-band SAR Data Through Machine Learning Models",
     "authors": "Subhadip Datta, Pulakesh Das, Dipanwita Dutta, Rakesh Kr Giri",
     "venue": "Journal of the Indian Society of Remote Sensing",
