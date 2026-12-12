@@ -18,26 +18,38 @@ const { SITE } = await import('../utils/constants.ts');
       { label: 'Contact / Proposal', q: 'contact' }
     ],
     replyFor(text) {
-      const t = text.toLowerCase();
+      const t = text.toLowerCase().trim();
+      if (/^(hi|hello|hey|hii|namaste)\b/.test(t)) {
+        return { text: 'Hello! Ask me what Subhadip does, his PhD research, experience, BhuCognito services, open-source tools, or blog tutorials.', link: null };
+      }
       if (t.includes('service') || t.includes('bhucognito') || t.includes('consult') || t.includes('hire') || t.includes('train') || t.includes('proposal')) {
-        return { text: 'BhuCognito Solutions offers Remote Sensing, GIS, Geospatial AI/ML, environmental modelling, and 1:1 training. Initial exploratory discussions are free.', link: { label: 'Explore Services →', href: '/services' } };
+        return { text: 'Through BhuCognito Solutions, Subhadip offers Remote Sensing, GIS, Geospatial AI/ML, environmental modelling, and 1:1 training. Initial exploratory discussions are free.', link: { label: 'Explore Services →', href: '/services' } };
       }
       if (t.includes('cv') || t.includes('resume')) {
         return { text: 'You can view or download Subhadip Datta\\'s latest CV (PDF) directly.', link: { label: 'Download CV (PDF) →', href: '/cv.pdf' } };
       }
-      if (t.includes('tool') || t.includes('package') || t.includes('cran') || t.includes('pypi') || t.includes('qgis') || t.includes('code')) {
-        return { text: 'Subhadip authored 5 open-source packages: GInSARCorW, ReadDIM, ExtractTrainData (CRAN), SatIOpsT (PyPI), and Path Sorting (QGIS Plugin).', link: { label: 'View Works & Tools →', href: '/works' } };
+      if (t.includes('tool') || t.includes('package') || t.includes('cran') || t.includes('pypi') || t.includes('qgis') || t.includes('code') || t.includes('software')) {
+        return { text: 'Subhadip authored 5 open-source geospatial packages: GInSARCorW, ReadDIM, ExtractTrainData (CRAN), SatIOpsT (PyPI), and Path Sorting (QGIS Plugin).', link: { label: 'View Works & Tools →', href: '/works' } };
       }
-      if (t.includes('research') || t.includes('phd') || t.includes('paper') || t.includes('pub') || t.includes('iit')) {
-        return { text: 'Subhadip is a PhD scholar in Climate Change at IIT Hyderabad studying urban cooling ecosystem services, with peer-reviewed papers in Springer & JISRS.', link: { label: 'View Profile & Publications →', href: '/profile#publications' } };
+      if (t.includes('experience') || t.includes('career') || t.includes('geoespacio') || t.includes('gait') || t.includes('patna') || t.includes('fsi')) {
+        return { text: 'Subhadip has 6+ years of experience: currently a PhD Scholar at IIT Hyderabad, previously GIS Engineer at GAIT Global, Founder & Director of GeoEspacio Tech, SRF at IIT Patna, and GIS Intern at Forest Survey of India.', link: { label: 'View Experience →', href: '/profile' } };
       }
-      if (t.includes('blog') || t.includes('wrf') || t.includes('tutorial')) {
-        return { text: 'Check out 19 tutorials and articles on WRF modeling, Google Earth Engine, Python/R GIS, AI, and scientific writing.', link: { label: 'Browse Blog →', href: '/blog' } };
+      if (t.includes('education') || t.includes('degree') || t.includes('msc') || t.includes('vidyasagar') || t.includes('burdwan')) {
+        return { text: 'He is pursuing a PhD in Climate Change at IIT Hyderabad (CGPA 8.96), holds an M.Sc. in Remote Sensing & GIS from Vidyasagar University, and a B.A. in Geography from Burdwan University.', link: { label: 'View Education →', href: '/profile#education' } };
+      }
+      if (t.includes('research') || t.includes('phd') || t.includes('paper') || t.includes('pub') || t.includes('iit') || t.includes('climate') || t.includes('urban') || t.includes('sar') || t.includes('wetland') || t.includes('lentic')) {
+        return { text: 'His PhD at IIT Hyderabad focuses on cooling ecosystem services of urban and peri-urban lentic systems, alongside peer-reviewed publications in Springer & JISRS on SAR, InSAR, and urban forestry.', link: { label: 'View Publications →', href: '/profile#publications' } };
+      }
+      if (t.includes('blog') || t.includes('wrf') || t.includes('tutorial') || t.includes('article') || t.includes('write')) {
+        return { text: 'Browse 19 tutorials and articles covering WRF modeling, Google Earth Engine, Python/R GIS, Geospatial AI, and scientific writing.', link: { label: 'Browse Blog →', href: '/blog' } };
+      }
+      if (t.includes('who') || t.includes('what') || t.includes('subhadip') || t.includes('about') || t.includes('work') || t.includes('do') || t.includes('skill') || t.includes('python') || t.includes('gis')) {
+        return { text: 'Subhadip Datta is an Urban Climate & Geospatial Researcher (PhD Scholar at IIT Hyderabad) with 6+ years in Earth Observation, Remote Sensing, GIS, AI/ML, and environmental modelling. He also builds open-source R/Python/QGIS tools and leads BhuCognito Solutions.', link: { label: 'View Full Profile →', href: '/profile' } };
       }
       if (t.includes('contact') || t.includes('email') || t.includes('reach') || t.includes('message')) {
-        return { text: 'You can reach Subhadip at ${SITE.email} or submit an inquiry on the Contact page.', link: { label: 'Go to Contact Page →', href: '/contact' } };
+        return { text: 'You can send an inquiry directly using the form on the Contact page.', link: { label: 'Go to Contact Page →', href: '/contact' } };
       }
-      return { text: 'Thanks for your question! For project inquiries or collaborations, please reach out via the Contact page or email ${SITE.email}.', link: { label: 'Send a Message →', href: '/contact' } };
+      return { text: 'I\\'m a quick-guide assistant for Subhadip\\'s site—try asking about his background, research, BhuCognito services, open-source tools, blog, or CV, or reach out via the Contact page.', link: { label: 'Go to Contact Page →', href: '/contact' } };
     },
     send(text) {
       const msg = (text || this.input).trim();
