@@ -20,14 +20,18 @@ const posts = (await getCollection('blog')).filter(p => !p.data.draft).sort((a, 
       <!-- Category Filter -->
       <div class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter posts by category">
         <button 
+          type="button"
           @click="selected = []" 
           :class="selected.length === 0 ? 'badge badge-primary' : 'badge badge-slate'"
+          :aria-pressed="selected.length === 0 ? 'true' : 'false'"
           class="transition-colors"
         >All</button>
         {CATEGORIES.map(cat => (
           <button 
+            type="button"
             @click={`selected.includes(${JSON.stringify(cat)}) ? selected = selected.filter(c => c !== ${JSON.stringify(cat)}) : selected.push(${JSON.stringify(cat)})`} 
             :class={`selected.includes(${JSON.stringify(cat)}) ? 'badge badge-primary' : 'badge badge-slate'`}
+            :aria-pressed={`selected.includes(${JSON.stringify(cat)}) ? 'true' : 'false'`}
             class="transition-colors"
           >{cat}</button>
         ))}

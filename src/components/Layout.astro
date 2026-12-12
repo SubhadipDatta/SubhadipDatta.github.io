@@ -9,7 +9,7 @@ interface Props {
 const { title, description, ogImage, canonical, noIndex } = Astro.props;
 const { SITE, SOCIAL } = await import('../utils/constants.ts');
 const canonicalURL = canonical || new URL(Astro.url.pathname, SITE.url).href;
-const pageTitle = `${title} | ${SITE.name}`;
+const pageTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
 const pageDescription = description || SITE.description;
 const pageOGImage = ogImage || SITE.ogImage;
 ---

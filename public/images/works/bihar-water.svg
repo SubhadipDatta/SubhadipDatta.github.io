@@ -1,6 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
-  <rect width="800" height="600" fill="#fef3c7"/>
-  <text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui" font-size="28" fill="#f59e0b" font-weight="600">Bihar Water Sector</text>
-  <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui" font-size="18" fill="#fbbf24">Action Plan</text>
-  <text x="50%" y="70%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui" font-size="14" fill="#fcd34d">Add your project image (800x600)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#F5EFE6"/>
+  <rect x="40" y="40" width="720" height="370" rx="24" fill="#FFFFFF" stroke="#EAE8E1" stroke-width="2"/>
+  <path d="M100 250 C180 210, 260 290, 360 240 C460 190, 560 280, 700 220" stroke="#0F766E" stroke-width="5" stroke-linecap="round"/>
+  <path d="M100 290 C190 255, 270 330, 370 285 C470 240, 570 315, 700 265" stroke="#14B8A6" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.7"/>
+  <path d="M100 330 C200 300, 290 360, 390 325 C490 290, 590 350, 700 310" stroke="#99F6E4" stroke-width="3" stroke-linecap="round"/>
+  <path d="M400 100 C400 100, 445 155, 445 185 A45 45 0 1 1 355 185 C355 155, 400 100, 400 100 Z" fill="#0F766E" fill-opacity="0.18" stroke="#0F766E" stroke-width="3"/>
+  <circle cx="210" cy="145" r="24" fill="#FFF8EA" stroke="#B09785" stroke-width="2"/>
+  <circle cx="590" cy="145" r="24" fill="#FFF8EA" stroke="#B09785" stroke-width="2"/>
 </svg>

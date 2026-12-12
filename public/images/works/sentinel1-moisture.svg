@@ -1,6 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
-  <rect width="800" height="600" fill="#d1fae5"/>
-  <text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui" font-size="28" fill="#10b981" font-weight="600">Sentinel-1 SAR</text>
-  <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui" font-size="18" fill="#34d399">Soil Moisture + ML</text>
-  <text x="50%" y="70%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui" font-size="14" fill="#6ee7b7">Add your project image (800x600)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#FAF8F5"/>
+  <rect x="40" y="40" width="720" height="370" rx="24" fill="#FFF8EA" stroke="#EAE8E1" stroke-width="2"/>
+  <path d="M90 320 Q240 260 400 310 T710 290" stroke="#B09785" stroke-width="2.5"/>
+  <path d="M90 355 Q260 300 420 345 T710 330" stroke="#8C6F5B" stroke-width="2" stroke-opacity="0.6"/>
+  <circle cx="240" cy="145" r="14" fill="#301C0E"/>
+  <rect x="195" y="137" width="32" height="16" rx="3" fill="#0F766E"/>
+  <rect x="253" y="137" width="32" height="16" rx="3" fill="#0F766E"/>
+  <path d="M250 175 A70 70 0 0 1 310 235" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/>
+  <path d="M262 195 A45 45 0 0 1 300 235" stroke="#14B8A6" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="540" cy="180" r="10" fill="#301C0E"/>
+  <circle cx="620" cy="140" r="10" fill="#0F766E"/>
+  <circle cx="635" cy="225" r="10" fill="#8C6F5B"/>
+  <circle cx="510" cy="245" r="10" fill="#0F766E"/>
+  <path d="M540 180 L620 140 L635 225 L510 245 Z M540 180 L635 225 M620 140 L510 245" stroke="#6E523F" stroke-width="2" stroke-opacity="0.5"/>
 </svg>

@@ -1,6 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
-  <rect width="800" height="600" fill="#dbeafe"/>
-  <text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui" font-size="28" fill="#3b82f6" font-weight="600">Urban Forests</text>
-  <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui" font-size="18" fill="#60a5fa">Monitoring & Management</text>
-  <text x="50%" y="70%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui" font-size="14" fill="#93c5fd">Add your project image (800x600)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#FFF8EA"/>
+  <rect x="40" y="40" width="720" height="370" rx="24" fill="#F5EFE6" stroke="#EAE8E1" stroke-width="2"/>
+  <path d="M120 350 C200 280, 280 310, 360 250 C440 190, 540 240, 680 170" stroke="#B09785" stroke-width="2" stroke-dasharray="6 6"/>
+  <circle cx="230" cy="240" r="78" fill="#0F766E" fill-opacity="0.14"/>
+  <circle cx="230" cy="240" r="52" fill="#0F766E" fill-opacity="0.22"/>
+  <path d="M230 165 L230 325 M230 220 L195 195 M230 245 L265 215 M230 270 L200 250" stroke="#115E59" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="420" cy="215" r="95" fill="#14B8A6" fill-opacity="0.14"/>
+  <path d="M420 130 L420 335 M420 190 L375 160 M420 225 L468 190 M420 260 L382 235" stroke="#0F766E" stroke-width="4.5" stroke-linecap="round"/>
+  <rect x="520" y="210" width="160" height="125" rx="12" fill="#301C0E" fill-opacity="0.08" stroke="#8C6F5B" stroke-width="2"/>
+  <rect x="545" y="235" width="32" height="32" rx="4" fill="#301C0E" fill-opacity="0.2"/>
+  <rect x="595" y="235" width="32" height="32" rx="4" fill="#0F766E" fill-opacity="0.3"/>
+  <rect x="545" y="282" width="110" height="10" rx="5" fill="#8C6F5B" fill-opacity="0.4"/>
+  <rect x="545" y="302" width="75" height="10" rx="5" fill="#8C6F5B" fill-opacity="0.25"/>
 </svg>

@@ -2,18 +2,30 @@
 interface Props {
   formspreeId?: string;
 }
-const { formspreeId = 'your-formspree-id' } = Astro.props;
+const { formspreeId = '' } = Astro.props;
+const hasFormspree = Boolean(formspreeId && formspreeId !== 'your-formspree-id');
 ---
 
-<form action={`https://formspree.io/f/${formspreeId}`} method="POST" class="space-y-6" x-data="{
+<form action={hasFormspree ? `https://formspree.io/f/${formspreeId}` : 'mailto:mr.subhadip.work@gmail.com'} method="POST" class="space-y-6" x-data={`{
   submitting: false,
   submitted: false,
   error: null,
+  hasFormspree: ${hasFormspree ? 'true' : 'false'},
   async handleSubmit(event) {
     event.preventDefault();
-    this.submitting = true;
     this.error = null;
     const formData = new FormData(event.target);
+    if (!this.hasFormspree) {
+      const name = formData.get('name') || '';
+      const email = formData.get('email') || '';
+      const subject = formData.get('subject') || 'Website Inquiry';
+      const message = formData.get('message') || '';
+      const body = \`Name: \${name}\nEmail: \${email}\n\n\${message}\`;
+      window.location.href = \`mailto:mr.subhadip.work@gmail.com?subject=\${encodeURIComponent(String(subject))}&body=\${encodeURIComponent(body)}\`;
+      this.submitted = true;
+      return;
+    }
+    this.submitting = true;
     try {
       const response = await fetch(event.target.action, {
         method: 'POST',
@@ -32,7 +44,7 @@ const { formspreeId = 'your-formspree-id' } = Astro.props;
       this.submitting = false;
     }
   }
-}">
+}`} @submit="handleSubmit($event)">
   <!-- Honeypot -->
   <input type="checkbox" name="_gotcha" style="display: none" tabindex="-1" autocomplete="off" />
   

@@ -21,7 +21,16 @@ const testimonials = await import('../data/testimonials.json');
   }}
 >
   <Section>
-    <div class="max-w-5xl mx-auto" x-data="{ tab: 'experience' }">
+    <div
+      class="max-w-5xl mx-auto"
+      x-data="{ tab: 'experience' }"
+      x-init="
+        const h = window.location.hash.replace('#', '');
+        if (h === 'testimonials' || h === 'reviews') tab = 'reviews';
+        else if (h === 'education') tab = 'education';
+        else if (h === 'publications' || h === 'tools') tab = 'publications';
+      "
+    >
       <!-- Compact Profile Summary Bar -->
       <div class="card p-6 mb-8 flex flex-col sm:flex-row items-center gap-6">
         <img
@@ -48,24 +57,28 @@ const testimonials = await import('../data/testimonials.json');
           type="button"
           @click="tab = 'experience'"
           :class="tab === 'experience' ? 'btn-primary' : 'btn-secondary'"
+          :aria-selected="tab === 'experience' ? 'true' : 'false'"
           role="tab"
         >Experience</button>
         <button
           type="button"
           @click="tab = 'education'"
           :class="tab === 'education' ? 'btn-primary' : 'btn-secondary'"
+          :aria-selected="tab === 'education' ? 'true' : 'false'"
           role="tab"
         >Education</button>
         <button
           type="button"
           @click="tab = 'publications'"
           :class="tab === 'publications' ? 'btn-primary' : 'btn-secondary'"
+          :aria-selected="tab === 'publications' ? 'true' : 'false'"
           role="tab"
         >Publications & Tools</button>
         <button
           type="button"
           @click="tab = 'reviews'"
           :class="tab === 'reviews' ? 'btn-primary' : 'btn-secondary'"
+          :aria-selected="tab === 'reviews' ? 'true' : 'false'"
           role="tab"
         >Reviewer & Testimonials</button>
       </div>
@@ -182,7 +195,7 @@ const testimonials = await import('../data/testimonials.json');
           </div>
         </div>
 
-        <div>
+        <div id="testimonials">
           <h3 class="text-xl font-bold text-[#21201E] dark:text-[#F2EDE9] mb-4">LinkedIn Testimonials (4.7/5)</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             {testimonials.default.map(t => (

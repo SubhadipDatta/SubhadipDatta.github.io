@@ -154,13 +154,14 @@
   @apply font-mono text-[0.875em] px-1.5 py-0.5 rounded-md bg-[#EAE8E1]/80 dark:bg-[#2A2520] text-[#301C0E] dark:text-primary-300;
 }
 .blog-prose pre {
-  @apply my-6 p-4 sm:p-5 rounded-xl bg-[#1E1B18] text-[#F2EDE9] overflow-x-auto text-sm leading-relaxed border border-[#2E2924];
+  @apply my-6 p-4 sm:p-5 rounded-xl bg-[#1E1B18] text-[#F2EDE9] overflow-x-auto text-sm leading-relaxed border border-[#2E2924] whitespace-pre;
 }
 .blog-prose pre code {
-  @apply bg-transparent p-0 text-inherit rounded-none text-[0.875rem];
+  @apply bg-transparent p-0 text-inherit rounded-none text-[0.875rem] whitespace-pre;
 }
 .blog-prose table {
-  @apply w-full my-6 border-collapse text-sm overflow-hidden rounded-xl border border-[#EAE8E1] dark:border-[#2E2924] block sm:table overflow-x-auto;
+  @apply w-full max-w-full my-6 border-collapse text-sm rounded-xl border border-[#EAE8E1] dark:border-[#2E2924] block overflow-x-auto;
+  -webkit-overflow-scrolling: touch;
 }
 .blog-prose thead {
   @apply bg-[#FFF8EA] dark:bg-[#24201C];

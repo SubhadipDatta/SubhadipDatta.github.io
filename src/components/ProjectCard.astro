@@ -22,8 +22,8 @@ const typeConfig = {
 const config = typeConfig[type];
 ---
 
-<article class="card group overflow-hidden">
-  <div class="relative h-56 overflow-hidden">
+<article class="card group overflow-hidden h-full flex flex-col">
+  <div class="relative h-48 overflow-hidden flex-shrink-0">
     <img 
       src={image} 
       alt={title} 
@@ -32,30 +32,32 @@ const config = typeConfig[type];
     />
     <div class="absolute top-3 left-3 flex gap-2">
       <span class={`badge badge-${config.color}`}>{config.label}</span>
-      {featured && <span class="badge badge-amber">Featured</span>}
+      {featured && <span class="badge bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">Featured</span>}
     </div>
     <div class="absolute bottom-3 right-3">
-      <span class="badge badge-slate bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm">{year}</span>
+      <span class="badge badge-slate bg-white/90 dark:bg-[#1E1B18]/90 backdrop-blur-sm">{year}</span>
     </div>
   </div>
   
-  <div class="p-6">
-    <h3 class="text-xl font-semibold text-slate-900 dark:text-slate-50 mb-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
-      {title}
-    </h3>
-    
-    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4 line-clamp-2">
-      {description}
-    </p>
-    
-    <div class="flex flex-wrap gap-2 mb-4">
-      {tags.slice(0, 4).map(tag => (
-        <span class="badge badge-slate">{tag}</span>
-      ))}
-      {tags.length > 4 && <span class="badge badge-slate">+{tags.length - 4} more</span>}
+  <div class="p-6 flex-1 flex flex-col justify-between">
+    <div>
+      <h3 class="text-xl font-semibold text-[#21201E] dark:text-[#F2EDE9] mb-2 group-hover:text-accent-700 dark:group-hover:text-accent-400 transition-colors">
+        {title}
+      </h3>
+      
+      <p class="text-[#6B6B6B] dark:text-[#C7B9AE] text-sm leading-relaxed mb-4 line-clamp-2">
+        {description}
+      </p>
+      
+      <div class="flex flex-wrap gap-2 mb-4">
+        {tags.slice(0, 4).map(tag => (
+          <span class="badge badge-slate">{tag}</span>
+        ))}
+        {tags.length > 4 && <span class="badge badge-slate">+{tags.length - 4} more</span>}
+      </div>
     </div>
     
-    <a href={link} class="inline-flex items-center gap-1.5 text-sm font-medium text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors group w-full">
+    <a href={link} class="inline-flex items-center gap-1.5 text-sm font-medium text-accent-700 dark:text-accent-400 hover:underline transition-colors group">
       {linkLabel}
       <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
     </a>

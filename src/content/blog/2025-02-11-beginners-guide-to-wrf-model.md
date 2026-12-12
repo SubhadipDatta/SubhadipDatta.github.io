@@ -16,25 +16,25 @@ If you’re new to the Weather Research and Forecasting (WRF) model and want to 
 
 In the first part of this series, we walk you through the process of installing WRF on a Windows Subsystem for Linux (WSL). This is an essential first step to run WRF simulations on your Windows machine. The blog covers installation prerequisites, setting up Ubuntu on WSL, and configuring the environment for WRF, making sure you're ready to go for the rest of the series.
 
-[Go to the blog...](https://subhadipdatta.wixsite.com/profile/post/step-by-step-guide-installing-wrf-on-windows-subsystem-for-linux-wsl)
+[Go to the blog...](/blog/2025-02-09-part-1-installing-wrf-on-wsl)
 
 ## Part 2 | Configuring namelist.wps for WRF: A Step-by-Step Guide
 
 Once WRF is installed, the next crucial step is configuring the namelist.wps file. This file is used for defining input parameters in the WRF Preprocessing System (WPS) and plays a pivotal role in setting up simulation domains and meteorological data. Part 2 of the guide explains the configuration of the namelist.wps file in detail, including how to customize it based on your specific simulation needs.
 
-[Go to the blog...](https://subhadipdatta.wixsite.com/profile/post/configuring-namelist-wps-for-wrf-a-step-by-step-guide)
+[Go to the blog...](/blog/2025-02-11-part-2-configuring-namelist-wps-for-wrf)
 
 ## Part 3 | Understanding the namelist.input File in WRF: A Complete Guide
 
 The namelist.input file is just as critical for running the WRF model. In this third part of the series, we dive into the configuration of namelist.input, which controls various aspects of the simulation, such as physical parameterizations, time integration settings, and output options. Understanding how to modify this file is key to tailoring your model runs.
 
-[Go to the blog...](https://subhadipdatta.wixsite.com/profile/post/understanding-the-namelist-input-file-in-wrf-a-complete-guide)
+[Go to the blog...](/blog/2025-02-11-part-3-understanding-namelist-input-in-wrf)
 
 ## Part 4 | Preprocessing Input Data using WPS and Running the WRF Model
 
 This part of the series covers the preprocessing of input data using WPS and how to actually run the WRF model. We discuss the WPS stages, including geogrid, ungrib, and metgrid, and provide instructions on running WRF simulations. This part also includes tips on troubleshooting common errors and optimizing your model runs.
 
-[Go to the blog...](https://subhadipdatta.wixsite.com/profile/post/preprocessing-input-data-using-wps-and-running-the-wrf-model)
+[Go to the blog...](/blog/2025-02-11-part-4-preprocessing-input-data-using-wps-and-running-wrf)
 
  
 

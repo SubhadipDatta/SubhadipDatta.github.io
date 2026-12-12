@@ -75,8 +75,8 @@ import { SOCIAL, SITE } from '../utils/constants.ts';
                     {platform === 'facebook' && <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12S0 5.446 0 12.073c0 5.992 3.857 11.028 9.16 11.886v-8.254H7.089V12.073h2.213v3.458h3.271V24h4.639V15.53h2.96l.436-4.174h-3.396v-2.072c0-1.425.427-2.572 2.538-2.572h2.917V12.073z"/></svg>}
                   </div>
                   <div>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">{platform.charAt(0).toUpperCase() + platform.slice(1)}</p>
-                    <p class="font-medium text-slate-900 dark:text-slate-50 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">@{platform === 'twitter' ? 'isubhadipdatta' : platform === 'instagram' ? 'isubhadipdatta' : platform === 'linkedin' ? 'subhadip-datta' : 'SubhadipDatta'}</p>
+                    <p class="text-sm text-[#6B6B6B] dark:text-[#B09785]">{platform.charAt(0).toUpperCase() + platform.slice(1)}</p>
+                    <p class="font-medium text-sm text-[#21201E] dark:text-[#F2EDE9] group-hover:text-accent-700 dark:group-hover:text-accent-400 transition-colors break-words">@{platform === 'twitter' || platform === 'instagram' || platform === 'facebook' ? 'isubhadipdatta' : platform === 'linkedin' ? 'subhadip-datta' : 'SubhadipDatta'}</p>
                   </div>
                 </a>
               ))}
