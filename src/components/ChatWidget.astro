@@ -8,48 +8,154 @@ const { SITE } = await import('../utils/constants.ts');
     open: false,
     input: '',
     messages: [
-      { from: 'bot', text: "Hi! I'm Subhadip's virtual assistant. Ask me about research, BhuCognito services, open-source tools, or how to get in touch.", link: null }
+      { from: 'bot', text: "Hi! I'm Subhadip's portfolio guide. Ask about his latest publication, PhD research, BhuCognito services, open-source tools, blog, or CV.", link: null }
     ],
     quickTopics: [
-      { label: 'BhuCognito Services', q: 'services' },
-      { label: 'Research & PhD', q: 'research' },
-      { label: 'Open-Source Tools', q: 'tools' },
-      { label: 'Download CV', q: 'cv' },
-      { label: 'Contact / Proposal', q: 'contact' }
+      { label: 'Latest Publication', q: 'What is the latest publication?' },
+      { label: 'Recent Research', q: 'Tell me about recent research' },
+      { label: 'BhuCognito Services', q: 'BhuCognito services' },
+      { label: 'Open-Source Tools', q: 'Open-source tools' },
+      { label: 'Download CV', q: 'Download CV' },
+      { label: 'Contact', q: 'How to contact?' }
     ],
     replyFor(text) {
       const t = text.toLowerCase().trim();
-      if (/^(hi|hello|hey|hii|namaste)\b/.test(t)) {
-        return { text: 'Hello! Ask me what Subhadip does, his PhD research, experience, BhuCognito services, open-source tools, or blog tutorials.', link: null };
+      if (/^(hi|hello|hey|hii|namaste|good morning|good evening)\b/.test(t)) {
+        return { text: 'Hello! You can ask me about Subhadip\\'s latest 2026 publication, PhD research at IIT Hyderabad, BhuCognito consulting, CRAN/PyPI/QGIS tools, WRF tutorials, or CV.', link: null };
       }
-      if (t.includes('service') || t.includes('bhucognito') || t.includes('consult') || t.includes('hire') || t.includes('train') || t.includes('proposal')) {
-        return { text: 'Through BhuCognito Solutions, Subhadip offers Remote Sensing, GIS, Geospatial AI/ML, environmental modelling, and 1:1 training. Initial exploratory discussions are free.', link: { label: 'Explore Services →', href: '/services' } };
+
+      const intents = [
+        {
+          score: 0,
+          keys: ['publicat', 'paper', 'journal', 'doi', 'springer', 'jisrs', 'article', 'cite', 'jharia', 'latest', 'newest', 'recent paper'],
+          boost: (s) => (s.includes('latest') || s.includes('recent') || s.includes('2026')) && (s.includes('pub') || s.includes('paper') || s.includes('work')) ? 3 : 0,
+          reply: {
+            text: 'His latest peer-reviewed paper (2026, Mining, Metallurgy & Exploration, Springer) is "Time Dependent Settlement Analysis of a Coal Mine Overburden Dump of Jharia Coalfield Using C-Band SAR Data" (DOI: 10.1007/s42461-026-01776-w). Earlier works cover Sentinel-1 soil moisture (JISRS) and urban forestry (Springer).',
+            link: { label: 'View All Publications →', href: '/profile#publications' }
+          }
+        },
+        {
+          score: 0,
+          keys: ['resear', 'researh', 'phd', 'lentic', 'cooling', 'urban heat', 'uhi', 'wetland', 'iith', 'iit hyderabad', 'thesis', 'topic', 'focus'],
+          boost: (s) => (s.includes('resear') || s.includes('phd')) ? 2 : 0,
+          reply: {
+            text: 'At IIT Hyderabad, his PhD research investigates the spatio-temporal heterogeneity of cooling ecosystem services in urban and peri-urban lentic (water) systems under anthropogenic stressors, combining Earth observation, SAR/optical remote sensing, and geospatial AI.',
+            link: { label: 'Explore Research & Works →', href: '/works' }
+          }
+        },
+        {
+          score: 0,
+          keys: ['service', 'bhucognito', 'consult', 'hire', 'freelanc', 'project', 'pricing', 'cost', 'fee', 'proposal', 'train', 'mentor', 'workshop', 'collaborat'],
+          boost: (s) => (s.includes('bhucognito') || s.includes('service') || s.includes('proposal')) ? 2 : 0,
+          reply: {
+            text: 'Through BhuCognito Solutions, Subhadip supports remote sensing, GIS & spatial analytics, geospatial AI/ML, environmental modelling, and 1:1 training. Initial exploratory discussions are free.',
+            link: { label: 'Explore BhuCognito Services →', href: '/services' }
+          }
+        },
+        {
+          score: 0,
+          keys: ['tool', 'packag', 'cran', 'pypi', 'qgis', 'plugin', 'ginsar', 'readdim', 'extracttrain', 'satiopst', 'path sorting', 'open source', 'open-source', 'github', 'software'],
+          boost: (s) => (s.includes('tool') || s.includes('cran') || s.includes('pypi') || s.includes('qgis')) ? 2 : 0,
+          reply: {
+            text: 'He authored 5 open-source geospatial tools: GInSARCorW, ReadDIM, and ExtractTrainData (R/CRAN), SatIOpsT (Python/PyPI), and Path Sorting (QGIS Plugin) with 10k+ combined downloads.',
+            link: { label: 'View Works & Tools →', href: '/works' }
+          }
+        },
+        {
+          score: 0,
+          keys: ['cv', 'resume', 'biodata', 'pdf', 'download'],
+          boost: () => 2,
+          reply: {
+            text: 'You can view or download Subhadip Datta\\'s latest 2-page CV (PDF) directly.',
+            link: { label: 'Download CV (PDF) →', href: '/cv.pdf' }
+          }
+        },
+        {
+          score: 0,
+          keys: ['experienc', 'career', 'job', 'geoespacio', 'startup', 'gait', 'patna', 'fsi', 'saranda', 'intern', 'worked'],
+          boost: () => 1,
+          reply: {
+            text: 'He has 6+ years of experience: PhD Scholar at IIT Hyderabad (2023–present), GIS Engineer at GAIT Global (2023), Founder & Director at GeoEspacio Tech (2020–2022), Senior Research Fellow at IIT Patna (2020–2022), and GIS Intern at Forest Survey of India (2019).',
+            link: { label: 'View Full Experience →', href: '/profile' }
+          }
+        },
+        {
+          score: 0,
+          keys: ['educat', 'degree', 'msc', 'vidyasagar', 'burdwan', 'cgpa', 'gate', 'qualif', 'study', 'studied'],
+          boost: () => 1,
+          reply: {
+            text: 'Education: PhD in Climate Change at IIT Hyderabad (CGPA 8.96), M.Sc. in Remote Sensing & GIS at Vidyasagar University (CGPA 8.61), and B.A. (Hons) in Geography at Burdwan University. Also qualified GATE 2022 (Geomatics, AIR 272).',
+            link: { label: 'View Education →', href: '/profile#education' }
+          }
+        },
+        {
+          score: 0,
+          keys: ['review', 'testimon', 'rating', 'client', 'feedback', 'linkedin'],
+          boost: () => 1,
+          reply: {
+            text: 'BhuCognito Solutions holds a 4.7/5 overall rating across LinkedIn Services reviews, with strong client feedback on geospatial knowledge, timeliness, and satisfaction.',
+            link: { label: 'Read Testimonials →', href: '/profile#testimonials' }
+          }
+        },
+        {
+          score: 0,
+          keys: ['blog', 'wrf', 'namelist', 'wsl', 'tutorial', 'gee', 'earth engine', 'scientific writing', 'esg', 'carbon', 'post'],
+          boost: () => 1,
+          reply: {
+            text: 'The blog features 19 tutorials and articles—including a 4-part WRF modeling series, Google Earth Engine LST analysis, Python/R geospatial guides, Digital Twins, and Scientific Writing.',
+            link: { label: 'Browse All Blog Posts →', href: '/blog' }
+          }
+        },
+        {
+          score: 0,
+          keys: ['where', 'locat', 'city', 'india', 'hyderabad', 'bengal', 'language', 'speak', 'bengali', 'hindi', 'remote', 'availab'],
+          boost: () => 1,
+          reply: {
+            text: 'Subhadip is based in Hyderabad / West Bengal, India, works remotely worldwide, and speaks English, Bengali, Hindi, and Odia.',
+            link: { label: 'Get in Touch →', href: '/contact' }
+          }
+        },
+        {
+          score: 0,
+          keys: ['who is', 'what does', 'subhadip do', 'about subhadip', 'skill', 'python', 'gis', 'remote sensing', 'ai/ml', 'machine learning'],
+          boost: () => 0,
+          reply: {
+            text: 'Subhadip Datta is an Urban Climate & Geospatial Researcher (PhD Scholar at IIT Hyderabad) with 6+ years in Earth Observation, Remote Sensing, GIS, AI/ML, and environmental modelling. He builds open-source tools and leads BhuCognito Solutions.',
+            link: { label: 'View Full Profile →', href: '/profile' }
+          }
+        },
+        {
+          score: 0,
+          keys: ['contact', 'email', 'reach', 'message', 'whatsapp', 'phone', 'call', 'meet'],
+          boost: () => 1,
+          reply: {
+            text: 'Please use the Contact page form to send a message or request a project proposal.',
+            link: { label: 'Go to Contact Page →', href: '/contact' }
+          }
+        }
+      ];
+
+      let best = null;
+      let bestScore = 0;
+      for (const intent of intents) {
+        let s = intent.boost(t);
+        for (const k of intent.keys) {
+          if (t.includes(k)) s += 1;
+        }
+        if (s > bestScore) {
+          bestScore = s;
+          best = intent;
+        }
       }
-      if (t.includes('cv') || t.includes('resume')) {
-        return { text: 'You can view or download Subhadip Datta\\'s latest CV (PDF) directly.', link: { label: 'Download CV (PDF) →', href: '/cv.pdf' } };
+
+      if (best && bestScore > 0) {
+        return best.reply;
       }
-      if (t.includes('tool') || t.includes('package') || t.includes('cran') || t.includes('pypi') || t.includes('qgis') || t.includes('code') || t.includes('software')) {
-        return { text: 'Subhadip authored 5 open-source geospatial packages: GInSARCorW, ReadDIM, ExtractTrainData (CRAN), SatIOpsT (PyPI), and Path Sorting (QGIS Plugin).', link: { label: 'View Works & Tools →', href: '/works' } };
-      }
-      if (t.includes('experience') || t.includes('career') || t.includes('geoespacio') || t.includes('gait') || t.includes('patna') || t.includes('fsi')) {
-        return { text: 'Subhadip has 6+ years of experience: currently a PhD Scholar at IIT Hyderabad, previously GIS Engineer at GAIT Global, Founder & Director of GeoEspacio Tech, SRF at IIT Patna, and GIS Intern at Forest Survey of India.', link: { label: 'View Experience →', href: '/profile' } };
-      }
-      if (t.includes('education') || t.includes('degree') || t.includes('msc') || t.includes('vidyasagar') || t.includes('burdwan')) {
-        return { text: 'He is pursuing a PhD in Climate Change at IIT Hyderabad (CGPA 8.96), holds an M.Sc. in Remote Sensing & GIS from Vidyasagar University, and a B.A. in Geography from Burdwan University.', link: { label: 'View Education →', href: '/profile#education' } };
-      }
-      if (t.includes('research') || t.includes('phd') || t.includes('paper') || t.includes('pub') || t.includes('iit') || t.includes('climate') || t.includes('urban') || t.includes('sar') || t.includes('wetland') || t.includes('lentic')) {
-        return { text: 'His PhD at IIT Hyderabad focuses on cooling ecosystem services of urban and peri-urban lentic systems, alongside peer-reviewed publications in Springer & JISRS on SAR, InSAR, and urban forestry.', link: { label: 'View Publications →', href: '/profile#publications' } };
-      }
-      if (t.includes('blog') || t.includes('wrf') || t.includes('tutorial') || t.includes('article') || t.includes('write')) {
-        return { text: 'Browse 19 tutorials and articles covering WRF modeling, Google Earth Engine, Python/R GIS, Geospatial AI, and scientific writing.', link: { label: 'Browse Blog →', href: '/blog' } };
-      }
-      if (t.includes('who') || t.includes('what') || t.includes('subhadip') || t.includes('about') || t.includes('work') || t.includes('do') || t.includes('skill') || t.includes('python') || t.includes('gis')) {
-        return { text: 'Subhadip Datta is an Urban Climate & Geospatial Researcher (PhD Scholar at IIT Hyderabad) with 6+ years in Earth Observation, Remote Sensing, GIS, AI/ML, and environmental modelling. He also builds open-source R/Python/QGIS tools and leads BhuCognito Solutions.', link: { label: 'View Full Profile →', href: '/profile' } };
-      }
-      if (t.includes('contact') || t.includes('email') || t.includes('reach') || t.includes('message')) {
-        return { text: 'You can send an inquiry directly using the form on the Contact page.', link: { label: 'Go to Contact Page →', href: '/contact' } };
-      }
-      return { text: 'I\\'m a quick-guide assistant for Subhadip\\'s site—try asking about his background, research, BhuCognito services, open-source tools, blog, or CV, or reach out via the Contact page.', link: { label: 'Go to Contact Page →', href: '/contact' } };
+
+      return {
+        text: 'I don\\'t have a specific answer for that question yet. Please send your query directly through the Contact page and Subhadip will get back to you.',
+        link: { label: 'Go to Contact Page →', href: '/contact' }
+      };
     },
     send(text) {
       const msg = (text || this.input).trim();
@@ -107,10 +213,10 @@ const { SITE } = await import('../utils/constants.ts');
 
       <!-- Quick Topic Pills -->
       <div class="flex flex-wrap gap-1.5 pt-1">
-        <template x-for="topic in quickTopics" :key="topic.q">
+        <template x-for="topic in quickTopics" :key="topic.label">
           <button
             type="button"
-            @click="send(topic.label)"
+            @click="send(topic.q)"
             class="text-[11px] px-2.5 py-1 rounded-full bg-[#FFF8EA] dark:bg-[#24201C] border border-[#EAE8E1] dark:border-[#3A322A] text-[#301C0E] dark:text-primary-300 hover:border-[#B09785] transition-colors"
             x-text="topic.label"
           ></button>
@@ -122,7 +228,7 @@ const { SITE } = await import('../utils/constants.ts');
       <input
         type="text"
         x-model="input"
-        placeholder="Ask about services, CV, tools..."
+        placeholder="Ask about publications, research, CV..."
         class="flex-1 text-xs sm:text-sm px-3 py-2 rounded-xl bg-[#FAF8F5] dark:bg-[#141210] border border-[#EAE8E1] dark:border-[#2E2924] text-[#21201E] dark:text-[#F2EDE9] focus:outline-none focus:ring-1 focus:ring-primary-400"
       />
       <button type="submit" class="btn-primary px-3 py-2 text-xs" aria-label="Send message">Send</button>
