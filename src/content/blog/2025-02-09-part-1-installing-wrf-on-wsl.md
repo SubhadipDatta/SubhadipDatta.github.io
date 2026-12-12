@@ -6,8 +6,6 @@ author: "Subhadip Datta"
 categories: ["Weather and Climate", "Tutorials", "Programming"]
 tags: ["climate change", "WRF", "WSL", "tutorial"]
 readTime: "7 min read"
-coverImage: "/images/blog/wrf-guide/cover.jpg"
-coverAlt: "Part-1 | Step-by-Step Guide: Installing WRF on Windows Subsystem for Linux (WSL)"
 draft: false
 ---
 The Weather Research and Forecasting (WRF) Model is a sophisticated numerical weather prediction system designed for both atmospheric research and operational forecasting applications. Installing and running WRF in a Debian-based WSL (Windows Subsystem for Linux) environment requires careful attention to system requirements to ensure optimal performance.

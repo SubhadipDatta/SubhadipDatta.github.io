@@ -6,8 +6,6 @@ author: "Subhadip Datta"
 categories: ["Weather and Climate", "Programming", "Tutorials"]
 tags: ["climate change", "WRF", "tutorial"]
 readTime: "3 min read"
-coverImage: "/images/blog/wrf-guide/cover.jpg"
-coverAlt: "Part-2 | Configuring namelist.wps for WRF: A Step-by-Step Guide"
 draft: false
 ---
 The **namelist.wps** file is a crucial configuration file in the **Weather Research and Forecasting (WRF) Model's Preprocessing System (WPS)**. It defines parameters for domain setup, geographical data processing, and meteorological data handling. Proper configuration of this file ensures that WRF simulations are accurate and tailored to specific research needs.

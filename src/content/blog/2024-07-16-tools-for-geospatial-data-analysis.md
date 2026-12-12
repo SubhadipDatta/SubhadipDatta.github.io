@@ -6,8 +6,6 @@ author: "Subhadip Datta"
 categories: ["Remote Sensing and GIS", "Programming"]
 tags: ["GIS", "Python", "R", "QGIS"]
 readTime: "4 min read"
-coverImage: "/images/blog/ai-foundation/cover.jpg"
-coverAlt: "Tools for Geospatial Data Analysis"
 draft: false
 ---
 ## Introduction

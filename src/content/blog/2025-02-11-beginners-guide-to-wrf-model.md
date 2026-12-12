@@ -6,8 +6,6 @@ author: "Subhadip Datta"
 categories: ["Weather and Climate", "Programming", "Tutorials"]
 tags: ["climate change", "WRF", "tutorial"]
 readTime: "2 min read"
-coverImage: "/images/blog/wrf-guide/cover.jpg"
-coverAlt: "Beginner's Guide to WRF Model: A Complete Series"
 draft: false
 ---
 If you’re new to the Weather Research and Forecasting (WRF) model and want to get started, you’ve come to the right place! The WRF model is a powerful tool for atmospheric simulation and research, offering insights into weather patterns, climate studies, and air quality. To help you navigate the complexities of setting up and using WRF, I’ve created a step-by-step guide in a series of blogs designed for beginners. Currently, the series includes four parts, and I’ll continue to add new tutorials and updates over time to further guide you through advanced WRF topics and techniques.

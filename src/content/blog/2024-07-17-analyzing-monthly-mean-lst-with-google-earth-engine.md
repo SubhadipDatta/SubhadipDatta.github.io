@@ -6,8 +6,6 @@ author: "Subhadip Datta"
 categories: ["Tutorials", "Remote Sensing and GIS", "Programming"]
 tags: ["Google Earth Engine", "LST", "Remote Sensing", "Climate"]
 readTime: "2 min read"
-coverImage: "/images/blog/ai-review-sar/cover.jpg"
-coverAlt: "Step-by-Step Tutorial for Analyzing Monthly Mean Land Surface Temperature with Google Earth Engine"
 draft: false
 ---
 This tutorial will guide you through the process of collecting and analyzing land surface temperature (LST) data from Landsat series 5, 8, and 9 using Google Earth Engine (GEE).

@@ -6,8 +6,6 @@ author: "Subhadip Datta"
 categories: ["Tutorials"]
 tags: ["Typography", "Scientific Communication", "Academic Publishing"]
 readTime: "3 min read"
-coverImage: "/images/blog/scientific-writing/cover.jpg"
-coverAlt: "Font Selection Guide for Scientific Communication"
 draft: false
 ---
 This guide provides evidence-based recommendations for typography in scientific communication, covering presentations, posters, academic papers, and data visualizations. Based on extensive research from typography studies and scientific publishing guidelines, proper font selection significantly impacts readability, comprehension, and professional appearance.

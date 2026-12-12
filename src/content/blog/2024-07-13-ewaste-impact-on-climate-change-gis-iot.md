@@ -6,8 +6,6 @@ author: "Subhadip Datta"
 categories: ["Weather and Climate"]
 tags: ["E-Waste", "Climate Change", "GIS", "IoT"]
 readTime: "4 min read"
-coverImage: "/images/blog/wrf-guide/cover.jpg"
-coverAlt: "E-Waste: Impact on Climate Change, Mitigation Strategies, and the Role of GIS and IoT"
 draft: false
 ---
 #### Introduction

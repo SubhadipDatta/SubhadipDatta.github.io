@@ -6,8 +6,6 @@ author: "Subhadip Datta"
 categories: ["Weather and Climate", "Programming", "Tutorials"]
 tags: ["climate", "WRF", "tutorial"]
 readTime: "2 min read"
-coverImage: "/images/blog/wrf-guide/cover.jpg"
-coverAlt: "Part-4 | Preprocessing Input Data using WPS and Running the WRF Model"
 draft: false
 ---
 In this part of the blog series, we will walk through the preprocessing steps and execution of the **Weather Research and Forecasting (WRF) Model** using **NCEP GDAS Final Analysis (ds083.3) data** for the period **2025-02-01 00:00 to 2025-02-10 06:00**.

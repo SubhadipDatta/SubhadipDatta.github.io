@@ -6,8 +6,6 @@ author: "Subhadip Datta"
 categories: ["Blog", "Report", "Thoughts"]
 tags: ["AI", "Sovereign AI", "IndiaAI Mission", "Foundation Models", "Future of Work"]
 readTime: "17 min read"
-coverImage: "/images/blog/ai-foundation/cover.jpg"
-coverAlt: "AI Humara Job Kha Jayega? — To Train Our Own Foundation Models"
 draft: false
 ---
 **A short history of automation panic and an argument for learning to build/train AI rather than only fearing it.**

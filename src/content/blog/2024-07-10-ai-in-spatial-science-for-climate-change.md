@@ -6,8 +6,6 @@ author: "Subhadip Datta"
 categories: ["Remote Sensing and GIS", "Weather and Climate"]
 tags: ["AI", "Spatial Science", "GIS", "Climate Change"]
 readTime: "3 min read"
-coverImage: "/images/blog/ai-foundation/cover.jpg"
-coverAlt: "The Increasing Use of AI in Spatial Science to Analyze, Predict, and Address Climate Change"
 draft: false
 ---
 Artificial Intelligence (AI) has rapidly become a cornerstone in the field of spatial science, particularly in analyzing, predicting, and addressing climate change. As the planet grapples with rising temperatures, changing weather patterns, and environmental degradation, AI offers innovative solutions to better understand these complex phenomena and develop effective adaptation and mitigation strategies.

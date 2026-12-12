@@ -109,6 +109,75 @@
   }
 }
 
+/* Editorial blog prose styling */
+.blog-prose {
+  @apply text-[#21201E] dark:text-[#E7E1DA] leading-relaxed text-base sm:text-[1.0625rem];
+}
+.blog-prose > *:first-child {
+  @apply mt-0;
+}
+.blog-prose h1 {
+  @apply text-2xl sm:text-3xl font-bold text-[#21201E] dark:text-[#F2EDE9] mt-10 mb-4 tracking-tight scroll-mt-24;
+}
+.blog-prose h2 {
+  @apply text-xl sm:text-2xl font-bold text-[#21201E] dark:text-[#F2EDE9] mt-9 mb-3 pb-2 border-b border-[#EAE8E1] dark:border-[#2E2924] tracking-tight scroll-mt-24;
+}
+.blog-prose h3 {
+  @apply text-lg sm:text-xl font-semibold text-[#301C0E] dark:text-primary-300 mt-7 mb-2.5 scroll-mt-24;
+}
+.blog-prose h4 {
+  @apply text-base sm:text-lg font-semibold text-[#21201E] dark:text-[#F2EDE9] mt-6 mb-2 scroll-mt-24;
+}
+.blog-prose p {
+  @apply my-4 leading-7 text-[#2D2A26] dark:text-[#D9D0C7];
+}
+.blog-prose ul {
+  @apply list-disc pl-6 my-4 space-y-2 text-[#2D2A26] dark:text-[#D9D0C7];
+}
+.blog-prose ol {
+  @apply list-decimal pl-6 my-4 space-y-2 text-[#2D2A26] dark:text-[#D9D0C7];
+}
+.blog-prose li > ul,
+.blog-prose li > ol {
+  @apply my-2;
+}
+.blog-prose strong {
+  @apply font-semibold text-[#21201E] dark:text-[#FFF8EA];
+}
+.blog-prose a {
+  @apply text-accent-700 dark:text-accent-400 underline underline-offset-2 decoration-accent-600/40 hover:decoration-accent-600 transition-colors;
+}
+.blog-prose blockquote {
+  @apply my-6 pl-4 pr-4 py-3 border-l-4 border-[#B09785] bg-[#FFF8EA]/70 dark:bg-[#24201C] rounded-r-xl font-serif italic text-[#4F3625] dark:text-[#E7E1DA];
+}
+.blog-prose code {
+  @apply font-mono text-[0.875em] px-1.5 py-0.5 rounded-md bg-[#EAE8E1]/80 dark:bg-[#2A2520] text-[#301C0E] dark:text-primary-300;
+}
+.blog-prose pre {
+  @apply my-6 p-4 sm:p-5 rounded-xl bg-[#1E1B18] text-[#F2EDE9] overflow-x-auto text-sm leading-relaxed border border-[#2E2924];
+}
+.blog-prose pre code {
+  @apply bg-transparent p-0 text-inherit rounded-none text-[0.875rem];
+}
+.blog-prose table {
+  @apply w-full my-6 border-collapse text-sm overflow-hidden rounded-xl border border-[#EAE8E1] dark:border-[#2E2924] block sm:table overflow-x-auto;
+}
+.blog-prose thead {
+  @apply bg-[#FFF8EA] dark:bg-[#24201C];
+}
+.blog-prose th {
+  @apply px-4 py-2.5 text-left font-semibold text-[#21201E] dark:text-[#F2EDE9] border-b border-[#EAE8E1] dark:border-[#2E2924];
+}
+.blog-prose td {
+  @apply px-4 py-2.5 border-b border-[#EAE8E1]/70 dark:border-[#2E2924]/70 text-[#2D2A26] dark:text-[#D9D0C7];
+}
+.blog-prose hr {
+  @apply my-8 border-[#EAE8E1] dark:border-[#2E2924];
+}
+.blog-prose img {
+  @apply my-6 rounded-2xl border border-[#EAE8E1] dark:border-[#2E2924] max-w-full h-auto;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

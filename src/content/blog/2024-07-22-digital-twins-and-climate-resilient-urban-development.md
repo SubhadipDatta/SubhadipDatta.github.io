@@ -6,8 +6,6 @@ author: "Subhadip Datta"
 categories: ["Remote Sensing and GIS", "Weather and Climate"]
 tags: ["Digital Twins", "GIS", "AI", "IoT", "Climate Resilience"]
 readTime: "11 min read"
-coverImage: "/images/blog/ai-foundation/cover.jpg"
-coverAlt: "Digital Twins and Climate-Resilient Urban Development Integrating GIS, Spatial Science, AI, and IoT: A Comprehensive Guide"
 draft: false
 ---
 ## 1. Introduction

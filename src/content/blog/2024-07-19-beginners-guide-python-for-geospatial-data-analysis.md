@@ -6,8 +6,6 @@ author: "Subhadip Datta"
 categories: ["Remote Sensing and GIS", "Tutorials", "Programming"]
 tags: ["GIS", "Remote Sensing", "Python"]
 readTime: "4 min read"
-coverImage: "/images/blog/ai-foundation/cover.jpg"
-coverAlt: "Beginner's Guide: Introduction to Python for Geospatial Data Analysis"
 draft: false
 ---
 Python has become a key programming language for geospatial data analysis due to its simplicity, extensive libraries, and strong community support. Whether you're a beginner or looking to enhance your skills, this guide will help you get started with geospatial data analysis using Python, including installing Miniconda, creating a GeoAI environment, and exploring essential packages.

@@ -6,8 +6,6 @@ author: "Subhadip Datta"
 categories: ["Tutorials", "Thoughts"]
 tags: ["Scientific Writing", "Academic Publishing", "Research Communication"]
 readTime: "25 min read"
-coverImage: "/images/blog/scientific-writing/cover.jpg"
-coverAlt: "The Language of Scientific Writing: Tense, Voice, and Craft for Researchers"
 draft: false
 ---
 **Authors:** Subhadip Datta · ChatGPT · Qwen

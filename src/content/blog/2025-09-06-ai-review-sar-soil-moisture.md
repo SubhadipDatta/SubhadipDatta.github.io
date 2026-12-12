@@ -6,8 +6,6 @@ author: "Subhadip Datta"
 categories: ["Remote Sensing and GIS", "AI Summary"]
 tags: ["AI", "Remote Sensing", "SAR", "Sentinel-1", "Soil Moisture"]
 readTime: "3 min read"
-coverImage: "/images/blog/ai-review-sar/cover.jpg"
-coverAlt: "AI Review: Estimation of Surface Moisture Content using Sentinel-1 C-band SAR Data Through Machine Learning Models (Datta et al., 2020)"
 draft: false
 ---
 **1. Scope and Relevance**

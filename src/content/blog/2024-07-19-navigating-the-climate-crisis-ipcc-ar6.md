@@ -6,8 +6,6 @@ author: "Subhadip Datta"
 categories: ["Weather and Climate", "ESG"]
 tags: ["Climate Change", "IPCC AR6", "ESG"]
 readTime: "4 min read"
-coverImage: "/images/blog/wrf-guide/cover.jpg"
-coverAlt: "Navigating the Climate Crisis: Key Insights and Strategies from the IPCC AR6 Report"
 draft: false
 ---
 #### Introduction

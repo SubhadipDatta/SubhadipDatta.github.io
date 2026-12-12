@@ -6,8 +6,6 @@ author: "Subhadip Datta"
 categories: ["Remote Sensing and GIS", "Weather and Climate", "ESG"]
 tags: ["Carbon Credits", "GIS", "Remote Sensing", "ESG"]
 readTime: "4 min read"
-coverImage: "/images/blog/ai-review-sar/cover.jpg"
-coverAlt: "How Geospatial Analysis is Making the Carbon Credit Market Fairer"
 draft: false
 ---
 Photo by Nathan Anderson on Unsplash

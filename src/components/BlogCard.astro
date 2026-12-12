@@ -12,47 +12,55 @@ interface Props {
   slug: string;
   draft?: boolean;
 }
-const { title, description, pubDate, author, categories, tags, readTime, coverImage, coverAlt, slug, draft } = Astro.props;
+const { title, description, pubDate, categories, readTime, coverImage, coverAlt, slug, draft } = Astro.props;
 ---
 
-<article class="card card-interactive h-full">
-  {coverImage && (
-    <div class="relative h-48 overflow-hidden">
-      <img 
-        src={coverImage} 
-        alt={coverAlt || title} 
-        class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-        loading="lazy"
-      />
-      {draft && (
-        <span class="absolute top-3 left-3 badge badge-amber">Draft</span>
-      )}
+<a href={`/blog/${slug}`} class="block h-full group focus:outline-none focus:ring-2 focus:ring-primary-400 rounded-2xl">
+  <article class="card card-interactive h-full flex flex-col justify-between">
+    {coverImage && (
+      <div class="relative h-44 overflow-hidden">
+        <img 
+          src={coverImage} 
+          alt={coverAlt || title} 
+          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          loading="lazy"
+        />
+        {draft && (
+          <span class="absolute top-3 left-3 badge bg-amber-100 text-amber-800">Draft</span>
+        )}
+      </div>
+    )}
+
+    <div class="p-6 flex-1 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-mono text-[#6B6B6B] dark:text-[#B09785] mb-3">
+          <time datetime={pubDate}>{new Date(pubDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</time>
+          <span>•</span>
+          <span>{readTime}</span>
+        </div>
+
+        <h3 class="text-lg font-semibold text-[#21201E] dark:text-[#F2EDE9] mb-2 line-clamp-2 group-hover:text-accent-700 dark:group-hover:text-accent-400 transition-colors">
+          {title}
+        </h3>
+
+        <p class="text-[#6B6B6B] dark:text-[#C7B9AE] text-sm leading-relaxed mb-4 line-clamp-3">
+          {description}
+        </p>
+      </div>
+
+      <div>
+        <div class="flex flex-wrap gap-1.5 mb-4">
+          {categories.slice(0, 3).map(cat => (
+            <span class="badge badge-primary">{cat}</span>
+          ))}
+          {categories.length > 3 && <span class="badge badge-slate">+{categories.length - 3}</span>}
+        </div>
+
+        <span class="inline-flex items-center gap-1.5 text-sm font-medium text-accent-700 dark:text-accent-400 group-hover:underline">
+          Read article
+          <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </span>
+      </div>
     </div>
-  )}
-  
-  <div class="p-6">
-    <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-3">
-      <time datetime={pubDate}>{new Date(pubDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</time>
-      <span>•</span>
-      <span>{readTime}</span>
-    </div>
-    
-    <h3 class="text-xl font-semibold text-slate-900 dark:text-slate-50 mb-2 line-clamp-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
-      {title}
-    </h3>
-    
-    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4 line-clamp-3">{description}</p>
-    
-    <div class="flex flex-wrap gap-1.5 mb-4">
-      {categories.slice(0, 3).map(cat => (
-        <span class="badge badge-primary">{cat}</span>
-      ))}
-      {categories.length > 3 && <span class="badge badge-slate">+{categories.length - 3}</span>}
-    </div>
-    
-    <a href={`/blog/${slug}`} class="inline-flex items-center gap-1.5 text-sm font-medium text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors group">
-      Read more
-      <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-    </a>
-  </div>
-</article>
+  </article>
+</a>

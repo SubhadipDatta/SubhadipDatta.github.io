@@ -6,8 +6,6 @@ author: "Subhadip Datta"
 categories: ["AI Summary", "Remote Sensing and GIS"]
 tags: ["AI", "Urban Forestry", "Remote Sensing", "GIS"]
 readTime: "3 min read"
-coverImage: "/images/blog/ai-review-sar/cover.jpg"
-coverAlt: "AI Review: Remote Sensing and GIS Applications for Monitoring and Managing Urban Forests (Datta & Dash, 2024)"
 draft: false
 ---
 **1. Scope and Relevance**

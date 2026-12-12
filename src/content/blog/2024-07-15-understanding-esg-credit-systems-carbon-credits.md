@@ -6,8 +6,6 @@ author: "Subhadip Datta"
 categories: ["Remote Sensing and GIS", "Weather and Climate", "ESG"]
 tags: ["ESG", "Carbon Credits", "GIS", "Remote Sensing"]
 readTime: "7 min read"
-coverImage: "/images/blog/wrf-guide/cover.jpg"
-coverAlt: "Understanding ESG Credit Systems: Carbon Credits and Beyond"
 draft: false
 ---
 ## Introduction to ESG and Different Credit Systems
