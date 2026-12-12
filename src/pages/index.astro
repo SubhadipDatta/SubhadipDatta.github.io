@@ -5,8 +5,8 @@ import ProjectCard from '../components/ProjectCard.astro';
 import TestimonialCarousel from '../components/TestimonialCarousel.astro';
 import BlogCard from '../components/BlogCard.astro';
 import { getCollection } from 'astro:content';
-const works = await import('../content/works.json');
-const testimonials = await import('../content/testimonials.json');
+const works = await import('../data/works.json');
+const testimonials = await import('../data/testimonials.json');
 const posts = (await getCollection('blog')).filter(p => !p.data.draft).sort((a, b) => new Date(b.data.pubDate).valueOf() - new Date(a.data.pubDate).valueOf());
 ---
 

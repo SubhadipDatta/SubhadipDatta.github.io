@@ -3,12 +3,12 @@ import PageLayout from '../layouts/PageLayout.astro';
 import Section from '../components/Section.astro';
 import Card from '../components/Card.astro';
 import Testimonial from '../components/Testimonial.astro';
-const experience = await import('../content/experience.json');
-const education = await import('../content/education.json');
-const publications = await import('../content/publications.json');
-const tools = await import('../content/tools.json');
-const reviewer = await import('../content/reviewer.json');
-const testimonials = await import('../content/testimonials.json');
+const experience = await import('../data/experience.json');
+const education = await import('../data/education.json');
+const publications = await import('../data/publications.json');
+const tools = await import('../data/tools.json');
+const reviewer = await import('../data/reviewer.json');
+const testimonials = await import('../data/testimonials.json');
 ---
 
 <PageLayout 

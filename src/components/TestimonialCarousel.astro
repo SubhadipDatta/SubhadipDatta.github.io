@@ -1,6 +1,6 @@
 ---
 import Testimonial from './Testimonial.astro';
-const testimonials = await import('../content/testimonials.json');
+const testimonials = await import('../data/testimonials.json');
 ---
 
 <div class="relative" x-data={`{ index: 0, total: ${testimonials.default.length}, interval: null }`} x-init="
