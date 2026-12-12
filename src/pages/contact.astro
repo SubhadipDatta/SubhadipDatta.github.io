@@ -31,24 +31,6 @@ import { SOCIAL, SITE } from '../utils/constants.ts';
           <div class="card p-6 space-y-4">
             <h2 class="text-lg font-bold text-[#21201E] dark:text-[#F2EDE9]">Direct Contact</h2>
 
-            <div class="p-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#24201C] border border-[#EAE8E1] dark:border-[#3A322A] flex items-center justify-between gap-3" x-data="{ copied: false }">
-              <a href={SOCIAL.email} class="flex items-center gap-3 min-w-0 group">
-                <div class="w-9 h-9 rounded-lg bg-[#FFF8EA] dark:bg-[#302A25] border border-[#EAE8E1] dark:border-[#3A322A] flex items-center justify-center text-accent-700 dark:text-accent-400 flex-shrink-0">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                </div>
-                <div class="min-w-0">
-                  <p class="text-xs text-[#6B6B6B] dark:text-[#B09785]">Email</p>
-                  <p class="text-sm font-medium text-[#21201E] dark:text-[#F2EDE9] group-hover:text-accent-700 dark:group-hover:text-accent-400 truncate">{SITE.email}</p>
-                </div>
-              </a>
-              <button
-                type="button"
-                @click={`navigator.clipboard.writeText('${SITE.email}'); copied = true; setTimeout(() => copied = false, 2000)`}
-                class="btn-secondary px-3 py-1.5 text-xs flex-shrink-0"
-                x-text="copied ? 'Copied!' : 'Copy'"
-              >Copy</button>
-            </div>
-
             <div class="p-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#24201C] border border-[#EAE8E1] dark:border-[#3A322A] flex items-center gap-3">
               <div class="w-9 h-9 rounded-lg bg-[#FFF8EA] dark:bg-[#302A25] border border-[#EAE8E1] dark:border-[#3A322A] flex items-center justify-center text-accent-700 dark:text-accent-400 flex-shrink-0">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
