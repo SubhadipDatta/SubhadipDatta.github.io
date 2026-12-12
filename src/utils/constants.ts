@@ -38,3 +38,8 @@ export const CATEGORIES = [
   'Report',
   'Thoughts'
 ];
+
+// Set your GoatCounter site code (e.g. 'subhadipdatta') to enable site analytics & blog view counts
+export const ANALYTICS = {
+  goatcounterCode: ''
+};

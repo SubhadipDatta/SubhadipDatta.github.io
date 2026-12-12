@@ -7,7 +7,8 @@ interface Props {
   noIndex?: boolean;
 }
 const { title, description, ogImage, canonical, noIndex } = Astro.props;
-const { SITE, SOCIAL } = await import('../utils/constants.ts');
+import ChatWidget from './ChatWidget.astro';
+import { SITE, SOCIAL, ANALYTICS } from '../utils/constants.ts';
 const canonicalURL = canonical || new URL(Astro.url.pathname, SITE.url).href;
 const pageTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
 const pageDescription = description || SITE.description;
@@ -71,5 +72,15 @@ const pageOGImage = ogImage || SITE.ogImage;
     
     <!-- Alpine.js for light interactions -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.0/dist/cdn.min.js"></script>
+
+    {ANALYTICS.goatcounterCode && (
+      <script
+        data-goatcounter={`https://${ANALYTICS.goatcounterCode}.goatcounter.com/count`}
+        async
+        src="https://gc.zgo.at/count.js"
+      ></script>
+    )}
+
+    <ChatWidget />
   </body>
 </html>

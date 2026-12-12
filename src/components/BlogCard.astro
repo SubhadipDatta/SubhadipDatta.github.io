@@ -13,6 +13,8 @@ interface Props {
   draft?: boolean;
 }
 const { title, description, pubDate, categories, readTime, coverImage, coverAlt, slug, draft } = Astro.props;
+const { ANALYTICS } = await import('../utils/constants.ts');
+const gcCode = ANALYTICS.goatcounterCode;
 ---
 
 <a href={`/blog/${slug}`} class="block h-full group focus:outline-none focus:ring-2 focus:ring-primary-400 rounded-2xl">
@@ -37,6 +39,18 @@ const { title, description, pubDate, categories, readTime, coverImage, coverAlt,
           <time datetime={pubDate}>{new Date(pubDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</time>
           <span>•</span>
           <span>{readTime}</span>
+          {gcCode && (
+            <span
+              class="inline-flex items-center gap-1"
+              x-data="{ views: null }"
+              x-init={`fetch('https://${gcCode}.goatcounter.com/counter/' + encodeURIComponent('/blog/${slug}') + '.json').then(r => r.ok ? r.json() : null).then(d => { if (d && d.count) views = d.count; }).catch(() => {})`}
+              x-show="views !== null"
+              style="display: none;"
+            >
+              <span>•</span>
+              <span x-text="views + ' views'"></span>
+            </span>
+          )}
         </div>
 
         <h3 class="text-lg font-semibold text-[#21201E] dark:text-[#F2EDE9] mb-2 line-clamp-2 group-hover:text-accent-700 dark:group-hover:text-accent-400 transition-colors">

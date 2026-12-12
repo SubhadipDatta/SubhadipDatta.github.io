@@ -1,0 +1,133 @@
+---
+const { SITE } = await import('../utils/constants.ts');
+---
+
+<div
+  class="fixed bottom-5 right-5 z-50 no-print"
+  x-data={`{
+    open: false,
+    input: '',
+    messages: [
+      { from: 'bot', text: "Hi! I'm Subhadip's virtual assistant. Ask me about research, BhuCognito services, open-source tools, or how to get in touch.", link: null }
+    ],
+    quickTopics: [
+      { label: 'BhuCognito Services', q: 'services' },
+      { label: 'Research & PhD', q: 'research' },
+      { label: 'Open-Source Tools', q: 'tools' },
+      { label: 'Download CV', q: 'cv' },
+      { label: 'Contact / Proposal', q: 'contact' }
+    ],
+    replyFor(text) {
+      const t = text.toLowerCase();
+      if (t.includes('service') || t.includes('bhucognito') || t.includes('consult') || t.includes('hire') || t.includes('train') || t.includes('proposal')) {
+        return { text: 'BhuCognito Solutions offers Remote Sensing, GIS, Geospatial AI/ML, environmental modelling, and 1:1 training. Initial exploratory discussions are free.', link: { label: 'Explore Services →', href: '/services' } };
+      }
+      if (t.includes('cv') || t.includes('resume')) {
+        return { text: 'You can view or download Subhadip Datta\\'s latest CV (PDF) directly.', link: { label: 'Download CV (PDF) →', href: '/cv.pdf' } };
+      }
+      if (t.includes('tool') || t.includes('package') || t.includes('cran') || t.includes('pypi') || t.includes('qgis') || t.includes('code')) {
+        return { text: 'Subhadip authored 5 open-source packages: GInSARCorW, ReadDIM, ExtractTrainData (CRAN), SatIOpsT (PyPI), and Path Sorting (QGIS Plugin).', link: { label: 'View Works & Tools →', href: '/works' } };
+      }
+      if (t.includes('research') || t.includes('phd') || t.includes('paper') || t.includes('pub') || t.includes('iit')) {
+        return { text: 'Subhadip is a PhD scholar in Climate Change at IIT Hyderabad studying urban cooling ecosystem services, with peer-reviewed papers in Springer & JISRS.', link: { label: 'View Profile & Publications →', href: '/profile#publications' } };
+      }
+      if (t.includes('blog') || t.includes('wrf') || t.includes('tutorial')) {
+        return { text: 'Check out 19 tutorials and articles on WRF modeling, Google Earth Engine, Python/R GIS, AI, and scientific writing.', link: { label: 'Browse Blog →', href: '/blog' } };
+      }
+      if (t.includes('contact') || t.includes('email') || t.includes('reach') || t.includes('message')) {
+        return { text: 'You can reach Subhadip at ${SITE.email} or submit an inquiry on the Contact page.', link: { label: 'Go to Contact Page →', href: '/contact' } };
+      }
+      return { text: 'Thanks for your question! For project inquiries or collaborations, please reach out via the Contact page or email ${SITE.email}.', link: { label: 'Send a Message →', href: '/contact' } };
+    },
+    send(text) {
+      const msg = (text || this.input).trim();
+      if (!msg) return;
+      this.messages.push({ from: 'user', text: msg, link: null });
+      if (!text) this.input = '';
+      const ans = this.replyFor(msg);
+      setTimeout(() => {
+        this.messages.push({ from: 'bot', text: ans.text, link: ans.link });
+        this.$nextTick(() => {
+          const box = this.$refs.chatBody;
+          if (box) box.scrollTop = box.scrollHeight;
+        });
+      }, 150);
+    }
+  }`}
+>
+  <!-- Chat Panel -->
+  <div
+    x-show="open"
+    x-transition
+    style="display: none;"
+    class="mb-3 w-[calc(100vw-2.5rem)] sm:w-88 max-w-sm rounded-2xl bg-white dark:bg-[#1E1B18] border border-[#EAE8E1] dark:border-[#3A322A] shadow-xl overflow-hidden flex flex-col"
+    role="dialog"
+    aria-label="Quick Assistant Chat"
+  >
+    <div class="px-4 py-3 bg-[#301C0E] text-[#FFF8EA] flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <img src="/images/avatar-sticker.jpg" alt="Subhadip Datta" class="w-7 h-7 rounded-lg object-cover border border-[#B09785]/40" />
+        <div>
+          <p class="text-sm font-semibold leading-tight">Quick Assistant</p>
+          <p class="text-[11px] text-[#EAE8E1]/80">Subhadip Datta • BhuCognito</p>
+        </div>
+      </div>
+      <button type="button" @click="open = false" class="p-1 rounded-lg hover:bg-white/10 transition-colors" aria-label="Close chat">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div x-ref="chatBody" class="p-4 space-y-3 max-h-72 overflow-y-auto bg-[#FAF8F5] dark:bg-[#141210]">
+      <template x-for="(m, idx) in messages" :key="idx">
+        <div :class="m.from === 'user' ? 'flex justify-end' : 'flex justify-start'">
+          <div
+            :class="m.from === 'user'
+              ? 'bg-[#301C0E] text-[#FFF8EA] rounded-2xl rounded-br-sm px-3.5 py-2 text-xs sm:text-sm max-w-[85%]'
+              : 'bg-white dark:bg-[#1E1B18] text-[#21201E] dark:text-[#F2EDE9] border border-[#EAE8E1] dark:border-[#2E2924] rounded-2xl rounded-bl-sm px-3.5 py-2 text-xs sm:text-sm max-w-[88%]'"
+          >
+            <p x-text="m.text"></p>
+            <template x-if="m.link">
+              <a :href="m.link.href" class="inline-block mt-1.5 text-xs font-medium text-accent-700 dark:text-accent-400 hover:underline" x-text="m.link.label"></a>
+            </template>
+          </div>
+        </div>
+      </template>
+
+      <!-- Quick Topic Pills -->
+      <div class="flex flex-wrap gap-1.5 pt-1">
+        <template x-for="topic in quickTopics" :key="topic.q">
+          <button
+            type="button"
+            @click="send(topic.label)"
+            class="text-[11px] px-2.5 py-1 rounded-full bg-[#FFF8EA] dark:bg-[#24201C] border border-[#EAE8E1] dark:border-[#3A322A] text-[#301C0E] dark:text-primary-300 hover:border-[#B09785] transition-colors"
+            x-text="topic.label"
+          ></button>
+        </template>
+      </div>
+    </div>
+
+    <form @submit.prevent="send()" class="p-2.5 bg-white dark:bg-[#1E1B18] border-t border-[#EAE8E1] dark:border-[#2E2924] flex items-center gap-2">
+      <input
+        type="text"
+        x-model="input"
+        placeholder="Ask about services, CV, tools..."
+        class="flex-1 text-xs sm:text-sm px-3 py-2 rounded-xl bg-[#FAF8F5] dark:bg-[#141210] border border-[#EAE8E1] dark:border-[#2E2924] text-[#21201E] dark:text-[#F2EDE9] focus:outline-none focus:ring-1 focus:ring-primary-400"
+      />
+      <button type="submit" class="btn-primary px-3 py-2 text-xs" aria-label="Send message">Send</button>
+    </form>
+  </div>
+
+  <!-- Floating Toggle Button -->
+  <div class="flex justify-end">
+    <button
+      type="button"
+      @click="open = !open"
+      class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#301C0E] text-[#FFF8EA] hover:bg-[#4F3625] dark:bg-primary-400 dark:text-[#141210] dark:hover:bg-primary-300 shadow-lg transition-all duration-200 text-sm font-medium"
+      :aria-expanded="open ? 'true' : 'false'"
+      aria-label="Open quick assistant chat"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+      <span x-text="open ? 'Close' : 'Let\'s Chat'">Let's Chat</span>
+    </button>
+  </div>
+</div>
