@@ -16,10 +16,21 @@ const works = await import('../data/works.json');
   }}
 >
   <Section>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {works.default.map(w => (
-        <ProjectCard {...w} />
-      ))}
+    <div x-data="{ filter: 'all' }">
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
+        <button type="button" @click="filter = 'all'" :class="filter === 'all' ? 'btn-primary' : 'btn-secondary'">All</button>
+        <button type="button" @click="filter = 'research'" :class="filter === 'research' ? 'btn-primary' : 'btn-secondary'">Research</button>
+        <button type="button" @click="filter = 'project'" :class="filter === 'project' ? 'btn-primary' : 'btn-secondary'">Projects</button>
+        <button type="button" @click="filter = 'tools'" :class="filter === 'tools' ? 'btn-primary' : 'btn-secondary'">Open-Source Tools</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {works.default.map(w => (
+          <div x-show={`filter === 'all' || filter === '${w.type}'`} x-transition>
+            <ProjectCard {...w} />
+          </div>
+        ))}
+      </div>
     </div>
   </Section>
 </PageLayout>

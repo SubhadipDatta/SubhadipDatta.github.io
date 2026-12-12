@@ -3,9 +3,9 @@ const { NAV_ITEMS, SOCIAL } = await import('../utils/constants.ts');
 const currentPath = Astro.url.pathname;
 ---
 
-<header class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 transition-colors">
+<header class="fixed top-0 left-0 right-0 z-50 bg-[#FFF8EA]/90 dark:bg-[#1E1B18]/90 backdrop-blur-md border-b border-[#EAE8E1] dark:border-[#2E2924] transition-colors">
   <nav class="container-custom" aria-label="Main navigation" x-data="{ open: false }">
-    <div class="flex items-center justify-between h-16 lg:h-20">
+    <div class="flex items-center justify-between h-16">
       <!-- Logo/Brand -->
       <a href="/" class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-slate-50 hover:opacity-80 transition-opacity no-print" aria-label="Subhadip Datta - Home">
         <span class="gradient-text">SD</span>
