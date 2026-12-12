@@ -3,7 +3,7 @@ export const SITE = {
   title: 'Urban Climate & Geospatial Researcher',
   description: 'Climate Change and Geospatial Researcher with 6+ years in Earth Observation, Remote Sensing, GIS, AI/ML, and environmental modeling. PhD scholar at IIT Hyderabad. Open-source contributor (CRAN, PyPI, QGIS). Author of peer-reviewed publications.',
   url: 'https://subhadipdatta.github.io',
-  ogImage: '/images/og-image.jpg',
+  ogImage: '/images/avatar-portrait.jpg',
   email: 'mr.subhadip.work@gmail.com',
   location: 'Hyderabad, India',
   availability: 'Remote / Open to collaborations'
