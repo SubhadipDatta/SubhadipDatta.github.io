@@ -10,6 +10,8 @@ interface Props {
     subtitle?: string;
     ctaPrimary?: { label: string; href: string };
     ctaSecondary?: { label: string; href: string };
+    showSocial?: boolean;
+    isHome?: boolean;
   };
 }
 const { title, description, hero } = Astro.props;
@@ -22,6 +24,8 @@ const { title, description, hero } = Astro.props;
       subtitle={hero.subtitle}
       ctaPrimary={hero.ctaPrimary}
       ctaSecondary={hero.ctaSecondary}
+      showSocial={hero.showSocial}
+      isHome={hero.isHome}
     />
   )}
   <slot />

@@ -17,18 +17,44 @@ const posts = (await getCollection('blog')).filter(p => !p.data.draft).sort((a, 
     title: "Subhadip Datta",
     subtitle: "Urban Climate & Geospatial Researcher",
     ctaPrimary: { label: "View My Works", href: "/works" },
-    ctaSecondary: { label: "Contact Me", href: "/contact" }
+    ctaSecondary: { label: "Contact Me", href: "/contact" },
+    showSocial: true,
+    isHome: true
   }}
 >
   <!-- About Section -->
   <Section id="about" class="bg-slate-50 dark:bg-slate-900/50">
-    <h2 class="section-title">About Me</h2>
-    <p class="section-subtitle mb-8 max-w-4xl mx-auto">
-      Climate Change and Geospatial Researcher with 6+ years of experience in Earth Observation, Remote Sensing, GIS, AI/ML, and environmental modeling for climate research. Currently a PhD scholar at IIT Hyderabad working on urban cooling ecosystem services. Author of open-source R/Python/QGIS tools published on CRAN, PyPI, and QGIS Plugin Repository, and peer-reviewed publications in remote sensing and environmental science.
-    </p>
-    <div class="max-w-4xl mx-auto prose prose-slate dark:prose-invert max-w-none">
-      <p>My research interests span Earth Observation, Remote Sensing, GIS, environmental modelling, AI/ML, and geospatial analytics, with applications in climate, water systems, urban environments, and sustainability. I integrate satellite observations, spatial analysis, environmental models, and machine learning to understand complex environmental processes, assess change, and support evidence-based decision making.</p>
-      <p>Research collaborations and selected geospatial engagements span urban climate, water systems, Earth Observation, GIS, AI/ML, and environmental modelling. Selected applied geospatial work is coordinated through BhuCognito Solutions, providing specialist geospatial support for projects requiring accuracy, reproducibility, and research-grade outputs.</p>
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-10">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-subtitle mx-auto">
+          Bridging Earth observation, environmental modelling, and geospatial AI for climate-resilient cities and water systems.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <div class="lg:col-span-2 card p-6 sm:p-8 space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p>
+            I am a Climate Change and Geospatial Researcher with 6+ years of experience across Earth Observation, Remote Sensing, GIS, AI/ML, and environmental modelling. Currently a PhD scholar at <strong class="text-slate-900 dark:text-slate-100 font-semibold">IIT Hyderabad</strong>, my research investigates cooling ecosystem services in urban and peri-urban lentic systems.
+          </p>
+          <p>
+            I also build open-source R, Python, and QGIS tools published on CRAN, PyPI, and the QGIS Plugin Repository, and coordinate selected applied geospatial engagements through <a href="/services" class="text-primary-600 dark:text-primary-400 font-medium hover:underline">BhuCognito Solutions</a>.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-1 gap-4">
+          <div class="card p-5">
+            <div class="text-2xl font-bold gradient-text">6+ Years</div>
+            <div class="text-sm text-slate-500 dark:text-slate-400">EO, Remote Sensing & GIS</div>
+          </div>
+          <div class="card p-5">
+            <div class="text-2xl font-bold gradient-text">CRAN • PyPI • QGIS</div>
+            <div class="text-sm text-slate-500 dark:text-slate-400">Open-Source Geospatial Author</div>
+          </div>
+          <div class="card p-5 col-span-2 lg:col-span-1">
+            <div class="text-2xl font-bold gradient-text">IIT Hyderabad</div>
+            <div class="text-sm text-slate-500 dark:text-slate-400">PhD Scholar (Climate Change)</div>
+          </div>
+        </div>
+      </div>
     </div>
   </Section>
   
