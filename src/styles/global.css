@@ -146,6 +146,8 @@
 }
 .blog-prose a {
   @apply text-accent-700 dark:text-accent-400 underline underline-offset-2 decoration-accent-600/40 hover:decoration-accent-600 transition-colors;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .blog-prose blockquote {
   @apply my-6 pl-4 pr-4 py-3 border-l-4 border-[#B09785] bg-[#FFF8EA]/70 dark:bg-[#24201C] rounded-r-xl font-serif italic text-[#4F3625] dark:text-[#E7E1DA];
