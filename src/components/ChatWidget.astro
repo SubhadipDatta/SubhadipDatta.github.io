@@ -30,10 +30,11 @@ const chatFacts = {
   courseDetails: trainings.map(c => ({
     slug: c.slug,
     title: c.title,
+    phrases: c.matchPhrases || [],
     keys: [
       c.code.toLowerCase(),
       ...Array.from(new Set(
-        [c.title, ...c.tools, c.tagline]
+        [c.title, ...c.tools, c.tagline, c.duration]
           .join(' ')
           .toLowerCase()
           .split(/[^a-z0-9]+/)
@@ -100,9 +101,9 @@ const chatFacts = {
           boost: (s) => {
             let b = 0;
             if (s.includes('course') || s.includes('training') || s.includes('syllabus') || s.includes('fee')) b += 1;
-            if (c.slug === 'basic-gis-with-qgis' && s.includes('basic gis')) b += 4;
-            if (c.slug === 'basic-rs-satellite-qgis' && (s.includes('remote sensing') || s.includes('satellite') || s.includes('basic rs'))) b += 4;
-            if (c.slug === 'applied-geospatial-qgis-gee-geoai' && (s.includes('gee') || s.includes('geoai') || s.includes('earth engine') || s.includes('automation'))) b += 4;
+            for (const p of (c.phrases || [])) {
+              if (s.includes(p)) b += 4;
+            }
             return b;
           },
           reply: { text: c.reply, link: { label: 'View Course Details →', href: c.href } }

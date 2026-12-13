@@ -2,6 +2,7 @@
   {
     "slug": "basic-gis-with-qgis",
     "code": "BC-101",
+    "matchPhrases": ["basic gis", "gis with qgis", "spatial foundations", "2 week", "2-week", "bc-101"],
     "level": "Beginner",
     "title": "Basic GIS with QGIS & Spatial Foundations",
     "tagline": "Master spatial theory and hands-on QGIS workflows—from coordinate systems to publication-grade cartography.",
@@ -51,6 +52,7 @@
   {
     "slug": "basic-rs-satellite-qgis",
     "code": "BC-102",
+    "matchPhrases": ["basic remote sensing", "basic rs", "satellite data", "satellite course", "lulc", "3 week", "3-week", "bc-102"],
     "level": "Beginner–Intermediate",
     "title": "Basic Remote Sensing & Satellite Data Analysis with QGIS",
     "tagline": "Decode satellite imagery, spectral bands, and Land Use/Land Cover (LULC) mapping in QGIS.",
@@ -110,6 +112,7 @@
   {
     "slug": "applied-geospatial-qgis-gee-geoai",
     "code": "BC-103",
+    "matchPhrases": ["applied geospatial", "qgis automation", "geoai", "pyqgis", "4 week", "4-week", "bc-103"],
     "level": "Intermediate • Trending",
     "title": "Applied Geospatial Workflows: QGIS Automation, GEE & GeoAI Intro",
     "tagline": "Bridge desktop QGIS with cloud-scale Google Earth Engine, Python automation, and modern Geospatial AI workflows.",
@@ -171,5 +174,65 @@
       }
     ],
     "audience": ["PhD scholars & M.Sc. researchers", "GIS professionals scaling to cloud workflows", "Climate, urban & ESG analysts", "Consultants building automated pipelines"]
+  },
+  {
+    "slug": "gee-for-earth-observation",
+    "code": "BC-104",
+    "matchPhrases": ["earth observation", "gee for earth", "3 month", "3-month", "12 week", "12-week", "google earth engine", "earth engine", "bc-104"],
+    "level": "Comprehensive • Flagship",
+    "title": "Google Earth Engine (GEE) for Earth Observation",
+    "tagline": "A comprehensive 3-month mastery program in cloud Earth observation—optical, thermal, SAR, time-series analytics, GeoAI & GEE Apps.",
+    "summary": "An intensive 3-month (12-week) flagship cohort taking you from GEE JavaScript & Python API fundamentals to multi-sensor Earth observation (Landsat, Sentinel-2, Sentinel-1 SAR, MODIS/ERA5), Land Surface Temperature & urban climate time series, ML/GeoAI classification, and interactive Earth Engine Apps.",
+    "format": "100% Online (Live Interactive + Session Recordings)",
+    "certificatePolicy": "No Certificate Issued (Skill & Portfolio Focused — you graduate with 8+ GEE repositories, published GEE Apps & a capstone Earth observation project)",
+    "duration": "3 Months",
+    "schedule": "12 Weeks • 24 Live Sessions (Sat & Sun, 2 hrs/session • 48 hrs live + mentored capstone)",
+    "pricing": {
+      "inr": "₹8,999",
+      "usd": "$119",
+      "note": "Indicative 3-month cohort fee • Benchmarked for researchers & professionals • Free GEE non-commercial tier"
+    },
+    "prerequisites": "Basic GIS or remote sensing familiarity helpful. No prior JavaScript or Python experience required—scripting is taught from scratch in Month 1.",
+    "tools": ["Google Earth Engine (JS & Python)", "Sentinel-1 SAR & Sentinel-2", "Landsat 5/7/8/9 & ERA5", "QGIS & GEE Apps"],
+    "outcomes": [
+      "Write clean, server-side GEE JavaScript and Python (geemap) scripts without hitting memory/timeout errors",
+      "Process multi-decadal optical, thermal (LST/UHI), and Sentinel-1 C-band SAR collections at regional and global scales",
+      "Perform cloud masking, harmonic/seasonal time-series modeling, and climate anomaly trend detection",
+      "Train, tune, and validate supervised ML/GeoAI models with spatial cross-validation inside GEE",
+      "Build and deploy interactive GEE Web Apps and automated GeoTIFF/CSV export pipelines for publications or clients"
+    ],
+    "modules": [
+      {
+        "week": "Month 1 (Weeks 1–4) • Sessions 1–8",
+        "title": "GEE Architecture, JavaScript/Python API & Core Optical/Thermal Processing",
+        "topics": [
+          "Cloud-native geospatial computing: server-side vs. client-side objects, ee.Image, ee.ImageCollection, reducers, and mapping",
+          "JavaScript Code Editor & Python API (geemap in Colab/Jupyter) setup and vector/AOI handling",
+          "Working with Landsat Collection 2, Sentinel-2 SR, and MODIS: QA-band cloud/shadow masking & compositing",
+          "Lab Milestone 1: Multi-sensor spectral indices (NDVI, MNDWI, NDBI, EVI) & Land Surface Temperature (LST) extraction"
+        ]
+      },
+      {
+        "week": "Month 2 (Weeks 5–8) • Sessions 9–16",
+        "title": "SAR, Climate Datasets, Time-Series Analytics & Change Detection",
+        "topics": [
+          "Sentinel-1 C-band SAR backscatter preprocessing, speckle filtering, and flood/soil-moisture applications",
+          "Climate & weather collections in GEE: ERA5-Land, CHIRPS precipitation, TerraClimate, and anomaly mapping",
+          "Long-term time-series charts, harmonic regression, Sen's slope / Mann-Kendall trend analysis, and LandTrendr basics",
+          "Lab Milestone 2: Multi-decadal Urban Heat Island (UHI) or Surface Water/Flood Dynamics time-series pipeline"
+        ]
+      },
+      {
+        "week": "Month 3 (Weeks 9–12) • Sessions 17–24",
+        "title": "Geospatial AI, GEE Web Apps & Guided Capstone Project",
+        "topics": [
+          "Multi-source data fusion (Sentinel-2 + Sentinel-1 + SRTM/DEM) for Random Forest / Gradient Tree Boost LULC classification",
+          "Accuracy assessment, area estimation, and avoiding spatial data leakage",
+          "Building and publishing interactive ui.Chart & GEE Apps for stakeholders and journal supplements",
+          "Capstone Project: End-to-end Earth Observation study in your own domain with live code review & portfolio packaging"
+        ]
+      }
+    ],
+    "audience": ["PhD scholars & Earth science researchers", "Remote sensing & climate analysts", "Environmental, agriculture & ESG specialists", "GIS professionals transitioning to cloud EO"]
   }
 ]
