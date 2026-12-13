@@ -11,6 +11,20 @@ const hasFormspree = Boolean(formspreeId && formspreeId !== 'your-formspree-id')
   submitted: false,
   error: null,
   hasFormspree: ${hasFormspree ? 'true' : 'false'},
+  init() {
+    const params = new URLSearchParams(window.location.search);
+    const subj = params.get('subject');
+    const course = params.get('course');
+    const sel = document.getElementById('subject');
+    const msg = document.getElementById('message');
+    if (subj && sel) {
+      const opt = Array.from(sel.options).find(o => o.value === subj);
+      if (opt) sel.value = subj;
+    }
+    if (course && msg && !msg.value) {
+      msg.value = \`Hi Subhadip, I would like to be notified when the next cohort starts for \${course}.\`;
+    }
+  },
   async handleSubmit(event) {
     event.preventDefault();
     this.error = null;

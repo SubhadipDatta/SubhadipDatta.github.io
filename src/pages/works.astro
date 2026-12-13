@@ -17,7 +17,7 @@ const works = await import('../data/works.json');
 >
   <Section>
     <div x-data="{ filter: 'all' }">
-      <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
+      <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-2 mb-8 max-w-sm sm:max-w-none mx-auto">
         <button type="button" @click="filter = 'all'" :class="filter === 'all' ? 'btn-primary' : 'btn-secondary'" :aria-pressed="filter === 'all' ? 'true' : 'false'">All</button>
         <button type="button" @click="filter = 'research'" :class="filter === 'research' ? 'btn-primary' : 'btn-secondary'" :aria-pressed="filter === 'research' ? 'true' : 'false'">Research</button>
         <button type="button" @click="filter = 'project'" :class="filter === 'project' ? 'btn-primary' : 'btn-secondary'" :aria-pressed="filter === 'project' ? 'true' : 'false'">Projects</button>

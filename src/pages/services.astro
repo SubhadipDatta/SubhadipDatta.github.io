@@ -28,7 +28,7 @@ const serviceJsonLd = {
   hero={{
     title: "BhuCognito Solutions",
     subtitle: "Your Virtual Geospatial Partner for Research and Applied Projects",
-    ctaPrimary: { label: "Request a Proposal", href: "/contact" },
+    ctaPrimary: { label: "Request a Proposal", href: "/contact?subject=consulting" },
     ctaSecondary: { label: "View Profile", href: "/profile" },
     ctaTertiary: { label: "Training Programs", href: "/services/training" }
   }}
@@ -73,6 +73,11 @@ const serviceJsonLd = {
             <div class="flex flex-wrap gap-1.5">
               {m.suitableFor.map(s => <span class="badge badge-primary">{s}</span>)}
             </div>
+            {m.icon === 'users' && (
+              <a href="/services/training" class="inline-flex items-center gap-1 mt-4 text-xs font-semibold text-accent-700 dark:text-accent-400 hover:underline">
+                View Training Courses →
+              </a>
+            )}
           </div>
         </article>
       ))}
@@ -143,7 +148,7 @@ const serviceJsonLd = {
     <div class="bg-gradient-to-r from-[#301C0E] to-[#4F3625] dark:from-[#2A221B] dark:to-[#3A2E24] rounded-3xl p-8 md:p-12 text-center border border-[#4F3625]/30">
       <h2 class="text-2xl sm:text-3xl font-bold text-[#FFF8EA] mb-3">Let's Discuss Your Project</h2>
       <p class="text-[#EAE8E1] text-base sm:text-lg mb-6 max-w-2xl mx-auto">Initial exploratory discussions are offered at no cost. Share your requirements and we'll assess scope, feasibility, and the best engagement model.</p>
-      <a href="/contact" class="btn bg-[#FFF8EA] text-[#301C0E] hover:bg-white px-7 py-2.5 text-base font-medium">Request a Proposal</a>
+      <a href="/contact?subject=consulting" class="btn bg-[#FFF8EA] text-[#301C0E] hover:bg-white px-7 py-2.5 text-base font-medium">Request a Proposal</a>
     </div>
   </Section>
 </PageLayout>

@@ -11,6 +11,7 @@ export async function getStaticPaths() {
 }
 
 const { course } = Astro.props;
+const contactHref = `/contact?subject=training&course=${encodeURIComponent(`${course.code}: ${course.title}`)}`;
 ---
 
 <PageLayout
@@ -18,8 +19,8 @@ const { course } = Astro.props;
   description={course.summary}
   hero={{
     title: course.title,
-    subtitle: `${course.code} • ${course.level} • ${course.duration} Online Cohort`,
-    ctaPrimary: { label: "Notify Me When Batch Starts", href: "/contact" },
+    subtitle: `${course.code} • ${course.level} • ${course.duration.replace(' ', '\u00A0')} Online Cohort`,
+    ctaPrimary: { label: "Notify Me When Batch Starts", href: contactHref },
     ctaSecondary: { label: "All Training Courses", href: "/services/training" }
   }}
 >
@@ -34,7 +35,7 @@ const { course } = Astro.props;
           ⏳ Courses have not started yet — Come back soon!
         </p>
         <p class="text-xs sm:text-sm text-amber-900/90 dark:text-amber-300/90 mt-1">
-          This course is scheduled for upcoming online cohorts. Review the syllabus below and <a href="/contact" class="underline font-semibold">register interest</a> for launch dates.
+          This course is scheduled for upcoming online cohorts. Review the syllabus below and <a href={contactHref} class="underline font-semibold">register interest</a> for launch dates.
         </p>
       </div>
 
@@ -135,7 +136,7 @@ const { course } = Astro.props;
         </div>
         <div class="flex flex-wrap gap-3 flex-shrink-0">
           <a href="/services/training" class="btn-outline">All Courses</a>
-          <a href="/contact" class="btn-primary">Notify Me / Inquire</a>
+          <a href={contactHref} class="btn-primary">Notify Me / Inquire</a>
         </div>
       </div>
     </div>
