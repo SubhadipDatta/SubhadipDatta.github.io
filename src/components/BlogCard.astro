@@ -13,8 +13,7 @@ interface Props {
   draft?: boolean;
 }
 const { title, description, pubDate, categories, readTime, coverImage, coverAlt, slug, draft } = Astro.props;
-const { ANALYTICS } = await import('../utils/constants.ts');
-const gcCode = ANALYTICS.goatcounterCode;
+const counterKey = `subhadipdatta_blog_${slug.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
 ---
 
 <a href={`/blog/${slug}`} class="block h-full group focus:outline-none focus:ring-2 focus:ring-primary-400 rounded-2xl">
@@ -39,18 +38,14 @@ const gcCode = ANALYTICS.goatcounterCode;
           <time datetime={pubDate}>{new Date(pubDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</time>
           <span>•</span>
           <span>{readTime}</span>
-          {gcCode && (
-            <span
-              class="inline-flex items-center gap-1"
-              x-data="{ views: null }"
-              x-init={`fetch('https://${gcCode}.goatcounter.com/counter/' + encodeURIComponent('/blog/${slug}') + '.json').then(r => r.ok ? r.json() : null).then(d => { if (d && d.count) views = d.count; }).catch(() => {})`}
-              x-show="views !== null"
-              style="display: none;"
-            >
-              <span>•</span>
-              <span x-text="views + ' views'"></span>
-            </span>
-          )}
+          <span
+            class="inline-flex items-center gap-1.5"
+            x-data={`{ views: 0 }`}
+            x-init={`fetch('https://countapi.mileshilliard.com/api/v1/get/${counterKey}').then(r => r.ok ? r.json() : null).then(d => { if (d && typeof d.value === 'number') views = d.value; }).catch(() => {})`}
+          >
+            <span>•</span>
+            <span x-text="views === 1 ? '1 view' : views + ' views'">0 views</span>
+          </span>
         </div>
 
         <h3 class="text-lg font-semibold text-[#21201E] dark:text-[#F2EDE9] mb-2 group-hover:text-accent-700 dark:group-hover:text-accent-400 transition-colors">
