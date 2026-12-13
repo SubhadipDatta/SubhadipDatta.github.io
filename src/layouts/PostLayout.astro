@@ -51,16 +51,10 @@ const blogPostingLd = {
           class="inline-flex items-center gap-2"
           x-data={`{ views: null }`}
           x-init={`
-            const k = '${counterKey}';
-            const seen = localStorage.getItem('viewed_' + k);
-            const action = seen ? 'get' : 'hit';
-            fetch('https://countapi.mileshilliard.com/api/v1/' + action + '/' + k)
+            fetch('https://countapi.mileshilliard.com/api/v1/hit/${counterKey}')
               .then(r => r.ok ? r.json() : null)
               .then(d => {
-                if (d && typeof d.value === 'number') {
-                  views = d.value;
-                  if (!seen) localStorage.setItem('viewed_' + k, '1');
-                }
+                if (d && typeof d.value === 'number') views = d.value;
               }).catch(() => {})
           `}
           x-show="views !== null"
