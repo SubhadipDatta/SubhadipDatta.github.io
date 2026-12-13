@@ -1,5 +1,18 @@
 [
   {
+    "id": "jharia-insar-settlement",
+    "title": "Coal Mine Overburden Settlement Analysis (C-Band SAR)",
+    "description": "Time-dependent settlement analysis of a coal mine overburden dump in Jharia Coalfield using C-band SAR data. Published in Springer's Mining, Metallurgy & Exploration (2026).",
+    "longDescription": "Investigated multi-temporal surface deformation and time-dependent settlement behavior over coal mine overburden dumps in Jharia Coalfield using C-band SAR observations for geotechnical and environmental safety assessment.",
+    "tags": ["C-Band SAR", "InSAR", "Jharia Coalfield", "Geotechnical", "Springer"],
+    "image": "/images/works/saranda-forest.svg",
+    "link": "https://doi.org/10.1007/s42461-026-01776-w",
+    "linkLabel": "Read Paper (DOI)",
+    "year": 2026,
+    "featured": true,
+    "type": "research"
+  },
+  {
     "id": "urban-forests",
     "title": "Urban Forests Monitoring & Management",
     "description": "Comprehensive study on remote sensing and GIS applications for monitoring and managing urban forests. Published as a book chapter in Springer's Urban Forestry volume.",
@@ -9,7 +22,7 @@
     "link": "https://link.springer.com/chapter/10.1007/978-981-19-0465-2_12",
     "linkLabel": "View Publication",
     "year": 2022,
-    "featured": true,
+    "featured": false,
     "type": "research"
   },
   {
@@ -21,7 +34,7 @@
     "image": "/images/works/sentinel1-moisture.svg",
     "link": "https://doi.org/10.1007/s12524-020-01261-x",
     "linkLabel": "Read Paper (DOI)",
-    "year": 2022,
+    "year": 2020,
     "featured": true,
     "type": "research"
   },

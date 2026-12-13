@@ -63,7 +63,7 @@
   }
   
   .card {
-    @apply bg-white dark:bg-[#1E1B18] rounded-2xl shadow-sm border border-[#EAE8E1] dark:border-[#2E2924] overflow-hidden transition-all duration-300 hover:shadow-md hover:-translate-y-0.5;
+    @apply bg-white dark:bg-[#1E1B18] rounded-2xl shadow-sm border border-[#EAE8E1] dark:border-[#2E2924] overflow-hidden transition-[transform,box-shadow] duration-200 hover:shadow-md hover:-translate-y-0.5;
   }
   
   .card-interactive {
