@@ -8,7 +8,7 @@ const currentPath = Astro.url.pathname;
     <div class="flex items-center justify-between h-16">
       <!-- Logo/Brand -->
       <a href="/" class="flex items-center gap-2.5 text-lg sm:text-xl font-bold text-[#21201E] dark:text-[#F2EDE9] hover:opacity-80 transition-opacity no-print" aria-label="Subhadip Datta - Home">
-        <img src="/images/avatar-sticker.jpg" alt="Subhadip Datta" class="w-8 h-8 rounded-lg object-cover border border-[#EAE8E1] dark:border-[#3A322A]" />
+        <img src="/images/avatar-sticker.png" alt="Subhadip Datta" class="w-9 h-9 object-contain" />
         <span class="hidden sm:block">Subhadip Datta</span>
       </a>
       
@@ -116,10 +116,9 @@ const currentPath = Astro.url.pathname;
       localStorage.setItem('theme', dark ? 'dark' : 'light');
     }
     
-    // Initialize
+    // Initialize (dark mode by default)
     const saved = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    setTheme(saved ? saved === 'dark' : prefersDark);
+    setTheme(saved ? saved === 'dark' : true);
     
     toggle?.addEventListener('click', () => {
       setTheme(!html.classList.contains('dark'));

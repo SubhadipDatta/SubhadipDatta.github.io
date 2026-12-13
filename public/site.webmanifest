@@ -4,13 +4,13 @@
   "description": "Climate Change and Geospatial Researcher with 6+ years in Earth Observation, Remote Sensing, GIS, AI/ML, and environmental modeling.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#faf8f5",
+  "background_color": "#141210",
   "theme_color": "#301c0e",
   "icons": [
     {
-      "src": "/images/avatar-sticker.jpg",
+      "src": "/images/avatar-sticker.png",
       "sizes": "1024x1024",
-      "type": "image/jpeg"
+      "type": "image/png"
     }
   ]
 }
