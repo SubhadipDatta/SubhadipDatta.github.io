@@ -52,11 +52,38 @@ const blogPostingLd = {
           class="inline-flex items-center gap-2"
           x-data={`{ views: ${baseViews} }`}
           x-init={`
-            fetch('https://countapi.mileshilliard.com/api/v1/hit/${counterKey}')
+            const k = '${counterKey}';
+            const base = ${baseViews};
+            fetch('https://countapi.mileshilliard.com/api/v1/get/' + k)
               .then(r => r.ok ? r.json() : null)
-              .then(d => {
-                if (d && typeof d.value === 'number') views = ${baseViews} + d.value;
-              }).catch(() => {})
+              .then(d => { if (d && typeof d.value === 'number') views = base + d.value; })
+              .catch(() => {});
+
+            if (!localStorage.getItem('viewed_' + k)) {
+              let scrolled = document.documentElement.scrollHeight <= window.innerHeight + 120;
+              let elapsed = 0;
+              let counted = false;
+              const onScroll = () => {
+                if (window.scrollY > 150) scrolled = true;
+              };
+              window.addEventListener('scroll', onScroll, { passive: true });
+              const timer = setInterval(() => {
+                if (document.visibilityState === 'visible') elapsed += 1;
+                if (!counted && elapsed >= 30 && scrolled) {
+                  counted = true;
+                  clearInterval(timer);
+                  window.removeEventListener('scroll', onScroll);
+                  fetch('https://countapi.mileshilliard.com/api/v1/hit/' + k)
+                    .then(r => r.ok ? r.json() : null)
+                    .then(d => {
+                      if (d && typeof d.value === 'number') {
+                        views = base + d.value;
+                        localStorage.setItem('viewed_' + k, '1');
+                      }
+                    }).catch(() => {});
+                }
+              }, 1000);
+            }
           `}
         >
           <span>•</span>
