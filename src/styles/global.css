@@ -179,9 +179,13 @@
   @apply my-6 rounded-2xl border border-[#EAE8E1] dark:border-[#2E2924] max-w-full h-auto;
 }
 
-/* Hide Google Translate top banner & widget chrome */
+/* Hide Google Translate top banner, hover tooltip & loading spinner */
 .goog-te-banner-frame.skiptranslate,
 .VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-yAWNEb-hvhgNd-Ud7fr,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+#goog-gt-tt,
+.goog-te-balloon-frame,
 #google_translate_element {
   display: none !important;
 }
