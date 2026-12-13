@@ -179,6 +179,16 @@
   @apply my-6 rounded-2xl border border-[#EAE8E1] dark:border-[#2E2924] max-w-full h-auto;
 }
 
+/* Hide Google Translate top banner & widget chrome */
+.goog-te-banner-frame.skiptranslate,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+#google_translate_element {
+  display: none !important;
+}
+body {
+  top: 0 !important;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
