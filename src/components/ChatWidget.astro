@@ -30,7 +30,16 @@ const chatFacts = {
   courseDetails: trainings.map(c => ({
     slug: c.slug,
     title: c.title,
-    keys: [c.code.toLowerCase(), ...c.title.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 3)],
+    keys: [
+      c.code.toLowerCase(),
+      ...Array.from(new Set(
+        [c.title, ...c.tools, c.tagline]
+          .join(' ')
+          .toLowerCase()
+          .split(/[^a-z0-9]+/)
+          .filter(w => w.length >= 3 || w === 'rs' || w === 'ai')
+      ))
+    ].filter(w => !['and', 'with', 'for', 'the', 'from', 'into', 'your', 'free', 'open', 'source', 'course', 'courses', 'data'].includes(w)),
     reply: `${c.title} (${c.code}, ${c.level}): ${c.duration} • ${c.format} • ${c.pricing.inr} (${c.pricing.usd}) • No certificate issued. Note: Courses have not started yet—register interest for batch dates.`,
     href: `/services/training/${c.slug}`
   })),
@@ -74,18 +83,33 @@ const chatFacts = {
           reply: { text: this.facts.researchReply, link: { label: 'Explore Research & Works →', href: '/works' } }
         },
         {
-          keys: ['training', 'course', 'courses', 'learn qgis', 'qgis course', 'syllabus', 'fee', 'fees', 'workshop', 'certificate', 'certified', 'batch', 'start date', 'timeline'],
-          boost: (s) => (s.includes('course') || s.includes('training') || s.includes('certificate')) ? 2 : 0,
+          keys: ['certificate', 'certified', 'certification', 'diploma'],
+          boost: () => 4,
+          reply: {
+            text: 'No certificate is issued for BhuCognito online courses—they are 100% skill- and portfolio-focused, so you finish with reproducible QGIS models, maps, and workflows instead of just a PDF certificate.',
+            link: { label: 'View Training Policy & Courses →', href: '/services/training' }
+          }
+        },
+        {
+          keys: ['training', 'course', 'courses', 'learn qgis', 'qgis course', 'syllabus', 'fee', 'fees', 'workshop', 'batch', 'start date', 'timeline'],
+          boost: (s) => (s.includes('course') || s.includes('training')) ? 1 : 0,
           reply: { text: this.facts.trainingReply, link: { label: 'View Training Courses →', href: '/services/training' } }
         },
         ...this.facts.courseDetails.map(c => ({
           keys: c.keys,
-          boost: (s) => (s.includes('course') || s.includes('training') || s.includes('syllabus') || s.includes('fee') || s.includes('qgis') || s.includes('remote sensing') || s.includes('geoai') || s.includes('gee')) ? 2 : 0,
+          boost: (s) => {
+            let b = 0;
+            if (s.includes('course') || s.includes('training') || s.includes('syllabus') || s.includes('fee')) b += 1;
+            if (c.slug === 'basic-gis-with-qgis' && s.includes('basic gis')) b += 4;
+            if (c.slug === 'basic-rs-satellite-qgis' && (s.includes('remote sensing') || s.includes('satellite') || s.includes('basic rs'))) b += 4;
+            if (c.slug === 'applied-geospatial-qgis-gee-geoai' && (s.includes('gee') || s.includes('geoai') || s.includes('earth engine') || s.includes('automation'))) b += 4;
+            return b;
+          },
           reply: { text: c.reply, link: { label: 'View Course Details →', href: c.href } }
         })),
         {
-          keys: ['service', 'bhucognito', 'consult', 'hire', 'freelanc', 'project', 'pricing', 'cost', 'proposal', 'mentor', 'collaborat'],
-          boost: (s) => (s.includes('bhucognito') || s.includes('service') || s.includes('proposal')) ? 2 : 0,
+          keys: ['service', 'bhucognito', 'consult', 'hire', 'freelanc', 'gis project', 'geospatial project', 'proposal', 'mentor', 'collaborat'],
+          boost: (s) => (s.includes('bhucognito') || s.includes('service') || s.includes('proposal') || s.includes('gis') || s.includes('geospatial')) ? 2 : 0,
           reply: { text: this.facts.servicesReply, link: { label: 'Explore BhuCognito Services →', href: '/services' } }
         },
         {

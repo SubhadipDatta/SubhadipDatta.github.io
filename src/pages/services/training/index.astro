@@ -18,7 +18,7 @@ const trainings = (await import('../../../data/trainings.json')).default;
     <div class="max-w-6xl mx-auto space-y-10">
       <!-- Top Blinking Status Banner -->
       <div
-        class="rounded-2xl border-2 border-amber-400/70 dark:border-amber-500/50 bg-amber-100/80 dark:bg-amber-950/60 px-6 py-4 text-center animate-pulse shadow-sm"
+        class="rounded-2xl border-2 border-amber-400/70 dark:border-amber-500/50 bg-amber-100/80 dark:bg-amber-950/60 px-6 py-4 text-center animate-pulse motion-reduce:animate-none shadow-sm"
         role="status"
       >
         <p class="text-sm sm:text-base font-bold text-amber-950 dark:text-amber-200 tracking-wide">
@@ -55,7 +55,7 @@ const trainings = (await import('../../../data/trainings.json')).default;
             href={`/services/training/${course.slug}`}
             class="block h-full group focus:outline-none focus:ring-2 focus:ring-primary-400 rounded-2xl"
           >
-            <article class="card card-interactive h-full p-6 flex flex-col justify-between">
+            <article class="card card-interactive h-full p-6 flex flex-col">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-3">
                   <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#FFF8EA] dark:bg-[#2A241E] border border-[#EAE8E1] dark:border-[#3A322A] text-[#301C0E] dark:text-primary-300">
@@ -68,10 +68,12 @@ const trainings = (await import('../../../data/trainings.json')).default;
                   {course.title}
                 </h2>
 
-                <p class="text-sm text-[#6B6B6B] dark:text-[#C7B9AE] leading-relaxed mb-4">
+                <p class="text-sm text-[#6B6B6B] dark:text-[#C7B9AE] leading-relaxed mb-5">
                   {course.tagline}
                 </p>
+              </div>
 
+              <div class="mt-auto">
                 <div class="space-y-2 text-xs text-[#6B6B6B] dark:text-[#B09785] border-t border-[#EAE8E1] dark:border-[#2E2924] pt-4 mb-4">
                   <div class="flex items-center justify-between">
                     <span>Timeline:</span>
@@ -86,9 +88,7 @@ const trainings = (await import('../../../data/trainings.json')).default;
                     <span class="font-mono font-semibold text-accent-700 dark:text-accent-400">{course.pricing.inr} ({course.pricing.usd})</span>
                   </div>
                 </div>
-              </div>
 
-              <div>
                 <div class="flex flex-wrap gap-1.5 mb-4">
                   {course.tools.slice(0, 3).map(t => (
                     <span class="badge badge-slate">{t}</span>
