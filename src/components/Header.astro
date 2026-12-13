@@ -40,8 +40,8 @@ const currentPath = Astro.url.pathname;
           ))}
         </div>
         
-        <!-- Language Selector (Auto-Translate, 10 languages) -->
-        <div class="relative no-print">
+        <!-- Language Selector (Auto-Translate) -->
+        <div class="relative no-print notranslate" translate="no">
           <label for="lang-select" class="sr-only">Translate page</label>
           <select
             id="lang-select"
@@ -54,10 +54,16 @@ const currentPath = Astro.url.pathname;
             <option value="or">ଓଡ଼ିଆ</option>
             <option value="zh-CN">中文</option>
             <option value="es">ES</option>
-            <option value="ar">AR</option>
             <option value="fr">FR</option>
+            <option value="ar">AR</option>
             <option value="pt">PT</option>
             <option value="ru">RU</option>
+            <option value="ur">اردو</option>
+            <option value="id">ID</option>
+            <option value="de">DE</option>
+            <option value="ja">日本語</option>
+            <option value="ta">தமிழ்</option>
+            <option value="te">తెలుగు</option>
           </select>
           <div id="google_translate_element" class="hidden" aria-hidden="true"></div>
         </div>
@@ -156,7 +162,7 @@ const currentPath = Astro.url.pathname;
       new gt(
         {
           pageLanguage: 'en',
-          includedLanguages: 'en,hi,bn,or,zh-CN,es,ar,fr,pt,ru',
+          includedLanguages: 'en,hi,bn,or,zh-CN,es,fr,ar,pt,ru,ur,id,de,ja,ta,te',
           autoDisplay: false
         },
         'google_translate_element'
