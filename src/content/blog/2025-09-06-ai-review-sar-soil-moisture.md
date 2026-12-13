@@ -3,8 +3,8 @@ title: "AI Review: Estimation of Surface Moisture Content using Sentinel-1 C-ban
 description: "1. Scope and Relevance Surface soil moisture content (SMC) plays a pivotal role in hydrological processes, crop growth, irrigation scheduling, and drought mo..."
 pubDate: 2025-09-06
 author: "Subhadip Datta"
-categories: ["Remote Sensing and GIS", "AI Summary"]
-tags: ["AI", "Remote Sensing", "SAR", "Sentinel-1", "Soil Moisture"]
+categories: ["Research & Reviews", "Remote Sensing & GIS", "Geospatial AI & ML"]
+tags: ["SAR", "Sentinel-1", "Soil Moisture", "Machine Learning", "Remote Sensing"]
 readTime: "3 min read"
 draft: false
 ---

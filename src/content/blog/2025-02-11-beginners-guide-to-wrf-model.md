@@ -3,8 +3,8 @@ title: "Beginner's Guide to WRF Model: A Complete Series"
 description: "If you’re new to the Weather Research and Forecasting (WRF) model and want to get started, you’ve come to the right place! The WRF model is a powerful tool f..."
 pubDate: 2025-02-11
 author: "Subhadip Datta"
-categories: ["Weather and Climate", "Programming", "Tutorials"]
-tags: ["climate change", "WRF", "tutorial"]
+categories: ["Climate & Weather", "Tutorials & Guides", "Python, R & GEE"]
+tags: ["WRF", "Climate Modeling", "Tutorial"]
 readTime: "2 min read"
 draft: false
 ---

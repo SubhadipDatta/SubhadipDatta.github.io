@@ -3,8 +3,8 @@ title: "The Increasing Use of AI in Spatial Science to Analyze, Predict, and Add
 description: "Artificial Intelligence (AI) has rapidly become a cornerstone in the field of spatial science, particularly in analyzing, predicting, and addressing climate..."
 pubDate: 2024-07-10
 author: "Subhadip Datta"
-categories: ["Remote Sensing and GIS", "Weather and Climate"]
-tags: ["AI", "Spatial Science", "GIS", "Climate Change"]
+categories: ["Remote Sensing & GIS", "Climate & Weather", "Geospatial AI & ML"]
+tags: ["Geospatial AI", "Spatial Science", "GIS", "Climate Change"]
 readTime: "3 min read"
 draft: false
 ---

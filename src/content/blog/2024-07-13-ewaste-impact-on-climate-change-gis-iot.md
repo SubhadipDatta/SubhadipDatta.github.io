@@ -3,7 +3,7 @@ title: "E-Waste: Impact on Climate Change, Mitigation Strategies, and the Role o
 description: "E-waste, or electronic waste, encompasses discarded electrical or electronic devices, including mobile phones, computers, televisions, and refrigerators. As..."
 pubDate: 2024-07-13
 author: "Subhadip Datta"
-categories: ["Weather and Climate"]
+categories: ["Climate & Weather", "Remote Sensing & GIS", "ESG & Sustainability"]
 tags: ["E-Waste", "Climate Change", "GIS", "IoT"]
 readTime: "4 min read"
 draft: false

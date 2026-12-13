@@ -3,7 +3,7 @@ title: "Navigating the Climate Crisis: Key Insights and Strategies from the IPCC
 description: "The IPCC AR6 Synthesis Report: Summary for Policymakers integrates key findings from the Sixth Assessment Report, providing a comprehensive overview of the c..."
 pubDate: 2024-07-19
 author: "Subhadip Datta"
-categories: ["Weather and Climate", "ESG"]
+categories: ["Climate & Weather", "ESG & Sustainability"]
 tags: ["Climate Change", "IPCC AR6", "ESG"]
 readTime: "4 min read"
 draft: false

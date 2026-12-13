@@ -5,8 +5,12 @@ interface Props {
   ogImage?: string;
   canonical?: string;
   noIndex?: boolean;
+  ogType?: 'website' | 'article';
+  pubDate?: string;
+  tags?: string[];
+  jsonLd?: Record<string, any>;
 }
-const { title, description, ogImage, canonical, noIndex } = Astro.props;
+const { title, description, ogImage, canonical, noIndex, ogType = 'website', pubDate, tags = [], jsonLd } = Astro.props;
 import ChatWidget from './ChatWidget.astro';
 import { SITE, SOCIAL, ANALYTICS } from '../utils/constants.ts';
 const canonicalURL = canonical || new URL(Astro.url.pathname, SITE.url).href;
@@ -34,12 +38,15 @@ const pageOGImage = ogImage || SITE.ogImage;
     {noIndex && <meta name="robots" content="noindex, nofollow" />}
     
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:image" content={new URL(pageOGImage, SITE.url).href} />
     <meta property="og:site_name" content={SITE.name} />
+    {ogType === 'article' && pubDate && <meta property="article:published_time" content={new Date(pubDate).toISOString()} />}
+    {ogType === 'article' && <meta property="article:author" content={SITE.name} />}
+    {ogType === 'article' && tags.map(t => <meta property="article:tag" content={t} />)}
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -48,21 +55,40 @@ const pageOGImage = ogImage || SITE.ogImage;
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={new URL(pageOGImage, SITE.url).href} />
     
-    <!-- JSON-LD Person Schema -->
+    <!-- JSON-LD Structured Data (Search & AI Search) -->
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": SITE.name,
-      "jobTitle": SITE.title,
-      "url": SITE.url,
-      "email": SITE.email,
-      "sameAs": Object.values(SOCIAL).filter(v => v.startsWith('http')),
-      "worksFor": {
-        "@type": "Organization",
-        "name": "IIT Hyderabad"
-      },
-      "knowsAbout": ["Remote Sensing", "GIS", "Machine Learning", "Climate Change", "Earth Observation", "Python", "R", "Google Earth Engine"]
-    }, null, 2)} />
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": `${SITE.url}/#person`,
+          "name": SITE.name,
+          "jobTitle": SITE.title,
+          "description": SITE.description,
+          "url": SITE.url,
+          "image": new URL(SITE.ogImage, SITE.url).href,
+          "sameAs": Object.values(SOCIAL).filter(v => v.startsWith('http')),
+          "affiliation": {
+            "@type": "Organization",
+            "name": "Indian Institute of Technology Hyderabad"
+          },
+          "alumniOf": [
+            { "@type": "CollegeOrUniversity", "name": "Vidyasagar University" },
+            { "@type": "CollegeOrUniversity", "name": "Burdwan University" }
+          ],
+          "knowsAbout": ["Urban Climate", "Urban Heat Island", "Remote Sensing", "SAR", "InSAR", "GIS", "Geospatial AI", "Machine Learning", "Google Earth Engine", "WRF Model", "Python", "R", "QGIS", "Environmental Modelling"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": `${SITE.url}/#website`,
+          "url": SITE.url,
+          "name": `${SITE.name} — Urban Climate & Geospatial Researcher`,
+          "publisher": { "@id": `${SITE.url}/#person` },
+          "inLanguage": "en"
+        },
+        ...(jsonLd ? [jsonLd] : [])
+      ]
+    })} />
     
     <!-- Fonts & Translation Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

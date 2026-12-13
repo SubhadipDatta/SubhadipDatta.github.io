@@ -3,7 +3,7 @@ title: "How Geospatial Analysis is Making the Carbon Credit Market Fairer"
 description: "Photo by Nathan Anderson on Unsplash In the battle against climate change, the carbon credit market stands as a crucial mechanism, incentivizing emission red..."
 pubDate: 2024-07-17
 author: "Subhadip Datta"
-categories: ["Remote Sensing and GIS", "Weather and Climate", "ESG"]
+categories: ["ESG & Sustainability", "Remote Sensing & GIS", "Climate & Weather"]
 tags: ["Carbon Credits", "GIS", "Remote Sensing", "ESG"]
 readTime: "4 min read"
 draft: false

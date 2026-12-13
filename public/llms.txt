@@ -1,0 +1,27 @@
+# Subhadip Datta
+
+> Urban Climate & Geospatial Researcher | PhD Scholar at IIT Hyderabad | Open-Source Geospatial Developer (CRAN, PyPI, QGIS) | Founder of BhuCognito Solutions
+
+## Summary
+Subhadip Datta is a Climate Change and Geospatial Researcher with 6+ years of experience in Earth Observation, Remote Sensing (Optical, SAR, InSAR, Thermal), GIS, Geospatial AI/ML, and environmental modelling. He is pursuing a PhD in Climate Change at the Indian Institute of Technology (IIT) Hyderabad, researching the spatio-temporal heterogeneity of cooling ecosystem services in urban and peri-urban lentic systems under anthropogenic stressors.
+
+## Key Pages
+- [Home](https://subhadipdatta.github.io/): Overview, research focus, featured works, and latest insights.
+- [Academic & Professional Profile](https://subhadipdatta.github.io/profile): Experience, education, peer-reviewed publications, open-source tools, reviewer roles, and client testimonials.
+- [Works Showcase](https://subhadipdatta.github.io/works): Selected research projects, applied geospatial work, and open-source software.
+- [BhuCognito Solutions (Services)](https://subhadipdatta.github.io/services): Specialist geospatial consulting, Google Earth Engine scripting, UHI mapping, SAR/InSAR analysis, AI/ML modeling, and 1:1 training.
+- [Blog & Tutorials](https://subhadipdatta.github.io/blog): 19 technical tutorials and research essays on WRF atmospheric modeling, Google Earth Engine, Python/R GIS, Geospatial AI, ESG/Carbon Credits, and scientific writing.
+- [Curriculum Vitae (PDF)](https://subhadipdatta.github.io/cv.pdf): Full 2-page CV.
+- [Contact](https://subhadipdatta.github.io/contact): Project proposal and collaboration inquiry form.
+
+## Peer-Reviewed Publications
+1. Kumar, S., Datta, S., Upadhyay, R., Dey, K., & Pathak, K. (2026). *Time Dependent Settlement Analysis of a Coal Mine Overburden Dump of Jharia Coalfield Using C-Band SAR Data*. Mining, Metallurgy & Exploration (Springer). DOI: https://doi.org/10.1007/s42461-026-01776-w
+2. Datta, S., Das, P., Dutta, D., & Giri, R. K. (2022). *Estimation of Surface Moisture Content using Sentinel-1 C-band SAR Data Through Machine Learning Models*. Journal of the Indian Society of Remote Sensing. DOI: https://doi.org/10.1007/s12524-020-01261-x
+3. Datta, S., & Dash, P. K. (2022). *Remote sensing and GIS applications for monitoring and managing urban forests*. In: Urban Forestry - Recent Advances and Applications (Springer).
+
+## Open-Source Geospatial Packages
+- **GInSARCorW** (R / CRAN): GACOS InSAR atmospheric correction workflow.
+- **ReadDIM** (R / CRAN): Read ESA SNAP processed raster format in R.
+- **ExtractTrainData** (R / CRAN): Extract training values from raster datasets.
+- **SatIOpsT** (Python / PyPI & Anaconda): Satellite Image Operations Toolbox.
+- **Path Sorting** (QGIS Plugin): Network line direction and topology correction tool.

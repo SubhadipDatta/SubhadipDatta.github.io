@@ -3,8 +3,8 @@ title: "AI Humara Job Kha Jayega? — To Train Our Own Foundation Models"
 description: "A short history of automation panic and an argument for learning to build/train AI rather than only fearing it. “AI humara job kha jayega” is not a new sente..."
 pubDate: 2026-09-26
 author: "Subhadip Datta"
-categories: ["Blog", "Report", "Thoughts"]
-tags: ["AI", "Sovereign AI", "IndiaAI Mission", "Foundation Models", "Future of Work"]
+categories: ["Geospatial AI & ML", "Thoughts & Essays"]
+tags: ["Foundation Models", "Sovereign AI", "IndiaAI Mission", "Future of Work"]
 readTime: "17 min read"
 draft: false
 ---

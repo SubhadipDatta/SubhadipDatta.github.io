@@ -3,7 +3,7 @@ title: "Font Selection Guide for Scientific Communication"
 description: "This guide provides evidence-based recommendations for typography in scientific communication, covering presentations, posters, academic papers, and data vis..."
 pubDate: 2025-06-25
 author: "Subhadip Datta"
-categories: ["Tutorials"]
+categories: ["Tutorials & Guides", "Research & Reviews"]
 tags: ["Typography", "Scientific Communication", "Academic Publishing"]
 readTime: "3 min read"
 draft: false

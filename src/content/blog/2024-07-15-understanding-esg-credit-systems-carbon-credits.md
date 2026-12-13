@@ -3,7 +3,7 @@ title: "Understanding ESG Credit Systems: Carbon Credits and Beyond"
 description: "Environmental, Social, and Governance (ESG) criteria are a set of standards for a company's operations that socially conscious investors use to screen potent..."
 pubDate: 2024-07-15
 author: "Subhadip Datta"
-categories: ["Remote Sensing and GIS", "Weather and Climate", "ESG"]
+categories: ["ESG & Sustainability", "Remote Sensing & GIS", "Climate & Weather"]
 tags: ["ESG", "Carbon Credits", "GIS", "Remote Sensing"]
 readTime: "7 min read"
 draft: false

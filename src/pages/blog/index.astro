@@ -16,9 +16,20 @@ const posts = (await getCollection('blog')).filter(p => !p.data.draft).sort((a, 
   }}
 >
   <Section>
-    <div class="max-w-6xl mx-auto" x-data="{ selected: [] }">
-      <!-- Category Filter -->
-      <div class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter posts by category">
+    <div class="max-w-6xl mx-auto" x-data="{ selected: [], query: '' }">
+      <!-- Search & Category Filter -->
+      <div class="mb-8 space-y-4">
+        <div class="max-w-md">
+          <label for="blog-search" class="sr-only">Search posts by title, topic, or tag</label>
+          <input
+            id="blog-search"
+            type="search"
+            x-model="query"
+            placeholder="Search tutorials, WRF, GEE, SAR, Python..."
+            class="input py-2.5 text-sm"
+          />
+        </div>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter posts by category">
         <button 
           type="button"
           @click="selected = []" 
@@ -35,6 +46,7 @@ const posts = (await getCollection('blog')).filter(p => !p.data.draft).sort((a, 
             class="transition-colors"
           >{cat}</button>
         ))}
+        </div>
       </div>
       
       <!-- Posts Grid -->
@@ -42,7 +54,8 @@ const posts = (await getCollection('blog')).filter(p => !p.data.draft).sort((a, 
         {posts.map(post => (
           <div 
             data-categories={JSON.stringify(post.data.categories)}
-            x-show="selected.length === 0 || selected.some(c => JSON.parse($el.dataset.categories).includes(c))" 
+            data-search={`${post.data.title} ${post.data.description} ${post.data.tags.join(' ')}`.toLowerCase()}
+            x-show="(selected.length === 0 || selected.some(c => JSON.parse($el.dataset.categories).includes(c))) && (!query.trim() || $el.dataset.search.includes(query.trim().toLowerCase()))" 
             x-transition:enter="transition-opacity duration-300"
             x-transition:leave="transition-opacity duration-300"
           >

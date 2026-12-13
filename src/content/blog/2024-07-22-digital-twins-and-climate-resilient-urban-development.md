@@ -3,8 +3,8 @@ title: "Digital Twins and Climate-Resilient Urban Development Integrating GIS, S
 description: "Digital twins are virtual replicas of physical entities, processes, or systems that mirror their real-world counterparts in real-time. These sophisticated mo..."
 pubDate: 2024-07-22
 author: "Subhadip Datta"
-categories: ["Remote Sensing and GIS", "Weather and Climate"]
-tags: ["Digital Twins", "GIS", "AI", "IoT", "Climate Resilience"]
+categories: ["Remote Sensing & GIS", "Climate & Weather", "Geospatial AI & ML"]
+tags: ["Digital Twins", "GIS", "Geospatial AI", "IoT", "Climate Resilience"]
 readTime: "11 min read"
 draft: false
 ---

@@ -3,8 +3,8 @@ title: "AI Review: Remote Sensing and GIS Applications for Monitoring and Managi
 description: "1. Scope and Relevance The chapter explores the role of remote sensing (RS) and geographic information systems (GIS) in monitoring, mapping, and managing urb..."
 pubDate: 2025-09-06
 author: "Subhadip Datta"
-categories: ["AI Summary", "Remote Sensing and GIS"]
-tags: ["AI", "Urban Forestry", "Remote Sensing", "GIS"]
+categories: ["Research & Reviews", "Remote Sensing & GIS"]
+tags: ["Urban Forestry", "Remote Sensing", "GIS", "Urban Climate"]
 readTime: "3 min read"
 draft: false
 ---

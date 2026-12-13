@@ -3,8 +3,8 @@ title: "Beginner's Guide: Introduction to Python for Geospatial Data Analysis"
 description: "Python has become a key programming language for geospatial data analysis due to its simplicity, extensive libraries, and strong community support. Whether y..."
 pubDate: 2024-07-19
 author: "Subhadip Datta"
-categories: ["Remote Sensing and GIS", "Tutorials", "Programming"]
-tags: ["GIS", "Remote Sensing", "Python"]
+categories: ["Tutorials & Guides", "Remote Sensing & GIS", "Python, R & GEE"]
+tags: ["Python", "GIS", "Remote Sensing", "Tutorial"]
 readTime: "4 min read"
 draft: false
 ---

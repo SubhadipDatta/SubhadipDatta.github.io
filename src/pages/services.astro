@@ -5,11 +5,26 @@ import ServiceCard from '../components/ServiceCard.astro';
 import Card from '../components/Card.astro';
 import { SOCIAL } from '../utils/constants.ts';
 const services = await import('../data/services.json');
+const serviceJsonLd = {
+  "@type": "ProfessionalService",
+  "name": "BhuCognito Solutions",
+  "description": services.default.overview,
+  "url": "https://subhadipdatta.github.io/services",
+  "founder": { "@id": "https://subhadipdatta.github.io/#person" },
+  "areaServed": "Worldwide",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": services.default.stats.rating,
+    "reviewCount": services.default.stats.reviews,
+    "bestRating": "5"
+  }
+};
 ---
 
 <PageLayout 
   title="BhuCognito Solutions | Virtual Geospatial Partner"
   description="Specialist geospatial support for research, academic, environmental, and urban sustainability projects. Remote sensing, GIS, AI/ML, environmental modelling, and training."
+  jsonLd={serviceJsonLd}
   hero={{
     title: "BhuCognito Solutions",
     subtitle: "Your Virtual Geospatial Partner for Research and Applied Projects",

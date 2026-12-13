@@ -3,8 +3,8 @@ title: "Step-by-Step Tutorial for Analyzing Monthly Mean Land Surface Temperatur
 description: "This tutorial will guide you through the process of collecting and analyzing land surface temperature (LST) data from Landsat series 5, 8, and 9 using Google..."
 pubDate: 2024-07-17
 author: "Subhadip Datta"
-categories: ["Tutorials", "Remote Sensing and GIS", "Programming"]
-tags: ["Google Earth Engine", "LST", "Remote Sensing", "Climate"]
+categories: ["Tutorials & Guides", "Remote Sensing & GIS", "Python, R & GEE"]
+tags: ["Google Earth Engine", "LST", "Remote Sensing", "Urban Climate"]
 readTime: "2 min read"
 draft: false
 ---

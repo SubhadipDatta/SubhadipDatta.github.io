@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://subhadipdatta.github.io/sitemap-index.xml
+# AI / LLM summary: https://subhadipdatta.github.io/llms.txt

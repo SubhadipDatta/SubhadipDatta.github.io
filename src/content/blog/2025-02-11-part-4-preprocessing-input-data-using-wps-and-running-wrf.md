@@ -3,8 +3,8 @@ title: "Part-4 | Preprocessing Input Data using WPS and Running the WRF Model"
 description: "In this part of the blog series, we will walk through the preprocessing steps and execution of the Weather Research and Forecasting (WRF) Model using NCEP GD..."
 pubDate: 2025-02-11
 author: "Subhadip Datta"
-categories: ["Weather and Climate", "Programming", "Tutorials"]
-tags: ["climate", "WRF", "tutorial"]
+categories: ["Climate & Weather", "Tutorials & Guides", "Python, R & GEE"]
+tags: ["WRF", "WPS", "Climate Modeling", "Tutorial"]
 readTime: "2 min read"
 draft: false
 ---

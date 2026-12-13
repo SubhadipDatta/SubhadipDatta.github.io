@@ -3,7 +3,7 @@ title: "Tools for Geospatial Data Analysis"
 description: "In the evolving landscape of data science, geospatial analysis has emerged as the fourth dimension that leverages location-based data to uncover patterns, re..."
 pubDate: 2024-07-16
 author: "Subhadip Datta"
-categories: ["Remote Sensing and GIS", "Programming"]
+categories: ["Remote Sensing & GIS", "Python, R & GEE"]
 tags: ["GIS", "Python", "R", "QGIS"]
 readTime: "4 min read"
 draft: false

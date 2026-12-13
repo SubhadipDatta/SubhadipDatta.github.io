@@ -3,8 +3,8 @@ title: "Part-1 | Step-by-Step Guide: Installing WRF on Windows Subsystem for Lin
 description: "The Weather Research and Forecasting (WRF) Model is a sophisticated numerical weather prediction system designed for both atmospheric research and operationa..."
 pubDate: 2025-02-09
 author: "Subhadip Datta"
-categories: ["Weather and Climate", "Tutorials", "Programming"]
-tags: ["climate change", "WRF", "WSL", "tutorial"]
+categories: ["Climate & Weather", "Tutorials & Guides", "Python, R & GEE"]
+tags: ["WRF", "WSL", "Climate Modeling", "Tutorial"]
 readTime: "7 min read"
 draft: false
 ---

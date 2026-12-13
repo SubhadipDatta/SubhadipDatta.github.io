@@ -28,15 +28,14 @@ export const NAV_ITEMS = [
 ];
 
 export const CATEGORIES = [
-  'Weather and Climate',
-  'Programming',
-  'AI Summary',
-  'Remote Sensing and GIS',
-  'ESG',
-  'Tutorials',
-  'Blog',
-  'Report',
-  'Thoughts'
+  'Remote Sensing & GIS',
+  'Climate & Weather',
+  'Geospatial AI & ML',
+  'Python, R & GEE',
+  'Tutorials & Guides',
+  'Research & Reviews',
+  'ESG & Sustainability',
+  'Thoughts & Essays'
 ];
 
 // Set your GoatCounter site code (e.g. 'subhadipdatta') to enable site analytics & blog view counts

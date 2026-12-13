@@ -18,9 +18,21 @@ const { title, description, pubDate, author, categories, tags, readTime, coverIm
 const { SITE, ANALYTICS } = await import('../utils/constants.ts');
 const gcCode = ANALYTICS.goatcounterCode;
 const postUrl = canonical || new URL(Astro.url.pathname, SITE.url).href;
+const blogPostingLd = {
+  "@type": "BlogPosting",
+  "headline": title,
+  "description": description,
+  "datePublished": new Date(pubDate).toISOString(),
+  "author": { "@id": `${SITE.url}/#person` },
+  "publisher": { "@id": `${SITE.url}/#person` },
+  "mainEntityOfPage": postUrl,
+  "url": postUrl,
+  "keywords": [...categories, ...tags].join(', '),
+  "articleSection": categories[0] || "Geospatial & Climate"
+};
 ---
 
-<BaseLayout title={title} description={description} canonical={canonical}>
+<BaseLayout title={title} description={description} canonical={canonical} ogType="article" pubDate={pubDate} tags={tags} jsonLd={blogPostingLd}>
   <article class="container-custom pt-24 pb-12 lg:pt-28 lg:pb-16">
     <header class="max-w-4xl mx-auto mb-8 pb-8 border-b border-[#EAE8E1] dark:border-[#2E2924]">
       <a href="/blog" class="inline-flex items-center gap-1.5 text-sm font-medium text-[#6B6B6B] dark:text-[#B09785] hover:text-[#301C0E] dark:hover:text-[#FFF8EA] transition-colors mb-5">

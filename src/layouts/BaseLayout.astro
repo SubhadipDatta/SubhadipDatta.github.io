@@ -10,11 +10,15 @@ interface Props {
   ogImage?: string;
   canonical?: string;
   noIndex?: boolean;
+  ogType?: 'website' | 'article';
+  pubDate?: string;
+  tags?: string[];
+  jsonLd?: Record<string, any>;
 }
-const { title, description, ogImage, canonical, noIndex } = Astro.props;
+const { title, description, ogImage, canonical, noIndex, ogType, pubDate, tags, jsonLd } = Astro.props;
 ---
 
-<Layout title={title} description={description} ogImage={ogImage} canonical={canonical} noIndex={noIndex}>
+<Layout title={title} description={description} ogImage={ogImage} canonical={canonical} noIndex={noIndex} ogType={ogType} pubDate={pubDate} tags={tags} jsonLd={jsonLd}>
   <Header />
   <main class="flex-1" id="main-content">
     <slot />
