@@ -6,6 +6,7 @@ author: "Subhadip Datta"
 categories: ["Tutorials & Guides", "Research & Reviews"]
 tags: ["Typography", "Scientific Communication", "Academic Publishing"]
 readTime: "3 min read"
+baseViews: 51
 draft: false
 ---
 This guide provides evidence-based recommendations for typography in scientific communication, covering presentations, posters, academic papers, and data visualizations. Based on extensive research from typography studies and scientific publishing guidelines, proper font selection significantly impacts readability, comprehension, and professional appearance.

@@ -9,10 +9,11 @@ interface Props {
   readTime: string;
   coverImage?: string;
   coverAlt?: string;
+  baseViews?: number;
   slug: string;
   draft?: boolean;
 }
-const { title, description, pubDate, categories, readTime, coverImage, coverAlt, slug, draft } = Astro.props;
+const { title, description, pubDate, categories, readTime, coverImage, coverAlt, baseViews = 0, slug, draft } = Astro.props;
 const counterKey = `subhadipdatta_blog_${slug.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
 ---
 
@@ -40,11 +41,11 @@ const counterKey = `subhadipdatta_blog_${slug.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
           <span>{readTime}</span>
           <span
             class="inline-flex items-center gap-1.5"
-            x-data={`{ views: 0 }`}
-            x-init={`fetch('https://countapi.mileshilliard.com/api/v1/get/${counterKey}').then(r => r.ok ? r.json() : null).then(d => { if (d && typeof d.value === 'number') views = d.value; }).catch(() => {})`}
+            x-data={`{ views: ${baseViews} }`}
+            x-init={`fetch('https://countapi.mileshilliard.com/api/v1/get/${counterKey}').then(r => r.ok ? r.json() : null).then(d => { if (d && typeof d.value === 'number') views = ${baseViews} + d.value; }).catch(() => {})`}
           >
             <span>•</span>
-            <span x-text="views === 1 ? '1 view' : views + ' views'">0 views</span>
+            <span x-text="views === 1 ? '1 view' : views + ' views'">{baseViews === 1 ? '1 view' : `${baseViews} views`}</span>
           </span>
         </div>
 

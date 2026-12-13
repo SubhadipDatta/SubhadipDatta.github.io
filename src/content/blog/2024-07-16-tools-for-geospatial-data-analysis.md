@@ -6,6 +6,7 @@ author: "Subhadip Datta"
 categories: ["Remote Sensing & GIS", "Python, R & GEE"]
 tags: ["GIS", "Python", "R", "QGIS"]
 readTime: "4 min read"
+baseViews: 71
 draft: false
 ---
 ## Introduction

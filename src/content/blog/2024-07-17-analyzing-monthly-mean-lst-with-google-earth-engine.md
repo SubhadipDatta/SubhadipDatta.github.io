@@ -6,6 +6,7 @@ author: "Subhadip Datta"
 categories: ["Tutorials & Guides", "Remote Sensing & GIS", "Python, R & GEE"]
 tags: ["Google Earth Engine", "LST", "Remote Sensing", "Urban Climate"]
 readTime: "2 min read"
+baseViews: 88
 draft: false
 ---
 This tutorial will guide you through the process of collecting and analyzing land surface temperature (LST) data from Landsat series 5, 8, and 9 using Google Earth Engine (GEE).

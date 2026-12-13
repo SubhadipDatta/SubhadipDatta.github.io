@@ -6,6 +6,7 @@ author: "Subhadip Datta"
 categories: ["Geospatial AI & ML", "Thoughts & Essays"]
 tags: ["Foundation Models", "Sovereign AI", "IndiaAI Mission", "Future of Work"]
 readTime: "17 min read"
+baseViews: 8
 draft: false
 ---
 **A short history of automation panic and an argument for learning to build/train AI rather than only fearing it.**

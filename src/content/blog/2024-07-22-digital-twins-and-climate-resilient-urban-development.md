@@ -6,6 +6,7 @@ author: "Subhadip Datta"
 categories: ["Remote Sensing & GIS", "Climate & Weather", "Geospatial AI & ML"]
 tags: ["Digital Twins", "GIS", "Geospatial AI", "IoT", "Climate Resilience"]
 readTime: "11 min read"
+baseViews: 40
 draft: false
 ---
 ## 1. Introduction

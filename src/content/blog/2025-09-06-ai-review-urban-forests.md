@@ -6,6 +6,7 @@ author: "Subhadip Datta"
 categories: ["Research & Reviews", "Remote Sensing & GIS"]
 tags: ["Urban Forestry", "Remote Sensing", "GIS", "Urban Climate"]
 readTime: "3 min read"
+baseViews: 15
 draft: false
 ---
 **1. Scope and Relevance**

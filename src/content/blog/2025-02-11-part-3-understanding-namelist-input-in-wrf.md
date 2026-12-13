@@ -6,6 +6,7 @@ author: "Subhadip Datta"
 categories: ["Climate & Weather", "Tutorials & Guides", "Python, R & GEE"]
 tags: ["WRF", "namelist.input", "Climate Modeling", "Tutorial"]
 readTime: "3 min read"
+baseViews: 196
 draft: false
 ---
 The **namelist.input** file is the main configuration file for running the **Weather Research and Forecasting (WRF) Model**. It controls **physics schemes, numerical integration, output frequency, domain nesting, and boundary conditions**.

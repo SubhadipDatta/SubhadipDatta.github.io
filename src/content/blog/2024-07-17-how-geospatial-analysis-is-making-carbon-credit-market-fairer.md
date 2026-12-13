@@ -6,6 +6,7 @@ author: "Subhadip Datta"
 categories: ["ESG & Sustainability", "Remote Sensing & GIS", "Climate & Weather"]
 tags: ["Carbon Credits", "GIS", "Remote Sensing", "ESG"]
 readTime: "4 min read"
+baseViews: 14
 draft: false
 ---
 Photo by Nathan Anderson on Unsplash

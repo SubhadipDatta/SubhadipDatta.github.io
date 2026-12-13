@@ -6,6 +6,7 @@ author: "Subhadip Datta"
 categories: ["Climate & Weather", "Tutorials & Guides", "Python, R & GEE"]
 tags: ["WRF", "WPS", "Climate Modeling", "Tutorial"]
 readTime: "2 min read"
+baseViews: 127
 draft: false
 ---
 In this part of the blog series, we will walk through the preprocessing steps and execution of the **Weather Research and Forecasting (WRF) Model** using **NCEP GDAS Final Analysis (ds083.3) data** for the period **2025-02-01 00:00 to 2025-02-10 06:00**.

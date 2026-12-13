@@ -6,6 +6,7 @@ author: "Subhadip Datta"
 categories: ["Research & Reviews", "Remote Sensing & GIS", "Geospatial AI & ML"]
 tags: ["SAR", "Sentinel-1", "Soil Moisture", "Machine Learning", "Remote Sensing"]
 readTime: "3 min read"
+baseViews: 25
 draft: false
 ---
 **1. Scope and Relevance**

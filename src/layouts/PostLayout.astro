@@ -12,9 +12,10 @@ interface Props {
   readTime: string;
   coverImage?: string;
   coverAlt?: string;
+  baseViews?: number;
   canonical?: string;
 }
-const { title, description, pubDate, author, categories, tags, readTime, coverImage, coverAlt, canonical } = Astro.props;
+const { title, description, pubDate, author, categories, tags, readTime, coverImage, coverAlt, baseViews = 0, canonical } = Astro.props;
 const { SITE } = await import('../utils/constants.ts');
 const postUrl = canonical || new URL(Astro.url.pathname, SITE.url).href;
 const slug = Astro.url.pathname.replace(/^\/blog\/|\/$/g, '');
@@ -49,19 +50,17 @@ const blogPostingLd = {
         <span>{author}</span>
         <span
           class="inline-flex items-center gap-2"
-          x-data={`{ views: null }`}
+          x-data={`{ views: ${baseViews} }`}
           x-init={`
             fetch('https://countapi.mileshilliard.com/api/v1/hit/${counterKey}')
               .then(r => r.ok ? r.json() : null)
               .then(d => {
-                if (d && typeof d.value === 'number') views = d.value;
+                if (d && typeof d.value === 'number') views = ${baseViews} + d.value;
               }).catch(() => {})
           `}
-          x-show="views !== null"
-          style="display: none;"
         >
           <span>•</span>
-          <span x-text="views === 1 ? '1 view' : views + ' views'"></span>
+          <span x-text="views === 1 ? '1 view' : views + ' views'">{baseViews === 1 ? '1 view' : `${baseViews} views`}</span>
         </span>
       </div>
 

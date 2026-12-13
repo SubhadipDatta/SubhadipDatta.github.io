@@ -6,6 +6,7 @@ author: "Subhadip Datta"
 categories: ["Climate & Weather", "Remote Sensing & GIS", "ESG & Sustainability"]
 tags: ["E-Waste", "Climate Change", "GIS", "IoT"]
 readTime: "4 min read"
+baseViews: 20
 draft: false
 ---
 #### Introduction

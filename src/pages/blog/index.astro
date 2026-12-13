@@ -69,6 +69,7 @@ const posts = (await getCollection('blog')).filter(p => !p.data.draft).sort((a, 
               readTime={post.data.readTime}
               coverImage={post.data.coverImage}
               coverAlt={post.data.coverAlt}
+              baseViews={post.data.baseViews}
               slug={post.slug}
               draft={post.data.draft}
             />

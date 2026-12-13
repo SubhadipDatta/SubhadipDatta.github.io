@@ -12,6 +12,7 @@ const blog = defineCollection({
     readTime: z.string(),
     coverImage: z.string().optional(),
     coverAlt: z.string().optional(),
+    baseViews: z.number().int().nonnegative().default(0),
     draft: z.boolean().default(false),
   }),
 });

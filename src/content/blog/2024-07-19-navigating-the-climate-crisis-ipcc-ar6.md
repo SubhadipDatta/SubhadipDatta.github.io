@@ -6,6 +6,7 @@ author: "Subhadip Datta"
 categories: ["Climate & Weather", "ESG & Sustainability"]
 tags: ["Climate Change", "IPCC AR6", "ESG"]
 readTime: "4 min read"
+baseViews: 7
 draft: false
 ---
 #### Introduction
