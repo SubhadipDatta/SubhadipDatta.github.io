@@ -1,0 +1,143 @@
+---
+import PageLayout from '../../../layouts/PageLayout.astro';
+import Section from '../../../components/Section.astro';
+import trainings from '../../../data/trainings.json';
+
+export async function getStaticPaths() {
+  return trainings.map(course => ({
+    params: { slug: course.slug },
+    props: { course },
+  }));
+}
+
+const { course } = Astro.props;
+---
+
+<PageLayout
+  title={`${course.title} | Training | BhuCognito Solutions`}
+  description={course.summary}
+  hero={{
+    title: course.title,
+    subtitle: `${course.code} • ${course.level} • ${course.duration} Online Cohort`,
+    ctaPrimary: { label: "Notify Me When Batch Starts", href: "/contact" },
+    ctaSecondary: { label: "All Training Courses", href: "/services/training" }
+  }}
+>
+  <Section>
+    <div class="max-w-5xl mx-auto space-y-8">
+      <!-- Top Blinking Status Banner -->
+      <div
+        class="rounded-2xl border-2 border-amber-400/70 dark:border-amber-500/50 bg-amber-100/80 dark:bg-amber-950/60 px-6 py-4 text-center animate-pulse shadow-sm"
+        role="status"
+      >
+        <p class="text-sm sm:text-base font-bold text-amber-950 dark:text-amber-200 tracking-wide">
+          ⏳ Courses have not started yet — Come back soon!
+        </p>
+        <p class="text-xs sm:text-sm text-amber-900/90 dark:text-amber-300/90 mt-1">
+          This course is scheduled for upcoming online cohorts. Review the syllabus below and <a href="/contact" class="underline font-semibold">register interest</a> for launch dates.
+        </p>
+      </div>
+
+      <!-- Key Course Facts Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="card p-5">
+          <p class="font-mono text-xs uppercase tracking-wider text-[#6B6B6B] dark:text-[#B09785]">Pricing</p>
+          <p class="text-2xl font-bold font-mono gradient-text mt-1">{course.pricing.inr} <span class="text-sm font-normal">({course.pricing.usd})</span></p>
+          <p class="text-xs text-[#6B6B6B] dark:text-[#B09785] mt-1">{course.pricing.note}</p>
+        </div>
+
+        <div class="card p-5">
+          <p class="font-mono text-xs uppercase tracking-wider text-[#6B6B6B] dark:text-[#B09785]">Timeline</p>
+          <p class="text-xl font-bold text-[#21201E] dark:text-[#F2EDE9] mt-1">{course.duration}</p>
+          <p class="text-xs text-[#6B6B6B] dark:text-[#B09785] mt-1">{course.schedule}</p>
+        </div>
+
+        <div class="card p-5">
+          <p class="font-mono text-xs uppercase tracking-wider text-[#6B6B6B] dark:text-[#B09785]">Delivery Mode</p>
+          <p class="text-base font-bold text-[#21201E] dark:text-[#F2EDE9] mt-1">{course.format}</p>
+          <p class="text-xs text-[#6B6B6B] dark:text-[#B09785] mt-1">Live instructor-led labs + recordings</p>
+        </div>
+
+        <div class="card p-5 border-amber-300/60 dark:border-amber-700/50">
+          <p class="font-mono text-xs uppercase tracking-wider text-amber-800 dark:text-amber-300">Certificate Policy</p>
+          <p class="text-base font-bold text-[#21201E] dark:text-[#F2EDE9] mt-1">No Certificate</p>
+          <p class="text-xs text-[#6B6B6B] dark:text-[#B09785] mt-1">100% skill & portfolio focused</p>
+        </div>
+      </div>
+
+      <!-- Course Overview & Outcomes -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 card p-6 sm:p-8 space-y-4">
+          <h2 class="text-xl font-bold text-[#21201E] dark:text-[#F2EDE9]">Course Overview</h2>
+          <p class="text-sm sm:text-base text-[#6B6B6B] dark:text-[#C7B9AE] leading-relaxed">{course.summary}</p>
+          <div class="p-4 rounded-xl bg-[#FAF8F5] dark:bg-[#141210] border border-[#EAE8E1] dark:border-[#2E2924]">
+            <p class="text-xs font-mono uppercase tracking-wider text-accent-700 dark:text-accent-400 mb-1">Important Note on Certification</p>
+            <p class="text-sm text-[#21201E] dark:text-[#E7E1DA]">{course.certificatePolicy}</p>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-[#21201E] dark:text-[#F2EDE9] mb-2">Prerequisites</h3>
+            <p class="text-sm text-[#6B6B6B] dark:text-[#C7B9AE]">{course.prerequisites}</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 card p-6 sm:p-8 space-y-5">
+          <div>
+            <h2 class="text-xl font-bold text-[#21201E] dark:text-[#F2EDE9] mb-3">What You Will Build & Learn</h2>
+            <ul class="space-y-2.5">
+              {course.outcomes.map(item => (
+                <li class="flex items-start gap-2.5 text-sm text-[#6B6B6B] dark:text-[#C7B9AE]">
+                  <svg class="w-4 h-4 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="pt-4 border-t border-[#EAE8E1] dark:border-[#2E2924]">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-[#6B6B6B] dark:text-[#B09785] mb-2">Tools & Datasets</h3>
+            <div class="flex flex-wrap gap-1.5">
+              {course.tools.map(t => <span class="badge badge-primary">{t}</span>)}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly Timeline & Syllabus -->
+      <div class="space-y-4">
+        <h2 class="text-2xl font-bold text-[#21201E] dark:text-[#F2EDE9]">Weekly Timeline & Syllabus</h2>
+        <div class="space-y-4">
+          {course.modules.map(mod => (
+            <article class="card p-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <h3 class="text-lg font-semibold text-[#21201E] dark:text-[#F2EDE9]">{mod.title}</h3>
+                <span class="badge badge-accent whitespace-nowrap self-start sm:self-auto">{mod.week}</span>
+              </div>
+              <ul class="space-y-2">
+                {mod.topics.map(topic => (
+                  <li class="flex items-start gap-2 text-sm text-[#6B6B6B] dark:text-[#C7B9AE]">
+                    <span class="text-accent-600 dark:text-accent-400 font-bold">•</span>
+                    <span>{topic}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <!-- Ideal For + CTA -->
+      <div class="card p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <h3 class="text-lg font-bold text-[#21201E] dark:text-[#F2EDE9] mb-2">Who Should Join</h3>
+          <div class="flex flex-wrap gap-2">
+            {course.audience.map(a => <span class="badge badge-slate">{a}</span>)}
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3 flex-shrink-0">
+          <a href="/services/training" class="btn-outline">All Courses</a>
+          <a href="/contact" class="btn-primary">Notify Me / Inquire</a>
+        </div>
+      </div>
+    </div>
+  </Section>
+</PageLayout>

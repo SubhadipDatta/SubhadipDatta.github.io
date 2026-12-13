@@ -5,6 +5,7 @@ const experience = (await import('../data/experience.json')).default;
 const education = (await import('../data/education.json')).default;
 const tools = (await import('../data/tools.json')).default;
 const services = (await import('../data/services.json')).default;
+const trainings = (await import('../data/trainings.json')).default;
 const posts = (await getCollection('blog'))
   .filter(p => !p.data.draft)
   .sort((a, b) => new Date(b.data.pubDate).valueOf() - new Date(a.data.pubDate).valueOf());
@@ -25,6 +26,7 @@ const chatFacts = {
   expReply: `6+ years of experience including: ${experience.slice(0, 4).map(e => `${e.role} at ${e.organization} (${e.duration})`).join('; ')}.`,
   eduReply: education.map(e => `${e.degree} — ${e.institution} (${e.duration})`).join(' | '),
   reviewsReply: `BhuCognito Solutions holds a ${services.stats?.rating || '4.7'}/5 overall rating across ${services.stats?.reviews || 4} LinkedIn Services reviews.`,
+  trainingReply: `BhuCognito offers ${trainings.length} upcoming online live courses (no certificate, skill & portfolio focused): ${trainings.map(c => `${c.title} (${c.duration}, ${c.pricing.inr})`).join('; ')}. Courses have not started yet—check the Training page for updates!`,
   blogReply: `The blog has ${posts.length} articles & tutorials${posts[0] ? `, including the latest: "${posts[0].data.title}"` : ''}. Topics cover WRF modeling, Google Earth Engine, Python/R GIS, Geospatial AI, and scientific writing.`
 };
 ---
@@ -64,7 +66,12 @@ const chatFacts = {
           reply: { text: this.facts.researchReply, link: { label: 'Explore Research & Works →', href: '/works' } }
         },
         {
-          keys: ['service', 'bhucognito', 'consult', 'hire', 'freelanc', 'project', 'pricing', 'cost', 'fee', 'proposal', 'train', 'mentor', 'workshop', 'collaborat'],
+          keys: ['training', 'course', 'courses', 'learn qgis', 'qgis course', 'syllabus', 'fee', 'fees', 'workshop'],
+          boost: (s) => (s.includes('course') || s.includes('training')) ? 2 : 0,
+          reply: { text: this.facts.trainingReply, link: { label: 'View Training Courses →', href: '/services/training' } }
+        },
+        {
+          keys: ['service', 'bhucognito', 'consult', 'hire', 'freelanc', 'project', 'pricing', 'cost', 'proposal', 'mentor', 'collaborat'],
           boost: (s) => (s.includes('bhucognito') || s.includes('service') || s.includes('proposal')) ? 2 : 0,
           reply: { text: this.facts.servicesReply, link: { label: 'Explore BhuCognito Services →', href: '/services' } }
         },

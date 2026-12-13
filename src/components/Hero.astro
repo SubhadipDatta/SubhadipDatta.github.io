@@ -4,10 +4,11 @@ interface Props {
   subtitle?: string;
   ctaPrimary?: { label: string; href: string };
   ctaSecondary?: { label: string; href: string };
+  ctaTertiary?: { label: string; href: string };
   showSocial?: boolean;
   isHome?: boolean;
 }
-const { title, subtitle, ctaPrimary, ctaSecondary, showSocial = false, isHome = false } = Astro.props;
+const { title, subtitle, ctaPrimary, ctaSecondary, ctaTertiary, showSocial = false, isHome = false } = Astro.props;
 const { SOCIAL } = await import('../utils/constants.ts');
 ---
 
@@ -94,7 +95,7 @@ const { SOCIAL } = await import('../utils/constants.ts');
             {subtitle}
           </p>
         )}
-        {(ctaPrimary || ctaSecondary) && (
+        {(ctaPrimary || ctaSecondary || ctaTertiary) && (
           <div class="flex flex-wrap items-center justify-center gap-3 mt-5">
             {ctaPrimary && (
               <a href={ctaPrimary.href} class="btn-primary">
@@ -104,6 +105,11 @@ const { SOCIAL } = await import('../utils/constants.ts');
             {ctaSecondary && (
               <a href={ctaSecondary.href} class="btn-outline">
                 {ctaSecondary.label}
+              </a>
+            )}
+            {ctaTertiary && (
+              <a href={ctaTertiary.href} class="btn-secondary">
+                {ctaTertiary.label}
               </a>
             )}
           </div>

@@ -1,0 +1,175 @@
+[
+  {
+    "slug": "basic-gis-with-qgis",
+    "code": "BC-101",
+    "level": "Beginner",
+    "title": "Basic GIS with QGIS & Spatial Foundations",
+    "tagline": "Master spatial theory and hands-on QGIS workflows—from coordinate systems to publication-grade cartography.",
+    "summary": "A structured, hands-on foundational course blending concise GIS theory with practical QGIS exercises. Ideal for students, researchers, planners, and professionals transitioning into spatial analysis without relying on expensive commercial licenses.",
+    "format": "100% Online (Live Interactive + Session Recordings)",
+    "certificatePolicy": "No Certificate Issued (Skill & Portfolio Focused — you graduate with reproducible QGIS project files & publication-ready maps)",
+    "duration": "2 Weeks",
+    "schedule": "4 Live Sessions (Sat & Sun, 2 hrs/session • 8 hrs live + guided labs)",
+    "pricing": {
+      "inr": "₹2,499",
+      "usd": "$35",
+      "note": "Indicative cohort fee • Student/researcher friendly • Free open-source tools only"
+    },
+    "prerequisites": "No prior GIS experience required. A laptop (Windows, macOS, or Linux) with QGIS LTS installed (guided in Session 0).",
+    "tools": ["QGIS (Free & Open-Source)", "OpenStreetMap Data", "Natural Earth & SRTM DEM"],
+    "outcomes": [
+      "Understand vector vs. raster data models, topology, and spatial database concepts",
+      "Choose and transform Coordinate Reference Systems (CRS / EPSG / UTM) without distortion errors",
+      "Digitize features, join tabular CSV data, and run attribute & spatial queries",
+      "Perform core vector geoprocessing (buffer, clip, intersect, dissolve) and DEM terrain basics",
+      "Design clean, print-ready thematic maps with scale bars, legends, and inset maps"
+    ],
+    "modules": [
+      {
+        "week": "Week 1 • Sessions 1–2",
+        "title": "GIS Theory, Projections & Spatial Data Handling",
+        "topics": [
+          "What is GIS? Vector (points, lines, polygons) vs. Raster data structures & scale",
+          "Geodesy essentials: Datums (WGS84), Geographic vs. Projected CRS (UTM zones), avoiding area/distance mistakes",
+          "QGIS interface, GeoPackage (.gpkg) management, loading OpenStreetMap & CSV coordinates",
+          "Lab 1: Reprojecting multi-source spatial layers and creating a clean study-area GeoPackage"
+        ]
+      },
+      {
+        "week": "Week 2 • Sessions 3–4",
+        "title": "Geoprocessing, Spatial Queries & Thematic Cartography",
+        "topics": [
+          "Digitization, attribute table editing, field calculator, and table joins",
+          "Core spatial analysis: Buffers, clip, intersect, spatial joins, and zonal statistics with DEMs",
+          "Cartographic principles: Colorblind-safe palettes, symbology classification, Print Layout composer",
+          "Capstone Mini-Project: Produce a multi-panel Urban/Environmental Site Map ready for a report or thesis"
+        ]
+      }
+    ],
+    "audience": ["Undergraduate & Master's students", "PhD scholars starting spatial work", "Environmental & urban planners", "NGO & development analysts"]
+  },
+  {
+    "slug": "basic-rs-satellite-qgis",
+    "code": "BC-102",
+    "level": "Beginner–Intermediate",
+    "title": "Basic Remote Sensing & Satellite Data Analysis with QGIS",
+    "tagline": "Decode satellite imagery, spectral bands, and Land Use/Land Cover (LULC) mapping in QGIS.",
+    "summary": "Learn the physics and practical workflows of Earth Observation using open satellite missions (Sentinel-2 & Landsat) inside QGIS. Covers electromagnetic fundamentals, band composites, spectral indices, and supervised LULC classification.",
+    "format": "100% Online (Live Interactive + Session Recordings)",
+    "certificatePolicy": "No Certificate Issued (Skill & Portfolio Focused — you graduate with classified LULC maps, index rasters & accuracy reports)",
+    "duration": "3 Weeks",
+    "schedule": "6 Live Sessions (Sat & Sun, 2 hrs/session • 12 hrs live + guided labs)",
+    "pricing": {
+      "inr": "₹3,499",
+      "usd": "$49",
+      "note": "Indicative cohort fee • Uses 100% free ESA Copernicus & USGS EarthExplorer datasets"
+    },
+    "prerequisites": "Basic familiarity with QGIS interface (or completion of BC-101). No coding background required.",
+    "tools": ["QGIS", "Semi-Automatic Classification Plugin (SCP)", "Copernicus Sentinel-2", "USGS Landsat 8/9"],
+    "outcomes": [
+      "Explain electromagnetic spectrum interactions, atmospheric windows, and spatial/spectral/temporal/radiometric resolutions",
+      "Search, filter, and download cloud-free Sentinel-2 and Landsat Level-2 surface reflectance imagery",
+      "Build True Color, False Color (NIR), and Urban composites to interpret vegetation, water, and built-up areas",
+      "Compute and interpret spectral indices (NDVI, NDWI, NDBI) using QGIS Raster Calculator",
+      "Run supervised LULC classification and perform confusion-matrix accuracy assessment"
+    ],
+    "modules": [
+      {
+        "week": "Week 1 • Sessions 1–2",
+        "title": "Remote Sensing Physics, Sensors & Imagery Acquisition",
+        "topics": [
+          "EM spectrum, spectral reflectance curves (vegetation, soil, water, built-up), and sensor resolutions",
+          "Overview of Landsat 5/8/9, Sentinel-2 MSI, MODIS, and Sentinel-1 SAR capabilities",
+          "Downloading analysis-ready surface reflectance scenes from Copernicus Browser & USGS EarthExplorer",
+          "Lab 1: Band stacking, virtual rasters, clipping to AOI, and False Color Composite interpretation"
+        ]
+      },
+      {
+        "week": "Week 2 • Sessions 3–4",
+        "title": "Preprocessing, Band Math & Spectral Indices",
+        "topics": [
+          "DN vs. Radiance vs. Surface Reflectance (Level-1 vs. Level-2 products) & cloud masking basics",
+          "Band combinations for vegetation health, urban sprawl, and water body delineation",
+          "Spectral Indices in QGIS: NDVI, NDWI/MNDWI, NDBI, and thresholding techniques",
+          "Lab 2: Multi-year vegetation and water change comparison map"
+        ]
+      },
+      {
+        "week": "Week 3 • Sessions 5–6",
+        "title": "Supervised LULC Classification & Accuracy Assessment",
+        "topics": [
+          "Training ROI selection strategy and spectral signature separability using SCP",
+          "Running Maximum Likelihood & Random Forest classification inside QGIS",
+          "Post-classification sieve/cleanup and validation using Confusion Matrix & Kappa statistics",
+          "Capstone Mini-Project: End-to-end LULC Map + Area Statistics Table for your chosen city/watershed"
+        ]
+      }
+    ],
+    "audience": ["Remote sensing beginners", "Geography, Ecology & Civil/Env Engineering students", "Research assistants", "GIS analysts adding EO skills"]
+  },
+  {
+    "slug": "applied-geospatial-qgis-gee-geoai",
+    "code": "BC-103",
+    "level": "Intermediate • Trending",
+    "title": "Applied Geospatial Workflows: QGIS Automation, GEE & GeoAI Intro",
+    "tagline": "Bridge desktop QGIS with cloud-scale Google Earth Engine, Python automation, and modern Geospatial AI workflows.",
+    "summary": "Designed around current 2026 research and industry demand: stop clicking repetitive steps manually. Learn QGIS Graphical Modeler, introductory Python scripting, Google Earth Engine (GEE) for time-series LST/NDVI, and foundational Geospatial AI workflows.",
+    "format": "100% Online (Live Interactive + Session Recordings)",
+    "certificatePolicy": "No Certificate Issued (Skill & Portfolio Focused — you graduate with reusable QGIS models, GEE scripts & reproducible pipelines)",
+    "duration": "4 Weeks",
+    "schedule": "8 Live Sessions (Sat & Sun, 2 hrs/session • 16 hrs live + reproducible code templates)",
+    "pricing": {
+      "inr": "₹4,999",
+      "usd": "$69",
+      "note": "Indicative cohort fee • Includes GEE starter templates & reproducible workflow notebooks"
+    },
+    "prerequisites": "Working knowledge of GIS & Remote Sensing fundamentals (BC-101/BC-102 equivalent). Basic familiarity with code logic helpful.",
+    "tools": ["QGIS Model Designer & PyQGIS", "Google Earth Engine (GEE)", "Python / GeoPandas", "Random Forest / ML Classification"],
+    "outcomes": [
+      "Automate multi-step vector and raster pipelines using QGIS Graphical Modeler and batch processing",
+      "Write clean introductory Python/PyQGIS scripts to process folders of geospatial layers reproducibly",
+      "Run cloud-scale multi-year Land Surface Temperature (LST) & UHI time-series analysis in Google Earth Engine",
+      "Train and evaluate ML classification models combining Sentinel-2 + terrain/spectral features (GeoAI workflow)",
+      "Package reproducible research workflows ready for journal supplements, thesis appendices, or client delivery"
+    ],
+    "modules": [
+      {
+        "week": "Week 1 • Sessions 1–2",
+        "title": "QGIS Workflow Automation & Batch Pipelines",
+        "topics": [
+          "Why reproducibility matters in modern research and consulting",
+          "Building reusable pipelines in QGIS Graphical Modeler (inputs, conditionals, batch execution)",
+          "Intro to PyQGIS console & Python geospatial ecosystem (GeoPandas, Rasterio overview)"
+        ]
+      },
+      {
+        "week": "Week 2 • Sessions 3–4",
+        "title": "Cloud-Scale Earth Observation with Google Earth Engine",
+        "topics": [
+          "GEE architecture: ImageCollections, server-side vs. client-side execution, filtering & cloud masking",
+          "Extracting multi-year monthly mean Land Surface Temperature (LST) and NDVI time series",
+          "Exporting cloud-processed GeoTIFFs and CSV statistics directly into QGIS"
+        ]
+      },
+      {
+        "week": "Week 3 • Sessions 5–6",
+        "title": "Intro to Geospatial AI & ML Land Cover / Environmental Modeling",
+        "topics": [
+          "Feature engineering from optical, thermal, and terrain layers",
+          "Sampling training points without spatial autocorrelation pitfalls",
+          "Random Forest classification & regression in GEE / Python with validation metrics"
+        ]
+      },
+      {
+        "week": "Week 4 • Sessions 7–8",
+        "title": "Capstone Workflow & Portfolio Packaging",
+        "topics": [
+          "Integrating GEE outputs into publication-ready QGIS cartographic layouts",
+          "Structuring GitHub repositories and documentation for research/industry portfolios",
+          "Live feedback & troubleshooting on participant mini-projects"
+        ]
+      }
+    ],
+    "audience": ["PhD scholars & M.Sc. researchers", "GIS professionals scaling to cloud workflows", "Climate, urban & ESG analysts", "Consultants building automated pipelines"]
+  }
+]

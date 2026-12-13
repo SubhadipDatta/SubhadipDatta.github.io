@@ -10,6 +10,7 @@ Subhadip Datta is a Climate Change and Geospatial Researcher with 6+ years of ex
 - [Academic & Professional Profile](https://subhadipdatta.github.io/profile): Experience, education, peer-reviewed publications, open-source tools, reviewer roles, and client testimonials.
 - [Works Showcase](https://subhadipdatta.github.io/works): Selected research projects, applied geospatial work, and open-source software.
 - [BhuCognito Solutions (Services)](https://subhadipdatta.github.io/services): Specialist geospatial consulting, Google Earth Engine scripting, UHI mapping, SAR/InSAR analysis, AI/ML modeling, and 1:1 training.
+- [BhuCognito Training Programs](https://subhadipdatta.github.io/services/training): Online live skill-first courses (no certificate) in Basic GIS with QGIS, Basic Remote Sensing with QGIS, and Applied Geospatial Workflows (GEE & GeoAI).
 - [Blog & Tutorials](https://subhadipdatta.github.io/blog): 19 technical tutorials and research essays on WRF atmospheric modeling, Google Earth Engine, Python/R GIS, Geospatial AI, ESG/Carbon Credits, and scientific writing.
 - [Curriculum Vitae (PDF)](https://subhadipdatta.github.io/cv.pdf): Full 2-page CV.
 - [Contact](https://subhadipdatta.github.io/contact): Project proposal and collaboration inquiry form.

@@ -1,0 +1,108 @@
+---
+import PageLayout from '../../../layouts/PageLayout.astro';
+import Section from '../../../components/Section.astro';
+const trainings = (await import('../../../data/trainings.json')).default;
+---
+
+<PageLayout
+  title="Training Programs | BhuCognito Solutions"
+  description="Hands-on online live courses in Basic GIS with QGIS, Basic Remote Sensing with QGIS, and Applied Geospatial Workflows (GEE & GeoAI). No certificate—skill and portfolio focused."
+  hero={{
+    title: "BhuCognito Training Programs",
+    subtitle: "Live, online, skill-first cohorts in QGIS, Remote Sensing, GEE & Geospatial AI",
+    ctaPrimary: { label: "Notify Me / Register Interest", href: "/contact" },
+    ctaSecondary: { label: "Back to BhuCognito", href: "/services" }
+  }}
+>
+  <Section>
+    <div class="max-w-6xl mx-auto space-y-10">
+      <!-- Top Blinking Status Banner -->
+      <div
+        class="rounded-2xl border-2 border-amber-400/70 dark:border-amber-500/50 bg-amber-100/80 dark:bg-amber-950/60 px-6 py-4 text-center animate-pulse shadow-sm"
+        role="status"
+      >
+        <p class="text-sm sm:text-base font-bold text-amber-950 dark:text-amber-200 tracking-wide">
+          ⏳ Courses have not started yet — Come back soon!
+        </p>
+        <p class="text-xs sm:text-sm text-amber-900/90 dark:text-amber-300/90 mt-1">
+          Cohort dates are opening shortly. Explore the full syllabi, timelines, and pricing below, or <a href="/contact" class="underline font-semibold">request early notification</a>.
+        </p>
+      </div>
+
+      <!-- Format & Policy Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="card p-5">
+          <p class="font-mono text-xs uppercase tracking-wider text-accent-700 dark:text-accent-400 mb-1">Delivery Format</p>
+          <p class="text-sm font-semibold text-[#21201E] dark:text-[#F2EDE9]">100% Online Live Interactive</p>
+          <p class="text-xs text-[#6B6B6B] dark:text-[#B09785] mt-1">Weekend/evening sessions with live Q&A and session recordings included.</p>
+        </div>
+        <div class="card p-5">
+          <p class="font-mono text-xs uppercase tracking-wider text-accent-700 dark:text-accent-400 mb-1">Certification Policy</p>
+          <p class="text-sm font-semibold text-[#21201E] dark:text-[#F2EDE9]">No Certificate Issued</p>
+          <p class="text-xs text-[#6B6B6B] dark:text-[#B09785] mt-1">Pure skill & portfolio focus: graduate with real maps, QGIS models, and workflows.</p>
+        </div>
+        <div class="card p-5">
+          <p class="font-mono text-xs uppercase tracking-wider text-accent-700 dark:text-accent-400 mb-1">Software & Data</p>
+          <p class="text-sm font-semibold text-[#21201E] dark:text-[#F2EDE9]">100% Free & Open-Source</p>
+          <p class="text-xs text-[#6B6B6B] dark:text-[#B09785] mt-1">QGIS, Sentinel-2, Landsat, Python & Google Earth Engine—zero paid license required.</p>
+        </div>
+      </div>
+
+      <!-- 3 Courses Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {trainings.map(course => (
+          <a
+            href={`/services/training/${course.slug}`}
+            class="block h-full group focus:outline-none focus:ring-2 focus:ring-primary-400 rounded-2xl"
+          >
+            <article class="card card-interactive h-full p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#FFF8EA] dark:bg-[#2A241E] border border-[#EAE8E1] dark:border-[#3A322A] text-[#301C0E] dark:text-primary-300">
+                    {course.code}
+                  </span>
+                  <span class="badge badge-accent">{course.level}</span>
+                </div>
+
+                <h2 class="text-xl font-bold text-[#21201E] dark:text-[#F2EDE9] mb-2 group-hover:text-accent-700 dark:group-hover:text-accent-400 transition-colors">
+                  {course.title}
+                </h2>
+
+                <p class="text-sm text-[#6B6B6B] dark:text-[#C7B9AE] leading-relaxed mb-4">
+                  {course.tagline}
+                </p>
+
+                <div class="space-y-2 text-xs text-[#6B6B6B] dark:text-[#B09785] border-t border-[#EAE8E1] dark:border-[#2E2924] pt-4 mb-4">
+                  <div class="flex items-center justify-between">
+                    <span>Timeline:</span>
+                    <span class="font-mono font-medium text-[#21201E] dark:text-[#F2EDE9]">{course.duration}</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span>Format:</span>
+                    <span class="font-medium text-[#21201E] dark:text-[#F2EDE9]">Online • No Certificate</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span>Indicative Fee:</span>
+                    <span class="font-mono font-semibold text-accent-700 dark:text-accent-400">{course.pricing.inr} ({course.pricing.usd})</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  {course.tools.slice(0, 3).map(t => (
+                    <span class="badge badge-slate">{t}</span>
+                  ))}
+                </div>
+                <span class="inline-flex items-center gap-1.5 text-sm font-medium text-accent-700 dark:text-accent-400 group-hover:underline">
+                  View Syllabus & Timeline
+                  <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </span>
+              </div>
+            </article>
+          </a>
+        ))}
+      </div>
+    </div>
+  </Section>
+</PageLayout>
