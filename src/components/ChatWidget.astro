@@ -26,7 +26,14 @@ const chatFacts = {
   expReply: `6+ years of experience including: ${experience.slice(0, 4).map(e => `${e.role} at ${e.organization} (${e.duration})`).join('; ')}.`,
   eduReply: education.map(e => `${e.degree} — ${e.institution} (${e.duration})`).join(' | '),
   reviewsReply: `BhuCognito Solutions holds a ${services.stats?.rating || '4.7'}/5 overall rating across ${services.stats?.reviews || 4} LinkedIn Services reviews.`,
-  trainingReply: `BhuCognito offers ${trainings.length} upcoming online live courses (no certificate, skill & portfolio focused): ${trainings.map(c => `${c.title} (${c.duration}, ${c.pricing.inr})`).join('; ')}. Courses have not started yet—check the Training page for updates!`,
+  trainingReply: `BhuCognito offers ${trainings.length} upcoming online live courses (courses have not started yet; no certificate issued—skill & portfolio focused): ${trainings.map(c => `${c.title} (${c.duration}, ${c.pricing.inr}/${c.pricing.usd})`).join('; ')}.`,
+  courseDetails: trainings.map(c => ({
+    slug: c.slug,
+    title: c.title,
+    keys: [c.code.toLowerCase(), ...c.title.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 3)],
+    reply: `${c.title} (${c.code}, ${c.level}): ${c.duration} • ${c.format} • ${c.pricing.inr} (${c.pricing.usd}) • No certificate issued. Note: Courses have not started yet—register interest for batch dates.`,
+    href: `/services/training/${c.slug}`
+  })),
   blogReply: `The blog has ${posts.length} articles & tutorials${posts[0] ? `, including the latest: "${posts[0].data.title}"` : ''}. Topics cover WRF modeling, Google Earth Engine, Python/R GIS, Geospatial AI, and scientific writing.`
 };
 ---
@@ -43,6 +50,7 @@ const chatFacts = {
     quickTopics: [
       { label: 'Latest Publication', q: 'What is the latest publication?' },
       { label: 'Recent Research', q: 'Tell me about recent research' },
+      { label: 'Training Courses', q: 'What training courses do you offer?' },
       { label: 'BhuCognito Services', q: 'BhuCognito services' },
       { label: 'Open-Source Tools', q: 'Open-source tools' },
       { label: 'Download CV', q: 'Download CV' },
@@ -66,10 +74,15 @@ const chatFacts = {
           reply: { text: this.facts.researchReply, link: { label: 'Explore Research & Works →', href: '/works' } }
         },
         {
-          keys: ['training', 'course', 'courses', 'learn qgis', 'qgis course', 'syllabus', 'fee', 'fees', 'workshop'],
-          boost: (s) => (s.includes('course') || s.includes('training')) ? 2 : 0,
+          keys: ['training', 'course', 'courses', 'learn qgis', 'qgis course', 'syllabus', 'fee', 'fees', 'workshop', 'certificate', 'certified', 'batch', 'start date', 'timeline'],
+          boost: (s) => (s.includes('course') || s.includes('training') || s.includes('certificate')) ? 2 : 0,
           reply: { text: this.facts.trainingReply, link: { label: 'View Training Courses →', href: '/services/training' } }
         },
+        ...this.facts.courseDetails.map(c => ({
+          keys: c.keys,
+          boost: (s) => (s.includes('course') || s.includes('training') || s.includes('syllabus') || s.includes('fee') || s.includes('qgis') || s.includes('remote sensing') || s.includes('geoai') || s.includes('gee')) ? 2 : 0,
+          reply: { text: c.reply, link: { label: 'View Course Details →', href: c.href } }
+        })),
         {
           keys: ['service', 'bhucognito', 'consult', 'hire', 'freelanc', 'project', 'pricing', 'cost', 'proposal', 'mentor', 'collaborat'],
           boost: (s) => (s.includes('bhucognito') || s.includes('service') || s.includes('proposal')) ? 2 : 0,
