@@ -121,7 +121,7 @@ const testimonials = await import('../data/testimonials.json');
               </div>
               <div class="flex md:flex-col items-center md:items-end gap-2">
                 <span class="badge badge-accent">{edu.type.charAt(0).toUpperCase() + edu.type.slice(1)}</span>
-                <span class="font-mono text-xs text-[#6B6B6B] dark:text-[#B09785]">{edu.duration}</span>
+                <span class="font-mono text-xs text-[#6B6B6B] dark:text-[#B09785] whitespace-nowrap">{edu.duration}</span>
               </div>
             </div>
           </article>
@@ -144,6 +144,11 @@ const testimonials = await import('../data/testimonials.json');
                   {pub.doi && (
                     <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-accent-700 dark:text-accent-400 hover:underline">
                       DOI: {pub.doi}
+                    </a>
+                  )}
+                  {!pub.doi && pub.url && (
+                    <a href={pub.url} target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-accent-700 dark:text-accent-400 hover:underline">
+                      View Chapter →
                     </a>
                   )}
                   {pub.impactFactor && (

@@ -1,6 +1,6 @@
 ---
 title: "AI Review: Estimation of Surface Moisture Content using Sentinel-1 C-band SAR Data Through Machine Learning Models (Datta et al., 2020)"
-description: "1. Scope and Relevance Surface soil moisture content (SMC) plays a pivotal role in hydrological processes, crop growth, irrigation scheduling, and drought mo..."
+description: "An AI-assisted review of Datta et al. (2020) on Sentinel-1 C-band SAR surface soil moisture estimation using machine learning models."
 pubDate: 2025-09-06
 author: "Subhadip Datta"
 categories: ["Research & Reviews", "Remote Sensing & GIS", "Geospatial AI & ML"]

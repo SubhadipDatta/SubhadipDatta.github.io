@@ -31,11 +31,11 @@ const config = typeConfig[type];
       loading="lazy"
     />
     <div class="absolute top-3 left-3 flex gap-2">
-      <span class={`badge badge-${config.color}`}>{config.label}</span>
-      {featured && <span class="badge bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">Featured</span>}
+      <span class={`badge badge-${config.color} shadow-sm`}>{config.label}</span>
+      {featured && <span class="badge bg-amber-100 text-amber-900 border-amber-200 dark:bg-amber-950/90 dark:text-amber-200 dark:border-amber-800 shadow-sm">Featured</span>}
     </div>
     <div class="absolute bottom-3 right-3">
-      <span class="badge badge-slate bg-white/90 dark:bg-[#1E1B18]/90 backdrop-blur-sm">{year}</span>
+      <span class="badge bg-[#FFF8EA]/95 text-[#21201E] border-[#EAE8E1] dark:bg-[#1E1B18]/95 dark:text-[#F2EDE9] dark:border-[#3A322A] shadow-sm">{year}</span>
     </div>
   </div>
   

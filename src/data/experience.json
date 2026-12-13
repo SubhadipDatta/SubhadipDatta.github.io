@@ -1,5 +1,17 @@
 [
   {
+    "role": "PhD Scholar (Climate Change)",
+    "organization": "Indian Institute of Technology (IIT) Hyderabad",
+    "duration": "2023 \u2013 Present",
+    "location": "Hyderabad, India",
+    "highlights": [
+      "Spatio-temporal heterogeneity of cooling ecosystem services in urban and peri-urban lentic systems",
+      "Integrates optical/SAR/thermal Earth observation, environmental modelling, and geospatial AI",
+      "Authored peer-reviewed research on C-band SAR settlement analysis and open-source geospatial tools"
+    ],
+    "type": "research"
+  },
+  {
     "role": "GIS Engineer",
     "organization": "GAIT Global",
     "duration": "Apr 2023 \u2013 Dec 2023",

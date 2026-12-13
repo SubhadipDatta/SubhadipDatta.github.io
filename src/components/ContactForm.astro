@@ -84,5 +84,5 @@ const hasFormspree = Boolean(formspreeId && formspreeId !== 'your-formspree-id')
     <span x-text="hasFormspree ? 'Thank you! Your message has been sent. I will get back to you soon.' : 'Your email client has been opened with your message pre-filled. Please click Send in your email app (or email mr.subhadip.work@gmail.com directly).'"></span>
   </div>
   
-  <button type="submit" class="btn-primary w-full sm:w-auto" :disabled="submitting || submitted" x-text="submitting ? 'Sending...' : (submitted ? 'Sent!' : 'Send Message')"></button>
+  <button type="submit" class="btn-primary w-full sm:w-auto" :disabled="submitting" x-text="submitting ? 'Sending...' : (hasFormspree ? (submitted ? 'Sent!' : 'Send Message') : (submitted ? 'Draft Opened — Open Again' : 'Send via Email App'))"></button>
 </form>

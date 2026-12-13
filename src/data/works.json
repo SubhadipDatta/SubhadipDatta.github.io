@@ -32,8 +32,8 @@
     "longDescription": "As Senior Research Fellow at IIT Patna, contributed to comprehensive water resource assessment integrating satellite-derived precipitation, evapotranspiration, soil moisture, and groundwater data with ground observations for policy-level planning.",
     "tags": ["Water Resources", "Remote Sensing", "Policy", "IIT Patna", "Government Project"],
     "image": "/images/works/bihar-water.svg",
-    "link": "/profile",
-    "linkLabel": "View Profile",
+    "link": "/profile#experience",
+    "linkLabel": "View Experience",
     "year": 2021,
     "featured": true,
     "type": "research"
@@ -45,8 +45,8 @@
     "longDescription": "GIS Intern project utilizing multi-temporal satellite imagery to detect forest cover change, map illegal mining expansion, and digitize legacy cadastral maps for integration into modern GIS databases.",
     "tags": ["Deforestation", "Mining Impact", "Map Digitization", "FSI", "Conservation"],
     "image": "/images/works/saranda-forest.svg",
-    "link": "/profile",
-    "linkLabel": "View Profile",
+    "link": "/profile#experience",
+    "linkLabel": "View Experience",
     "year": 2019,
     "featured": false,
     "type": "project"
@@ -58,8 +58,8 @@
     "longDescription": "Operationalized large-area biomass estimation workflows combining Sentinel-2 MSI and ALOS PALSAR data. Developed automated processing chains for periodic carbon stock monitoring supporting REDD+ and national forest inventory programs.",
     "tags": ["Biomass", "Carbon Mapping", "MSI", "SAR", "REDD+", "GAIT Global"],
     "image": "/images/works/gait-biomass.svg",
-    "link": "/profile",
-    "linkLabel": "View Profile",
+    "link": "/profile#experience",
+    "linkLabel": "View Experience",
     "year": 2023,
     "featured": false,
     "type": "project"

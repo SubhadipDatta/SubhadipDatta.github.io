@@ -52,12 +52,13 @@ var pti = 'Land Surface Temperature -20% Cloud'; // Plot title
 
 Filter Landsat 5 images based on the defined parameters and apply the scale factors.
 
-```
-var l5 = ee.ImageCollection('LANDSAT/LT05/C02/T1_L2')    .filterBounds(geometry) .filterDate(startDate, ee.Date('2015')) .filter(ee.Filter.lte('CLOUD_COVER', cloudcover)) .select('ST_B.*'); var l5lst = l5.map(applyScaleFactors);
-```
-
-```
-
+```javascript
+var l5 = ee.ImageCollection('LANDSAT/LT05/C02/T1_L2')
+  .filterBounds(geometry)
+  .filterDate(startDate, ee.Date('2015'))
+  .filter(ee.Filter.lte('CLOUD_COVER', cloudcover))
+  .select('ST_B.*');
+var l5lst = l5.map(applyScaleFactors);
 ```
 
 #### Step 6: Filter and Process Landsat 8 Images
@@ -76,16 +77,13 @@ var l8lst = l8.map(applyScaleFactors);
 
 Filter Landsat 9 images and apply the scale factors.
 
-```
-var l9 = ee.ImageCollection('LANDSAT/LC09/C02/T1_L2') .filterBounds(geometry) 
-.filterDate(ee.Date('2011'), endDate) 
-.filter(ee.Filter.lte('CLOUD_COVER', cloudcover)) 
-.select('ST_B.*'); 
-var l9lst = l9.map(applyScaleFactors);
-```
-
-```
-
+```javascript
+var l9 = ee.ImageCollection('LANDSAT/LC09/C02/T1_L2')
+  .filterBounds(geometry)
+  .filterDate(ee.Date('2011'), endDate)
+  .filter(ee.Filter.lte('CLOUD_COVER', cloudcover))
+  .select('ST_B.*');
+var l9lst = l9.map(applyScaleFactors);
 ```
 
 #### Step 8: Merge the Processed Landsat Collections
@@ -129,9 +127,9 @@ var chart = ui.Chart.image.series({ imageCollection: monmean, region: geometry,
 Map.add(chart);
 ```
 
-Mean Monthly LST over the Region
+### Expected Output: Mean Monthly LST over the Region
 
-The chart depicts the monthly mean Land Surface Temperature (LST) from 2004 to 2023, ranging from 20°C to 45°C. It shows a clear seasonal pattern, with higher temperatures in summer and lower in winter, but no long-term trend of increasing or decreasing temperatures. Notable anomalies include extreme peaks around 2010 and 2014, and dips around 2011 and 2016, suggesting unusual weather events or variations in cloud cover. Overall, the data indicates stable long-term LST, useful for studying climate change, urbanization impacts, and validating climate models. The consistent seasonal variations affirm the reliability of the dataset.
+The resulting GEE time-series chart depicts the monthly mean Land Surface Temperature (LST) from 2004 to 2023, ranging from 20°C to 45°C. It shows a clear seasonal pattern, with higher temperatures in summer and lower in winter, but no long-term trend of increasing or decreasing temperatures. Notable anomalies include extreme peaks around 2010 and 2014, and dips around 2011 and 2016, suggesting unusual weather events or variations in cloud cover. Overall, the data indicates stable long-term LST, useful for studying climate change, urbanization impacts, and validating climate models. The consistent seasonal variations affirm the reliability of the dataset.
 
 ## Link to Code:
 

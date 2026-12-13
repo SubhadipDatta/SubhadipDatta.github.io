@@ -97,30 +97,49 @@ const blogPostingLd = {
         <ShareButtons title={title} url={postUrl} />
       </div>
 
-      <!-- Comments Section -->
-      <section class="card p-6 sm:p-8" aria-label="Comments">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-          <h2 class="text-lg font-bold text-[#21201E] dark:text-[#F2EDE9]">Comments & Discussion</h2>
-          <a
-            href={`https://github.com/SubhadipDatta/SubhadipDatta.github.io/issues/new?title=${encodeURIComponent(`Comment on: ${title}`)}&body=${encodeURIComponent(`Post: ${postUrl}\n\n`)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-xs font-medium text-accent-700 dark:text-accent-400 hover:underline"
-          >
-            Discuss on GitHub →
-          </a>
-        </div>
-        <div id="comments-container">
-          <script
-            src="https://utteranc.es/client.js"
-            repo="SubhadipDatta/SubhadipDatta.github.io"
-            issue-term="pathname"
-            theme="preferred-color-scheme"
-            crossorigin="anonymous"
-            async
-          ></script>
+      <!-- Comments & Discussion -->
+      <section class="card p-6 sm:p-8" aria-label="Comments and Discussion">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-bold text-[#21201E] dark:text-[#F2EDE9]">Questions or Feedback?</h2>
+            <p class="text-sm text-[#6B6B6B] dark:text-[#B09785] mt-1">
+              Have a question about this article or want to collaborate on related work?
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 flex-shrink-0">
+            <a
+              href={`https://github.com/SubhadipDatta/SubhadipDatta.github.io/issues/new?title=${encodeURIComponent(`Comment on: ${title}`)}&body=${encodeURIComponent(`Post: ${postUrl}\n\n`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline px-4 py-2 text-xs sm:text-sm"
+            >
+              Comment on GitHub
+            </a>
+            <a href="/contact" class="btn-primary px-4 py-2 text-xs sm:text-sm">
+              Send Inquiry
+            </a>
+          </div>
         </div>
       </section>
     </footer>
   </article>
+
+  <script>
+    // Add copy buttons to all code blocks in blog articles
+    document.querySelectorAll('.blog-prose pre').forEach((pre) => {
+      pre.classList.add('relative', 'group');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = 'Copy';
+      btn.className = 'absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg text-xs font-mono bg-[#2E2924] text-[#EAE8E1] border border-[#463B32] hover:bg-[#3A322A] opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity';
+      btn.addEventListener('click', () => {
+        const code = pre.querySelector('code')?.innerText || pre.innerText;
+        navigator.clipboard.writeText(code).then(() => {
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+        });
+      });
+      pre.appendChild(btn);
+    });
+  </script>
 </BaseLayout>

@@ -1,22 +1,27 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
+import Section from '../components/Section.astro';
 ---
 
 <PageLayout 
   title="404 - Page Not Found"
   description="The page you're looking for doesn't exist."
   hero={{
-    title: "404",
-    subtitle: "Page Not Found",
+    title: "404 — Page Not Found",
+    subtitle: "The page you're looking for may have been moved or doesn't exist.",
     ctaPrimary: { label: "Go Home", href: "/" },
-    ctaSecondary: { label: "Contact", href: "/contact" }
+    ctaSecondary: { label: "Contact Me", href: "/contact" }
   }}
 >
-  <div class="text-center py-12">
-    <p class="text-slate-600 dark:text-slate-400 mb-8 max-w-md mx-auto">Sorry, we couldn't find the page you're looking for. It might have been moved or doesn't exist.</p>
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-      <a href="/" class="btn-primary">Go Home</a>
-      <a href="/contact" class="btn-outline">Contact Me</a>
+  <Section>
+    <div class="max-w-2xl mx-auto text-center">
+      <p class="text-sm font-medium text-[#6B6B6B] dark:text-[#B09785] mb-5">Explore popular sections instead:</p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <a href="/profile" class="card p-4 text-sm font-medium hover:text-accent-700 dark:hover:text-accent-400">Profile & CV</a>
+        <a href="/works" class="card p-4 text-sm font-medium hover:text-accent-700 dark:hover:text-accent-400">Works</a>
+        <a href="/services" class="card p-4 text-sm font-medium hover:text-accent-700 dark:hover:text-accent-400">BhuCognito</a>
+        <a href="/blog" class="card p-4 text-sm font-medium hover:text-accent-700 dark:hover:text-accent-400">Blog</a>
+      </div>
     </div>
-  </div>
+  </Section>
 </PageLayout>

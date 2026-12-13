@@ -1,6 +1,6 @@
 ---
 title: "The Language of Scientific Writing: Tense, Voice, and Craft for Researchers"
-description: "Authors: Subhadip Datta · ChatGPT · Qwen Version: 2.1 — November 2026 This guide provides a comprehensive, practical reference for researchers preparing publ..."
+description: "A practical reference for researchers preparing publishable manuscripts—covering tense usage, active vs passive voice, and writing craft."
 pubDate: 2026-11-21
 author: "Subhadip Datta"
 categories: ["Tutorials & Guides", "Research & Reviews", "Thoughts & Essays"]

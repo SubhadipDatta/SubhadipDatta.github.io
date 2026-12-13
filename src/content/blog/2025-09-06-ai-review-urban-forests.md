@@ -1,6 +1,6 @@
 ---
 title: "AI Review: Remote Sensing and GIS Applications for Monitoring and Managing Urban Forests (Datta & Dash, 2024)"
-description: "1. Scope and Relevance The chapter explores the role of remote sensing (RS) and geographic information systems (GIS) in monitoring, mapping, and managing urb..."
+description: "An AI-assisted review of Datta & Dash (2024) on remote sensing and GIS applications for monitoring and managing urban forests."
 pubDate: 2025-09-06
 author: "Subhadip Datta"
 categories: ["Research & Reviews", "Remote Sensing & GIS"]
