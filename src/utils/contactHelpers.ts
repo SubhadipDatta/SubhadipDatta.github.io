@@ -236,7 +236,7 @@ const BLOCKED_DOMAINS = new Set([
   '33mail.com', 'mailexpire.com', 'mailnull.com', 'spambox.us', 'tempinbox.com',
 ]);
 
-const FAKE_LOCAL_RE = /^(test|testing|fake|dummy|asdf+|qwerty|noreply|no-reply|donotreply|do-not-reply|invalid|null|none)\d*$/i;
+const FAKE_LOCAL_RE = /^(test|testing|fake|dummy|asdf+|qwerty|noreply|no-reply|donotreply|do-not-reply|invalid|null|none|brazzers|pornhub|xvideos|onlyfans|xnxx|spam|troll)\d*$/i;
 
 function isBlockedDomain(domain: string): boolean {
   if (BLOCKED_DOMAINS.has(domain)) return true;
@@ -312,7 +312,7 @@ export async function verifyPortfolioEmail(rawEmail: string): Promise<{ valid: b
 // Balanced / Safe Relevance & Anti-Spam Policy (Option A)
 const GREETING_RE = /^(?:hi+|he+y+|hello+|hlo|namaste|hola|greetings|good\s+(?:morning|afternoon|evening|night)|ok|okay|k+|thanks?|thank\s+you|thx|ty|bye|goodbye|how\s+are\s+you|whats\s*up|what's\s+up|sup|yo+)(?:\s+(?:there|all|everyone|sir|madam|ma'am|friend|buddy|bot|mate|team|subhadip))?[!.,?\s]*$/i;
 const JUNK_TOKEN_RE = /^(?:test|testing|asdf+|qwerty|zxcv+|hjkl+|abc+|xyz+|sample|dummy|fake|check|checking|ping|ok|okay|blah|foo|bar|baz|lorem|ipsum|na|nil|none|\d+)$/i;
-const SPAM_PHRASE_RE = /(?:seo\s+backlink|guest\s+post|casino|betting|poker|crypto\s+pump|forex\s+signal|earn\s+\$?\d+|make\s+money\s+fast|viagra|cialis|porn|xxx|loan\s+offer|telegram\s+channel|whatsapp\s+group\s+link)/i;
+const SPAM_PHRASE_RE = /(?:seo\s+backlink|guest\s+post|casino|betting|poker|crypto\s+pump|forex\s+signal|earn\s+\$?\d+|make\s+money\s+fast|viagra|cialis|porn|xxx|nude|naked|without\s+(?:any\s+)?clothes|hot\s+scenes|romantic\s+movie|erotic|sex\s+chat|loan\s+offer|telegram\s+channel|whatsapp\s+group\s+link)/i;
 const OBVIOUS_TRIVIA_RE = /\b(?:recipe|pizza|pasta|biryani|burger|noodles|cooking|cricket\s+score|ipl\s+(?:match|score)?|football\s+score|movies?|films?|song\s+lyrics|horoscope|zodiac|lottery|boyfriend|girlfriend|dating|tell\s+me\s+a\s+joke|joke|riddle|write\s+(?:a\s+)?(?:poem|story|essay|song)|capital\s+of\s+[a-z]+|prime\s+minister\s+of|president\s+of|weather\s+(?:in|today|tomorrow)|favou?rite\s+(?:movie|film|food|dish|song|actor|actress|colou?r|sport|book|game|hero|cricketer)|best\s+(?:movie|film|food|restaurant|song|game))\b/i;
 const DOMAIN_OR_INQUIRY_RE = /\b(?:subhadip|bhucognito|research|phd|iit|lake|lentic|cooling|urban|heat|climate|gis|qgis|geoinformatics|geospatial|remote\s+sensing|satellite|sar|insar|sentinel|landsat|gee|earth\s+engine|wrf|ai|ml|machine\s+learning|geoai|python|r\s+package|spatial|flood|water|forestry|mangrove|gate|cv|resume|publication|paper|manuscript|journal|review|training|course|workshop|bc-?10[1-4]|consulting|project|collaborat|co-?author|data|map|analysis|proposal|tender|government|policy|meeting|call|schedule|discuss|mentor|speak|lecture|quote|fee|price|cost|service|hire|internship|help|question|contact|email|whatsapp)\b/i;
 
@@ -486,6 +486,19 @@ export function normalizeWhatsappNumber(
     };
   }
 
+  const isDummyPhone =
+    /^(\d)\1+$/.test(localDigits) ||
+    /^(\d{2})\1{3,}$/.test(localDigits) ||
+    '0123456789012345'.includes(localDigits) ||
+    '9876543210987654'.includes(localDigits);
+  if (isDummyPhone) {
+    return {
+      valid: false,
+      formatted: '',
+      reason: 'Please enter a real WhatsApp number (placeholder or sequential digits are not accepted).',
+    };
+  }
+
   return { valid: true, formatted: `${countryCode} ${localDigits}`, reason: '' };
 }
 
@@ -498,7 +511,8 @@ const NON_NAME_WORDS = new Set([
   'fullname', 'firstname', 'lastname', 'yourname', 'asdf', 'qwerty', 'zxcv', 'hjkl',
   'null', 'none', 'nil', 'na', 'xyz', 'abc', 'spam', 'bot', 'robot', 'pizza', 'burger',
   'hello', 'hi', 'hey', 'ok', 'okay', 'check', 'checking', 'ping', 'foo', 'bar', 'baz',
-  'lorem', 'ipsum', 'blah', 'demo', 'example', 'invalid'
+  'lorem', 'ipsum', 'blah', 'demo', 'example', 'invalid', 'nothing', 'jhonny', 'sins',
+  'brazzers', 'pornhub', 'xvideos', 'onlyfans', 'khalifa'
 ]);
 
 export function validateFullName(rawName: string): { valid: boolean; reason: string } {
@@ -604,6 +618,97 @@ export async function validateAllContactFields(input: {
   };
 }
 
+export async function askWorkerQuickGuide(
+  workerUrl: string,
+  query: string,
+  snippets: Array<{ title: string; reply: string; href: string; linkLabel: string }>
+): Promise<{
+  ok: boolean;
+  text?: string;
+  link?: { label: string; href: string } | null;
+  askContact?: boolean;
+}> {
+  if (!workerUrl) return { ok: false };
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 5000);
+  try {
+    const res = await fetch(`${workerUrl.replace(/\/$/, '')}/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: ctrl.signal,
+      body: JSON.stringify({ query, snippets }),
+    });
+    if (!res.ok) return { ok: false };
+    const data = await res.json();
+    if (!data || typeof data.text !== 'string') return { ok: false };
+    return {
+      ok: true,
+      text: data.text,
+      link: data.link && data.link.href ? data.link : null,
+      askContact: Boolean(data.askContact),
+    };
+  } catch {
+    return { ok: false };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function submitViaWorker(
+  workerUrl: string,
+  payload: {
+    name: string;
+    email: string;
+    countryCode: string;
+    whatsapp: string;
+    whatsappFormatted: string;
+    topic: string;
+    message: string;
+    source: string;
+    elapsedMs: number;
+  }
+): Promise<{
+  handled: boolean;
+  ok: boolean;
+  fieldErrors?: { name: string; email: string; whatsapp: string; message: string };
+  combinedError?: string;
+}> {
+  if (!workerUrl) return { handled: false, ok: false };
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 8000);
+  try {
+    const res = await fetch(`${workerUrl.replace(/\/$/, '')}/contact`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: ctrl.signal,
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => null);
+    if (!data) return { handled: false, ok: false };
+    if (res.ok && data.status === 'success') {
+      return { handled: true, ok: true };
+    }
+    if (res.status === 422 && data.fieldErrors) {
+      return {
+        handled: true,
+        ok: false,
+        fieldErrors: data.fieldErrors,
+        combinedError: data.combinedError || 'Please review the highlighted fields.',
+      };
+    }
+    if (data.fallback === true) return { handled: false, ok: false };
+    return {
+      handled: true,
+      ok: false,
+      combinedError: data.message || 'Could not send your message right now. Please try again.',
+    };
+  } catch {
+    return { handled: false, ok: false };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export function registerPortfolioHelpers() {
   const win = window as any;
   if (!win.__verifyPortfolioEmail) win.__verifyPortfolioEmail = verifyPortfolioEmail;
@@ -613,4 +718,6 @@ export function registerPortfolioHelpers() {
   if (!win.__validateInquiryMessage) win.__validateInquiryMessage = validateInquiryMessage;
   if (!win.__normalizeWhatsappNumber) win.__normalizeWhatsappNumber = normalizeWhatsappNumber;
   if (!win.__submitPortfolioInquiry) win.__submitPortfolioInquiry = submitPortfolioInquiry;
+  if (!win.__askWorkerQuickGuide) win.__askWorkerQuickGuide = askWorkerQuickGuide;
+  if (!win.__submitViaWorker) win.__submitViaWorker = submitViaWorker;
 }

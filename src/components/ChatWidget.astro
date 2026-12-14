@@ -157,8 +157,10 @@ const chatFacts = {
   x-data={`{
     open: false,
     input: '',
+    workerUrl: ${JSON.stringify(CONTACT_FORM.workerUrl || '')},
     appsScriptUrl: ${JSON.stringify(CONTACT_FORM.appsScriptUrl)},
     contactMode: false,
+    cOpenedAt: 0,
     cName: '',
     cEmail: '',
     cCode: '+91',
@@ -313,6 +315,7 @@ const chatFacts = {
     },
     openContactInChat(prefill) {
       this.contactMode = true;
+      this.cOpenedAt = Date.now();
       this.cError = '';
       if (!this.cMessage && prefill && prefill.length >= 15 && !/^how to contact/i.test(prefill)) {
         this.cMessage = prefill;
@@ -368,6 +371,43 @@ const chatFacts = {
           return;
         }
         const whatsappFull = check.whatsappFormatted;
+        if (this.workerUrl && typeof window.__submitViaWorker === 'function') {
+          const wRes = await window.__submitViaWorker(this.workerUrl, {
+            name,
+            email,
+            countryCode: this.cCode,
+            whatsapp: rawPhone,
+            whatsappFormatted: whatsappFull,
+            topic: this.cTopic || 'Other',
+            message,
+            source: 'subhadipdatta.github.io (Quick Guide)',
+            elapsedMs: this.cOpenedAt ? (Date.now() - this.cOpenedAt) : 5000
+          });
+          if (wRes.handled) {
+            if (wRes.ok) {
+              this.cCooldownUntil = Date.now() + 15000;
+              this.contactMode = false;
+              this.cName = '';
+              this.cEmail = '';
+              this.cCode = '+91';
+              this.cWhatsapp = '';
+              this.cTopic = 'Other';
+              this.cMessage = '';
+              this.cError = '';
+              this.messages.push({
+                from: 'bot',
+                text: 'Thank you! Your message has been sent directly to Subhadip. He will get back to you via email or WhatsApp soon.',
+                link: null,
+                askContact: false
+              });
+            } else {
+              if (wRes.fieldErrors) this.cFieldErrors = wRes.fieldErrors;
+              this.cError = wRes.combinedError || 'Could not send your message right now. Please try again.';
+            }
+            this.cSending = false;
+            return;
+          }
+        }
         const res = await window.__submitPortfolioInquiry(this.appsScriptUrl, {
           name,
           email,
@@ -405,14 +445,25 @@ const chatFacts = {
         this.cSending = false;
       }
     },
-    send(text) {
+    async send(text) {
       const msg = (text || this.input).trim();
       if (!msg) return;
       this.contactMode = false;
       this.lastUserQuery = msg;
       this.messages.push({ from: 'user', text: msg, link: null, askContact: false });
       if (!text) this.input = '';
-      const ans = this.replyFor(msg);
+
+      let ans = null;
+      if (this.workerUrl && typeof window.__askWorkerQuickGuide === 'function') {
+        const snippets = typeof window.__qgTopSnippets === 'function' ? window.__qgTopSnippets(msg, 5) : [];
+        const wAns = await window.__askWorkerQuickGuide(this.workerUrl, msg, snippets);
+        if (wAns && wAns.ok) {
+          ans = { text: wAns.text, link: wAns.link || null, askContact: Boolean(wAns.askContact) };
+        }
+      }
+      if (!ans) {
+        ans = this.replyFor(msg);
+      }
       setTimeout(() => {
         this.messages.push({ from: 'bot', text: ans.text, link: ans.link || null, askContact: Boolean(ans.askContact) });
         this.$nextTick(() => {
@@ -662,6 +713,31 @@ const chatFacts = {
 
     const N = indexed.length || 1;
     const avgdl = indexed.reduce((s, d) => s + d.len, 0) / N || 1;
+
+    (window as any).__qgTopSnippets = function (query: string, limit = 5) {
+      const qTokens = Array.from(new Set(tokenize(query)));
+      if (qTokens.length === 0) return [];
+      const scored = [];
+      for (const item of indexed) {
+        let score = 0;
+        for (const qt of qTokens) {
+          const tfVal = item.tf.get(qt) || 0;
+          if (tfVal === 0) continue;
+          const n = df.get(qt) || 0;
+          const idf = Math.log(1 + (N - n + 0.5) / (n + 0.5));
+          const denom = tfVal + k1 * (1 - b + b * (item.len / avgdl));
+          score += idf * ((tfVal * (k1 + 1)) / denom);
+        }
+        if (score > 0.5) scored.push({ doc: item.doc, score });
+      }
+      scored.sort((a, b) => b.score - a.score);
+      return scored.slice(0, limit).map(s => ({
+        title: s.doc.title,
+        reply: s.doc.reply,
+        href: s.doc.href,
+        linkLabel: s.doc.linkLabel
+      }));
+    };
 
     (window as any).__qgSearch = function (query: string) {
       const qTokens = Array.from(new Set(tokenize(query)));

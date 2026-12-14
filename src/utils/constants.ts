@@ -47,6 +47,9 @@ export const ANALYTICS = {
 // 2. appsScriptUrl: Free unlimited Google Apps Script Web App URL
 // 3. formspreeId: Free (50/mo) form ID from https://formspree.io/
 export const CONTACT_FORM = {
+  // Optional Cloudflare Worker AI URL (e.g. 'https://portfolio-ai-guard.<subdomain>.workers.dev')
+  // Enables semantic anti-troll filtering on Contact + AI-powered Quick Guide Q&A.
+  workerUrl: '',
   web3formsKey: '',
   appsScriptUrl: 'https://script.google.com/macros/s/AKfycbzk36-usRjmeY6anY9JNWVeje2D5R4Vn1H4B8AaKNZAIWR6R_PcAfZHrSjsP-KgyhpG5Q/exec',
   formspreeId: ''
