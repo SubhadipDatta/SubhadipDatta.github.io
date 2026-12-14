@@ -1,5 +1,5 @@
 ---
-import { CONTACT_FORM, SITE } from '../utils/constants.ts';
+import { CONTACT_FORM } from '../utils/constants.ts';
 
 interface Props {
   web3formsKey?: string;
@@ -240,7 +240,7 @@ const ALL_COUNTRY_CODES = [
 ---
 
 <form
-  action={targetEndpoint || '#'}
+  action="#"
   method="POST"
   class="space-y-4"
   x-data={`{
@@ -253,7 +253,6 @@ const ALL_COUNTRY_CODES = [
     mode: ${JSON.stringify(mode)},
     endpoint: ${JSON.stringify(targetEndpoint)},
     web3formsKey: ${JSON.stringify(web3formsKey)},
-    recipientEmail: ${JSON.stringify(SITE.email)},
     init() {
       const params = new URLSearchParams(window.location.search);
       const subj = params.get('subject');
