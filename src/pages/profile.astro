@@ -45,7 +45,7 @@ const testimonials = await import('../data/testimonials.json');
         <div class="flex-1 text-center sm:text-left">
           <h2 class="text-xl font-bold text-[#21201E] dark:text-[#F2EDE9]">Subhadip Datta</h2>
           <p class="text-sm text-[#6B6B6B] dark:text-[#B09785] mt-0.5">
-            PhD Scholar (Climate Change), IIT Hyderabad • Former Founder & Director, GeoEspacio Tech • Founder, BhuCognito Solutions
+            PhD Scholar (Climate Change), IIT Hyderabad • GATE 2022 (Geomatics, AIR 272) • Former Founder & Director, GeoEspacio Tech • Founder, BhuCognito Solutions
           </p>
           <div class="flex flex-wrap justify-center sm:justify-start gap-2 mt-3">
             <span class="badge badge-primary">Earth Observation & SAR</span>
@@ -133,22 +133,34 @@ const testimonials = await import('../data/testimonials.json');
       </div>
 
       <!-- Education Tab -->
-      <div x-show="tab === 'education'" style="display: none;" class="space-y-4">
-        {education.default.map(edu => (
-          <article class="card p-6">
-            <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
-              <div>
-                <h3 class="text-lg font-semibold text-[#21201E] dark:text-[#F2EDE9] mb-1">{edu.degree}</h3>
-                <p class="text-accent-700 dark:text-accent-400 font-medium text-sm mb-1">{edu.institution}</p>
-                <p class="text-[#6B6B6B] dark:text-[#C7B9AE] text-sm">{edu.details}</p>
+      <div x-show="tab === 'education'" style="display: none;" class="space-y-6">
+        <div class="space-y-4">
+          {education.default.map(edu => (
+            <article class="card p-6">
+              <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
+                <div>
+                  <h3 class="text-lg font-semibold text-[#21201E] dark:text-[#F2EDE9] mb-1">{edu.degree}</h3>
+                  <p class="text-accent-700 dark:text-accent-400 font-medium text-sm mb-1">{edu.institution}</p>
+                  <p class="text-[#6B6B6B] dark:text-[#C7B9AE] text-sm">{edu.details}</p>
+                </div>
+                <div class="flex md:flex-col items-center md:items-end gap-2">
+                  <span class="badge badge-accent">{edu.type.charAt(0).toUpperCase() + edu.type.slice(1)}</span>
+                  <span class="font-mono text-xs text-[#6B6B6B] dark:text-[#B09785] whitespace-nowrap">{edu.duration}</span>
+                </div>
               </div>
-              <div class="flex md:flex-col items-center md:items-end gap-2">
-                <span class="badge badge-accent">{edu.type.charAt(0).toUpperCase() + edu.type.slice(1)}</span>
-                <span class="font-mono text-xs text-[#6B6B6B] dark:text-[#B09785] whitespace-nowrap">{edu.duration}</span>
-              </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          ))}
+        </div>
+
+        <article class="card p-6">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-2">
+            <h3 class="text-lg font-semibold text-[#21201E] dark:text-[#F2EDE9]">GATE 2022 — Geomatics Engineering (GE)</h3>
+            <span class="badge badge-primary self-start md:self-auto">AIR 272 • Score 450/1000</span>
+          </div>
+          <p class="text-sm text-[#6B6B6B] dark:text-[#C7B9AE]">
+            Qualified Graduate Aptitude Test in Engineering (GATE) 2022 in Geomatics Engineering with All India Rank 272.
+          </p>
+        </article>
       </div>
 
       <!-- Publications & Tools Tab -->

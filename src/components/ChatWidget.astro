@@ -24,7 +24,7 @@ const chatFacts = {
   servicesReply: `Through BhuCognito Solutions (${services.stats?.rating || '4.7'}/5 rating): ${services.overview} Key areas: ${services.services.slice(0, 4).map(s => s.title).join(', ')}. Initial exploratory discussions are free.`,
   toolsReply: `He authored ${tools.length} open-source geospatial tools: ${tools.map(t => `${t.name} (${t.badge})`).join(', ')}.`,
   expReply: `6+ years of experience including: ${experience.slice(0, 4).map(e => `${e.role} at ${e.organization} (${e.duration})`).join('; ')}.`,
-  eduReply: education.map(e => `${e.degree} — ${e.institution} (${e.duration})`).join(' | '),
+  eduReply: `${education.map(e => `${e.degree} — ${e.institution} (${e.duration})`).join(' | ')} | GATE 2022 Geomatics Engineering (GE) — Score: 450/1000, AIR 272.`,
   reviewsReply: `BhuCognito Solutions holds a ${services.stats?.rating || '4.7'}/5 overall rating across ${services.stats?.reviews || 4} LinkedIn Services reviews.`,
   trainingReply: `BhuCognito offers ${trainings.length} upcoming online live courses (courses have not started yet; no certificate issued—skill & portfolio focused): ${trainings.map(c => `${c.title} (${c.duration}, ${c.pricing.inr}/${c.pricing.usd})`).join('; ')}.`,
   courseDetails: trainings.map(c => ({
