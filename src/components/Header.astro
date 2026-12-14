@@ -151,11 +151,12 @@ const currentPath = Astro.url.pathname;
         }
         const applyLang = (attempts = 0) => {
           const gtCombo = document.querySelector('.goog-te-combo') as HTMLSelectElement | null;
-          if (gtCombo) {
+          const hasOption = gtCombo && Array.from(gtCombo.options).some(o => o.value === lang);
+          if (gtCombo && hasOption) {
             gtCombo.value = lang;
             gtCombo.dispatchEvent(new Event('change', { bubbles: true }));
-          } else if (attempts < 40) {
-            setTimeout(() => applyLang(attempts + 1), 50);
+          } else if (attempts < 60) {
+            setTimeout(() => applyLang(attempts + 1), 100);
           } else {
             window.location.reload();
           }
