@@ -13,11 +13,11 @@ const topVisitedPosts = [...posts].sort((a, b) => (b.data.baseViews ?? 0) - (a.d
 ---
 
 <PageLayout 
-  title="Subhadip Datta | Urban Climate & Geospatial Researcher"
+  title="Subhadip Datta | Geoinformatics, AI & Urban Environment Researcher"
   description="Trained in Geography, Geoinformatics, Machine Learning, and AI with 6+ years of experience. Currently a 3rd-year PhD scholar at IIT Hyderabad researching cooling dynamics of urban and peri-urban lakes for planning."
   hero={{
     title: "Subhadip Datta",
-    subtitle: "Urban Climate & Geospatial Researcher",
+    subtitle: "Geoinformatics, AI & Urban Environment Researcher",
     ctaPrimary: { label: "View My Works", href: "/works" },
     ctaSecondary: { label: "Contact Me", href: "/contact" },
     showSocial: true,
@@ -67,12 +67,12 @@ const topVisitedPosts = [...posts].sort((a, b) => (b.data.baseViews ?? 0) - (a.d
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
       {[
-        { title: "Urban Climate & UHI", desc: "Urban heat island mapping, land surface temperature analysis, cooling ecosystem services in urban lentic systems", icon: "thermometer" },
-        { title: "Remote Sensing & SAR", desc: "Sentinel-1/2, Landsat, ALOS PALSAR processing; InSAR deformation monitoring; soil moisture retrieval", icon: "waveform" },
-        { title: "Geospatial AI/ML", desc: "Deep learning for LULC classification, predictive modeling, data fusion (optical + SAR), environmental forecasting", icon: "cpu" },
-        { title: "Water Systems", desc: "Water budget estimation, water quality monitoring, hydrological modeling, groundwater assessment", icon: "leaf" },
-        { title: "Open-Source Tools", desc: "Developing reproducible geospatial workflows in Python, R, and QGIS for the research community", icon: "code" },
-        { title: "Environmental Modelling", desc: "Climate resilience support, environmental impact assessment, sustainability analytics", icon: "flask" }
+        { title: "Remote Sensing & Geoinformatics", desc: "Optical, Sentinel-1/2, Landsat, ALOS PALSAR, InSAR deformation monitoring, and spatial GIS workflows", icon: "waveform" },
+        { title: "Geospatial AI & Machine Learning", desc: "Deep learning for LULC classification, optical + SAR data fusion, predictive modelling, and spatial analytics", icon: "cpu" },
+        { title: "Open-Source Geospatial Tools", desc: "Reproducible Python, R, Google Earth Engine, and QGIS workflows published on CRAN, PyPI & QGIS", icon: "code" },
+        { title: "Urban Climate & UHI", desc: "Cooling dynamics of urban and peri-urban lakes, land surface temperature (LST) mapping, and heat mitigation", icon: "thermometer" },
+        { title: "Water Systems & Hydrology", desc: "Urban & peri-urban lentic systems, water budget estimation, water quality monitoring, and watershed modelling", icon: "leaf" },
+        { title: "Environmental Modelling & Planning", desc: "Climate-resilient urban planning, environmental impact assessment, and sustainability analytics", icon: "flask" }
       ].map(item => (
         <div class="card p-6 text-center hover:border-[#B09785] dark:hover:border-primary-600 transition-colors">
           <div class="w-14 h-14 rounded-xl bg-[#FFF8EA] dark:bg-[#2A241E] border border-[#EAE8E1] dark:border-[#3A322A] flex items-center justify-center mx-auto mb-4 text-accent-700 dark:text-accent-400">

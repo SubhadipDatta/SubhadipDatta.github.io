@@ -1,9 +1,9 @@
 # Subhadip Datta
 
-> Urban Climate & Geospatial Researcher | PhD Scholar at IIT Hyderabad | Open-Source Geospatial Developer (CRAN, PyPI, QGIS) | Founder of BhuCognito Solutions
+> Geoinformatics, AI & Urban Environment Researcher | 3rd-Year PhD Scholar at IIT Hyderabad | GATE 2022 (AIR 272) | Open-Source Geospatial Developer (CRAN, PyPI, QGIS) | Founder of BhuCognito Solutions
 
 ## Summary
-Subhadip Datta is a Climate Change and Geospatial Researcher with 6+ years of experience in Earth Observation, Remote Sensing (Optical, SAR, InSAR, Thermal), GIS, Geospatial AI/ML, and environmental modelling. He is pursuing a PhD in Climate Change at the Indian Institute of Technology (IIT) Hyderabad, researching the spatio-temporal heterogeneity of cooling ecosystem services in urban and peri-urban lentic systems under anthropogenic stressors.
+Subhadip Datta is trained in Geography, Geoinformatics, Machine Learning, and AI with 6+ years of experience across Earth Observation, Remote Sensing (Optical, SAR, InSAR, Thermal), GIS, Geospatial AI/ML, and environmental modelling (GeoEspacio Tech, GAIT Global, freelancing, IIT Patna, and FSI). He is a 3rd-year PhD scholar at the Indian Institute of Technology (IIT) Hyderabad researching the cooling dynamics of urban and peri-urban lakes (urban climate and water systems) for climate-resilient planning.
 
 ## Key Pages
 - [Home](https://subhadipdatta.github.io/): Overview, research focus, featured works, and latest insights.
