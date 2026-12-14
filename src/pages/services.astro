@@ -106,8 +106,8 @@ const serviceJsonLd = {
   
   <!-- Trust Bar -->
   <Section id="trust" class="bg-white dark:bg-[#181512]">
-    <div class="card grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#EAE8E1] dark:divide-[#2E2924] max-w-4xl mx-auto text-center">
-      <div class="p-6">
+    <div class="card grid grid-cols-2 md:grid-cols-4 max-w-4xl mx-auto text-center">
+      <div class="p-5 sm:p-6 flex flex-col justify-center border-b border-r md:border-b-0 border-[#EAE8E1] dark:border-[#2E2924]">
         <div class="text-3xl font-bold font-mono gradient-text">{services.default.stats.rating.toFixed(1)}<span class="text-base">/5</span></div>
         <div class="text-sm text-[#6B6B6B] dark:text-[#B09785] mt-1">Overall Rating</div>
         <div class="flex items-center justify-center gap-1 mt-2">
@@ -115,15 +115,15 @@ const serviceJsonLd = {
         </div>
         <div class="text-xs text-[#6B6B6B] dark:text-[#8C6F5B] mt-1">LinkedIn Services ({services.default.stats.reviews} reviews)</div>
       </div>
-      <div class="p-6 flex flex-col justify-center">
+      <div class="p-5 sm:p-6 flex flex-col justify-center border-b md:border-b-0 md:border-r border-[#EAE8E1] dark:border-[#2E2924]">
         <div class="text-3xl font-bold font-mono gradient-text">{services.default.stats.knowledgeRating.toFixed(1)}<span class="text-base">/5</span></div>
         <div class="text-sm text-[#6B6B6B] dark:text-[#B09785] mt-1">Knowledge</div>
       </div>
-      <div class="p-6 flex flex-col justify-center">
+      <div class="p-5 sm:p-6 flex flex-col justify-center border-r border-[#EAE8E1] dark:border-[#2E2924]">
         <div class="text-3xl font-bold font-mono gradient-text">{services.default.stats.satisfactionRating.toFixed(1)}<span class="text-base">/5</span></div>
         <div class="text-sm text-[#6B6B6B] dark:text-[#B09785] mt-1">Satisfaction</div>
       </div>
-      <div class="p-6 flex flex-col justify-center">
+      <div class="p-5 sm:p-6 flex flex-col justify-center">
         <div class="text-3xl font-bold font-mono gradient-text">{services.default.stats.timelinessRating.toFixed(1)}<span class="text-base">/5</span></div>
         <div class="text-sm text-[#6B6B6B] dark:text-[#B09785] mt-1">Timeliness</div>
       </div>

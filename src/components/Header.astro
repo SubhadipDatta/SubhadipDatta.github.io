@@ -153,7 +153,7 @@ const currentPath = Astro.url.pathname;
           const gtCombo = document.querySelector('.goog-te-combo') as HTMLSelectElement | null;
           if (gtCombo) {
             gtCombo.value = lang;
-            gtCombo.dispatchEvent(new Event('change'));
+            gtCombo.dispatchEvent(new Event('change', { bubbles: true }));
           } else if (attempts < 40) {
             setTimeout(() => applyLang(attempts + 1), 50);
           } else {
