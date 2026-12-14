@@ -1,80 +1,392 @@
 ---
+import { SITE } from '../utils/constants.ts';
+
 interface Props {
-  formspreeId?: string;
+  /** Optional custom webhook / self-hosted open-source endpoint URL (e.g. gitforms, Sendm8, Cloudflare Worker). Defaults to FormSubmit AJAX JSON API. */
+  endpoint?: string;
 }
-const { formspreeId = '' } = Astro.props;
-const hasFormspree = Boolean(formspreeId && formspreeId !== 'your-formspree-id');
+
+const { endpoint = '' } = Astro.props;
+const targetEndpoint = endpoint || `https://formsubmit.co/ajax/${SITE.email}`;
+
+const COMMON_CODES = [
+  { name: 'India', iso: 'IN', dial: '+91' },
+  { name: 'United States / Canada', iso: 'US/CA', dial: '+1' },
+  { name: 'United Kingdom', iso: 'UK', dial: '+44' },
+  { name: 'Australia', iso: 'AU', dial: '+61' },
+  { name: 'United Arab Emirates', iso: 'UAE', dial: '+971' },
+  { name: 'Singapore', iso: 'SG', dial: '+65' },
+  { name: 'Germany', iso: 'DE', dial: '+49' },
+  { name: 'Bangladesh', iso: 'BD', dial: '+880' },
+];
+
+const ALL_COUNTRY_CODES = [
+  { name: 'Afghanistan', dial: '+93' },
+  { name: 'Albania', dial: '+355' },
+  { name: 'Algeria', dial: '+213' },
+  { name: 'Andorra', dial: '+376' },
+  { name: 'Angola', dial: '+244' },
+  { name: 'Antigua & Barbuda', dial: '+1-268' },
+  { name: 'Argentina', dial: '+54' },
+  { name: 'Armenia', dial: '+374' },
+  { name: 'Australia', dial: '+61' },
+  { name: 'Austria', dial: '+43' },
+  { name: 'Azerbaijan', dial: '+994' },
+  { name: 'Bahamas', dial: '+1-242' },
+  { name: 'Bahrain', dial: '+973' },
+  { name: 'Bangladesh', dial: '+880' },
+  { name: 'Barbados', dial: '+1-246' },
+  { name: 'Belarus', dial: '+375' },
+  { name: 'Belgium', dial: '+32' },
+  { name: 'Belize', dial: '+501' },
+  { name: 'Benin', dial: '+229' },
+  { name: 'Bhutan', dial: '+975' },
+  { name: 'Bolivia', dial: '+591' },
+  { name: 'Bosnia & Herzegovina', dial: '+387' },
+  { name: 'Botswana', dial: '+267' },
+  { name: 'Brazil', dial: '+55' },
+  { name: 'Brunei', dial: '+673' },
+  { name: 'Bulgaria', dial: '+359' },
+  { name: 'Burkina Faso', dial: '+226' },
+  { name: 'Burundi', dial: '+257' },
+  { name: 'Cambodia', dial: '+855' },
+  { name: 'Cameroon', dial: '+237' },
+  { name: 'Canada', dial: '+1' },
+  { name: 'Cape Verde', dial: '+238' },
+  { name: 'Central African Republic', dial: '+236' },
+  { name: 'Chad', dial: '+235' },
+  { name: 'Chile', dial: '+56' },
+  { name: 'China', dial: '+86' },
+  { name: 'Colombia', dial: '+57' },
+  { name: 'Comoros', dial: '+269' },
+  { name: 'Congo (DRC)', dial: '+243' },
+  { name: 'Congo (Republic)', dial: '+242' },
+  { name: 'Costa Rica', dial: '+506' },
+  { name: "Cote d'Ivoire", dial: '+225' },
+  { name: 'Croatia', dial: '+385' },
+  { name: 'Cuba', dial: '+53' },
+  { name: 'Cyprus', dial: '+357' },
+  { name: 'Czechia', dial: '+420' },
+  { name: 'Denmark', dial: '+45' },
+  { name: 'Djibouti', dial: '+253' },
+  { name: 'Dominica', dial: '+1-767' },
+  { name: 'Dominican Republic', dial: '+1-809' },
+  { name: 'Ecuador', dial: '+593' },
+  { name: 'Egypt', dial: '+20' },
+  { name: 'El Salvador', dial: '+503' },
+  { name: 'Equatorial Guinea', dial: '+240' },
+  { name: 'Eritrea', dial: '+291' },
+  { name: 'Estonia', dial: '+372' },
+  { name: 'Eswatini', dial: '+268' },
+  { name: 'Ethiopia', dial: '+251' },
+  { name: 'Fiji', dial: '+679' },
+  { name: 'Finland', dial: '+358' },
+  { name: 'France', dial: '+33' },
+  { name: 'Gabon', dial: '+241' },
+  { name: 'Gambia', dial: '+220' },
+  { name: 'Georgia', dial: '+995' },
+  { name: 'Germany', dial: '+49' },
+  { name: 'Ghana', dial: '+233' },
+  { name: 'Greece', dial: '+30' },
+  { name: 'Grenada', dial: '+1-473' },
+  { name: 'Guatemala', dial: '+502' },
+  { name: 'Guinea', dial: '+224' },
+  { name: 'Guinea-Bissau', dial: '+245' },
+  { name: 'Guyana', dial: '+592' },
+  { name: 'Haiti', dial: '+509' },
+  { name: 'Honduras', dial: '+504' },
+  { name: 'Hong Kong', dial: '+852' },
+  { name: 'Hungary', dial: '+36' },
+  { name: 'Iceland', dial: '+354' },
+  { name: 'India', dial: '+91' },
+  { name: 'Indonesia', dial: '+62' },
+  { name: 'Iran', dial: '+98' },
+  { name: 'Iraq', dial: '+964' },
+  { name: 'Ireland', dial: '+353' },
+  { name: 'Israel', dial: '+972' },
+  { name: 'Italy', dial: '+39' },
+  { name: 'Jamaica', dial: '+1-876' },
+  { name: 'Japan', dial: '+81' },
+  { name: 'Jordan', dial: '+962' },
+  { name: 'Kazakhstan', dial: '+7' },
+  { name: 'Kenya', dial: '+254' },
+  { name: 'Kiribati', dial: '+686' },
+  { name: 'Kuwait', dial: '+965' },
+  { name: 'Kyrgyzstan', dial: '+996' },
+  { name: 'Laos', dial: '+856' },
+  { name: 'Latvia', dial: '+371' },
+  { name: 'Lebanon', dial: '+961' },
+  { name: 'Lesotho', dial: '+266' },
+  { name: 'Liberia', dial: '+231' },
+  { name: 'Libya', dial: '+218' },
+  { name: 'Liechtenstein', dial: '+423' },
+  { name: 'Lithuania', dial: '+370' },
+  { name: 'Luxembourg', dial: '+352' },
+  { name: 'Macau', dial: '+853' },
+  { name: 'Madagascar', dial: '+261' },
+  { name: 'Malawi', dial: '+265' },
+  { name: 'Malaysia', dial: '+60' },
+  { name: 'Maldives', dial: '+960' },
+  { name: 'Mali', dial: '+223' },
+  { name: 'Malta', dial: '+356' },
+  { name: 'Marshall Islands', dial: '+692' },
+  { name: 'Mauritania', dial: '+222' },
+  { name: 'Mauritius', dial: '+230' },
+  { name: 'Mexico', dial: '+52' },
+  { name: 'Micronesia', dial: '+691' },
+  { name: 'Moldova', dial: '+373' },
+  { name: 'Monaco', dial: '+377' },
+  { name: 'Mongolia', dial: '+976' },
+  { name: 'Montenegro', dial: '+382' },
+  { name: 'Morocco', dial: '+212' },
+  { name: 'Mozambique', dial: '+258' },
+  { name: 'Myanmar', dial: '+95' },
+  { name: 'Namibia', dial: '+264' },
+  { name: 'Nauru', dial: '+674' },
+  { name: 'Nepal', dial: '+977' },
+  { name: 'Netherlands', dial: '+31' },
+  { name: 'New Zealand', dial: '+64' },
+  { name: 'Nicaragua', dial: '+505' },
+  { name: 'Niger', dial: '+227' },
+  { name: 'Nigeria', dial: '+234' },
+  { name: 'North Macedonia', dial: '+389' },
+  { name: 'Norway', dial: '+47' },
+  { name: 'Oman', dial: '+968' },
+  { name: 'Pakistan', dial: '+92' },
+  { name: 'Palau', dial: '+680' },
+  { name: 'Palestine', dial: '+970' },
+  { name: 'Panama', dial: '+507' },
+  { name: 'Papua New Guinea', dial: '+675' },
+  { name: 'Paraguay', dial: '+595' },
+  { name: 'Peru', dial: '+51' },
+  { name: 'Philippines', dial: '+63' },
+  { name: 'Poland', dial: '+48' },
+  { name: 'Portugal', dial: '+351' },
+  { name: 'Qatar', dial: '+974' },
+  { name: 'Romania', dial: '+40' },
+  { name: 'Russia', dial: '+7' },
+  { name: 'Rwanda', dial: '+250' },
+  { name: 'Saint Kitts & Nevis', dial: '+1-869' },
+  { name: 'Saint Lucia', dial: '+1-758' },
+  { name: 'Saint Vincent & Grenadines', dial: '+1-784' },
+  { name: 'Samoa', dial: '+685' },
+  { name: 'San Marino', dial: '+378' },
+  { name: 'Sao Tome & Principe', dial: '+239' },
+  { name: 'Saudi Arabia', dial: '+966' },
+  { name: 'Senegal', dial: '+221' },
+  { name: 'Serbia', dial: '+381' },
+  { name: 'Seychelles', dial: '+248' },
+  { name: 'Sierra Leone', dial: '+232' },
+  { name: 'Singapore', dial: '+65' },
+  { name: 'Slovakia', dial: '+421' },
+  { name: 'Slovenia', dial: '+386' },
+  { name: 'Solomon Islands', dial: '+677' },
+  { name: 'Somalia', dial: '+252' },
+  { name: 'South Africa', dial: '+27' },
+  { name: 'South Korea', dial: '+82' },
+  { name: 'South Sudan', dial: '+211' },
+  { name: 'Spain', dial: '+34' },
+  { name: 'Sri Lanka', dial: '+94' },
+  { name: 'Sudan', dial: '+249' },
+  { name: 'Suriname', dial: '+597' },
+  { name: 'Sweden', dial: '+46' },
+  { name: 'Switzerland', dial: '+41' },
+  { name: 'Syria', dial: '+963' },
+  { name: 'Taiwan', dial: '+886' },
+  { name: 'Tajikistan', dial: '+992' },
+  { name: 'Tanzania', dial: '+255' },
+  { name: 'Thailand', dial: '+66' },
+  { name: 'Timor-Leste', dial: '+670' },
+  { name: 'Togo', dial: '+228' },
+  { name: 'Tonga', dial: '+676' },
+  { name: 'Trinidad & Tobago', dial: '+1-868' },
+  { name: 'Tunisia', dial: '+216' },
+  { name: 'Turkey', dial: '+90' },
+  { name: 'Turkmenistan', dial: '+993' },
+  { name: 'Tuvalu', dial: '+688' },
+  { name: 'Uganda', dial: '+256' },
+  { name: 'Ukraine', dial: '+380' },
+  { name: 'United Arab Emirates', dial: '+971' },
+  { name: 'United Kingdom', dial: '+44' },
+  { name: 'United States', dial: '+1' },
+  { name: 'Uruguay', dial: '+598' },
+  { name: 'Uzbekistan', dial: '+998' },
+  { name: 'Vanuatu', dial: '+678' },
+  { name: 'Vatican City', dial: '+379' },
+  { name: 'Venezuela', dial: '+58' },
+  { name: 'Vietnam', dial: '+84' },
+  { name: 'Yemen', dial: '+967' },
+  { name: 'Zambia', dial: '+260' },
+  { name: 'Zimbabwe', dial: '+263' },
+];
 ---
 
-<form action={hasFormspree ? `https://formspree.io/f/${formspreeId}` : 'mailto:mr.subhadip.work@gmail.com'} method="POST" class="space-y-6" x-data={`{
-  submitting: false,
-  submitted: false,
-  error: null,
-  hasFormspree: ${hasFormspree ? 'true' : 'false'},
-  init() {
-    const params = new URLSearchParams(window.location.search);
-    const subj = params.get('subject');
-    const course = params.get('course');
-    const sel = document.getElementById('subject');
-    const msg = document.getElementById('message');
-    if (subj && sel) {
-      const opt = Array.from(sel.options).find(o => o.value === subj);
-      if (opt) sel.value = subj;
-    }
-    if (course && msg && !msg.value) {
-      msg.value = \`Hi Subhadip, I would like to be notified when the next cohort starts for \${course}.\`;
-    }
-  },
-  async handleSubmit(event) {
-    event.preventDefault();
-    this.error = null;
-    const formData = new FormData(event.target);
-    if (!this.hasFormspree) {
-      const name = formData.get('name') || '';
-      const email = formData.get('email') || '';
-      const subject = formData.get('subject') || 'Website Inquiry';
-      const message = formData.get('message') || '';
-      const body = \`Name: \${name}\nEmail: \${email}\n\n\${message}\`;
-      window.location.href = \`mailto:mr.subhadip.work@gmail.com?subject=\${encodeURIComponent(String(subject))}&body=\${encodeURIComponent(body)}\`;
-      this.submitted = true;
-      return;
-    }
-    this.submitting = true;
-    try {
-      const response = await fetch(event.target.action, {
-        method: 'POST',
-        body: formData,
-        headers: { 'Accept': 'application/json' }
-      });
-      if (response.ok) {
-        this.submitted = true;
-        event.target.reset();
-      } else {
-        this.error = 'Something went wrong. Please try again.';
+<form
+  action={targetEndpoint}
+  method="POST"
+  class="space-y-5"
+  x-data={`{
+    submitting: false,
+    submitted: false,
+    statusMessage: '',
+    error: null,
+    countryCode: '+91',
+    whatsappNumber: '',
+    endpoint: ${JSON.stringify(targetEndpoint)},
+    init() {
+      const params = new URLSearchParams(window.location.search);
+      const subj = params.get('subject');
+      const course = params.get('course');
+      const sel = document.getElementById('subject');
+      const msg = document.getElementById('message');
+      if (subj && sel) {
+        const opt = Array.from(sel.options).find(o => o.value === subj);
+        if (opt) sel.value = subj;
       }
-    } catch {
-      this.error = 'Network error. Please check your connection.';
-    } finally {
-      this.submitting = false;
+      if (course && msg && !msg.value) {
+        msg.value = 'Hi Subhadip, I would like to be notified when the next cohort starts for ' + course + '.';
+      }
+    },
+    async handleSubmit(event) {
+      event.preventDefault();
+      this.error = null;
+      this.submitted = false;
+      this.statusMessage = '';
+
+      const form = event.target;
+      if (form._honey && form._honey.value) {
+        return;
+      }
+
+      const name = (form.name?.value || '').trim();
+      const email = (form.email?.value || '').trim();
+      const subjectSelect = form.subject;
+      const subjectVal = subjectSelect?.value || '';
+      const subjectLabel = subjectSelect?.selectedOptions?.[0]?.textContent?.trim() || subjectVal;
+      const message = (form.message?.value || '').trim();
+      const rawPhone = (this.whatsappNumber || '').trim();
+      const digitsOnly = rawPhone.replace(/[^0-9]/g, '');
+
+      if (!email) {
+        this.error = 'Please provide a valid work or personal email address.';
+        return;
+      }
+      if (rawPhone && (digitsOnly.length < 6 || digitsOnly.length > 15)) {
+        this.error = 'Please enter a valid WhatsApp number (6–15 digits) without repeating the country code.';
+        return;
+      }
+
+      const whatsappFull = digitsOnly ? (this.countryCode + ' ' + digitsOnly) : 'Not provided';
+      const payload = {
+        name,
+        email,
+        _replyto: email,
+        whatsapp: whatsappFull,
+        topic: subjectLabel,
+        message,
+        _subject: '[Portfolio Inquiry] ' + (subjectLabel || 'Message') + ' — ' + name,
+        _template: 'table',
+        _honey: ''
+      };
+
+      this.submitting = true;
+      try {
+        const response = await fetch(this.endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+        let result = null;
+        try {
+          result = await response.json();
+        } catch {
+          result = null;
+        }
+
+        const isSuccess = response.ok && result && result.success !== 'false' && result.success !== false;
+        if (isSuccess) {
+          this.submitted = true;
+          this.statusMessage = 'Thank you! Your message has been sent directly to Subhadip. You will receive a reply via email or WhatsApp shortly.';
+          form.reset();
+          this.countryCode = '+91';
+          this.whatsappNumber = '';
+        } else {
+          const msgText = (result && typeof result.message === 'string') ? result.message : '';
+          if (msgText.toLowerCase().includes('activate') || msgText.toLowerCase().includes('confirm')) {
+            this.error = 'Form activation is pending in the owner inbox. Please try again shortly or reach out via LinkedIn.';
+          } else {
+            this.error = msgText || 'Could not send your message right now. Please check your details and try again.';
+          }
+        }
+      } catch {
+        this.error = 'Network error while sending. Please check your connection and try again.';
+      } finally {
+        this.submitting = false;
+      }
     }
-  }
-}`} @submit="handleSubmit($event)">
-  <!-- Honeypot -->
-  <input type="checkbox" name="_gotcha" style="display: none" tabindex="-1" autocomplete="off" />
-  
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  }`}
+  @submit="handleSubmit($event)"
+>
+  <!-- Honeypot spam trap -->
+  <input type="text" name="_honey" style="display: none" tabindex="-1" autocomplete="off" />
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
     <div>
-      <label for="name" class="label">Name</label>
-      <input type="text" id="name" name="name" class="input" placeholder="Your name" required />
+      <label for="name" class="label">Full Name <span class="text-red-500" aria-hidden="true">*</span></label>
+      <input type="text" id="name" name="name" autocomplete="name" class="input" placeholder="Your full name" required />
     </div>
     <div>
-      <label for="email" class="label">Email</label>
-      <input type="email" id="email" name="email" class="input" placeholder="your@email.com" required />
+      <label for="email" class="label">Work or Personal Email <span class="text-red-500" aria-hidden="true">*</span></label>
+      <input type="email" id="email" name="email" autocomplete="email" class="input" placeholder="name@company.com or name@gmail.com" required />
     </div>
   </div>
-  
+
   <div>
-    <label for="subject" class="label">Subject</label>
+    <label for="whatsapp-number" class="label">
+      WhatsApp Number <span class="text-xs font-normal text-[#6B6B6B] dark:text-[#B09785]">(Optional — for quick connection)</span>
+    </label>
+    <div class="grid grid-cols-12 gap-2.5">
+      <div class="col-span-5 sm:col-span-5 md:col-span-4 notranslate" translate="no">
+        <label for="whatsapp-code" class="sr-only">Country dial code</label>
+        <select
+          id="whatsapp-code"
+          name="country_code"
+          aria-label="Country dial code"
+          class="input px-2.5 sm:px-3 text-sm"
+          x-model="countryCode"
+        >
+          <optgroup label="Common">
+            {COMMON_CODES.map(c => (
+              <option value={c.dial}>{c.dial} ({c.name})</option>
+            ))}
+          </optgroup>
+          <optgroup label="All Countries & Territories">
+            {ALL_COUNTRY_CODES.map(c => (
+              <option value={c.dial}>{c.dial} — {c.name}</option>
+            ))}
+          </optgroup>
+        </select>
+      </div>
+      <div class="col-span-7 sm:col-span-7 md:col-span-8">
+        <input
+          type="tel"
+          id="whatsapp-number"
+          name="whatsapp_number"
+          inputmode="tel"
+          autocomplete="tel-national"
+          class="input text-sm"
+          placeholder="Phone digits without country code"
+          x-model="whatsappNumber"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <label for="subject" class="label">Subject <span class="text-red-500" aria-hidden="true">*</span></label>
     <select id="subject" name="subject" class="input" required>
       <option value="">Select a topic</option>
       <option value="research-collaboration">Research Collaboration</option>
@@ -84,19 +396,24 @@ const hasFormspree = Boolean(formspreeId && formspreeId !== 'your-formspree-id')
       <option value="other">Other</option>
     </select>
   </div>
-  
+
   <div>
-    <label for="message" class="label">Message</label>
-    <textarea id="message" name="message" rows="5" class="input" placeholder="Tell me about your project, research idea, or how I can help..." required></textarea>
+    <label for="message" class="label">Message <span class="text-red-500" aria-hidden="true">*</span></label>
+    <textarea id="message" name="message" rows="5" class="input" placeholder="Tell me about your project, research idea, timeline, or how we can collaborate..." required></textarea>
   </div>
-  
-  <div x-show="error" class="p-4 rounded-xl bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm" role="alert" x-transition>
+
+  <div x-show="error" style="display: none;" class="p-4 rounded-xl bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm" role="alert" x-transition>
     <span x-text="error"></span>
   </div>
-  
-  <div x-show="submitted" class="p-4 rounded-xl bg-accent-50 dark:bg-accent-900/30 border border-accent-200 dark:border-accent-800 text-accent-800 dark:text-accent-300 text-sm" role="status" x-transition>
-    <span x-text="hasFormspree ? 'Thank you! Your message has been sent. I will get back to you soon.' : 'Your email client has been opened with your message pre-filled. Please click Send in your email app (or email mr.subhadip.work@gmail.com directly).'"></span>
+
+  <div x-show="submitted" style="display: none;" class="p-4 rounded-xl bg-accent-50 dark:bg-accent-900/30 border border-accent-200 dark:border-accent-800 text-accent-800 dark:text-accent-300 text-sm" role="status" x-transition>
+    <span x-text="statusMessage"></span>
   </div>
-  
-  <button type="submit" class="btn-primary w-full sm:w-auto" :disabled="submitting" x-text="submitting ? 'Sending...' : (hasFormspree ? (submitted ? 'Sent!' : 'Send Message') : (submitted ? 'Draft Opened — Open Again' : 'Send via Email App'))"></button>
+
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+    <button type="submit" class="btn-primary w-full sm:w-auto px-7" :disabled="submitting" x-text="submitting ? 'Sending...' : 'Send Message'"></button>
+    <p class="text-xs text-[#6B6B6B] dark:text-[#B09785] text-center sm:text-right">
+      Submits directly from this page—no external email app required.
+    </p>
+  </div>
 </form>

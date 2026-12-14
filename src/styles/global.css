@@ -22,6 +22,7 @@
   body {
     @apply bg-[#FAF8F5] dark:bg-[#141210] text-[#21201E] dark:text-[#F2EDE9] font-sans antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: clip;
   }
   
   ::selection {

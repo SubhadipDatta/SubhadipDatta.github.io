@@ -35,7 +35,7 @@ const counterKey = `subhadipdatta_blog_${slug.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
 
     <div class="p-6 flex-1 flex flex-col justify-between">
       <div>
-        <div class="flex items-center gap-2 text-xs font-mono text-[#6B6B6B] dark:text-[#B09785] mb-3">
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-[#6B6B6B] dark:text-[#B09785] mb-3">
           <time datetime={pubDate}>{new Date(pubDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</time>
           <span>•</span>
           <span>{readTime}</span>
@@ -49,7 +49,7 @@ const counterKey = `subhadipdatta_blog_${slug.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
           </span>
         </div>
 
-        <h3 class="text-lg font-semibold text-[#21201E] dark:text-[#F2EDE9] mb-2 group-hover:text-accent-700 dark:group-hover:text-accent-400 transition-colors">
+        <h3 class="text-lg font-semibold text-[#21201E] dark:text-[#F2EDE9] mb-2 break-words group-hover:text-accent-700 dark:group-hover:text-accent-400 transition-colors">
           {title}
         </h3>
 

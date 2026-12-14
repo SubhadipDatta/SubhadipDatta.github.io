@@ -29,8 +29,7 @@ const serviceJsonLd = {
     title: "BhuCognito Solutions",
     subtitle: "Your Virtual Geospatial Partner for Research and Applied Projects",
     ctaPrimary: { label: "Request a Proposal", href: "/contact?subject=consulting" },
-    ctaSecondary: { label: "View Profile", href: "/profile" },
-    ctaTertiary: { label: "Training Programs", href: "/services/training" }
+    ctaSecondary: { label: "Training Programs", href: "/services/training" }
   }}
 >
   <!-- Overview -->
@@ -42,8 +41,10 @@ const serviceJsonLd = {
   
   <!-- Services -->
   <Section id="services">
-    <h2 class="section-title">What BhuCognito Solutions Supports</h2>
-    <p class="section-subtitle mb-8">Specialist geospatial support for projects requiring accuracy, reproducibility, and research-grade outputs.</p>
+    <div class="text-center mb-8">
+      <h2 class="section-title">What BhuCognito Solutions Supports</h2>
+      <p class="section-subtitle mx-auto">Specialist geospatial support for projects requiring accuracy, reproducibility, and research-grade outputs.</p>
+    </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {services.default.services.map(s => (
         <ServiceCard {...s} />
@@ -53,8 +54,10 @@ const serviceJsonLd = {
   
   <!-- Engagement Models -->
   <Section id="engagement" class="bg-white dark:bg-[#181512]">
-    <h2 class="section-title">Engagement Models</h2>
-    <p class="section-subtitle mb-8">The collaboration format depends on the nature of the work, research fit, and expected deliverables.</p>
+    <div class="text-center mb-8">
+      <h2 class="section-title">Engagement Models</h2>
+      <p class="section-subtitle mx-auto">The collaboration format depends on the nature of the work, research fit, and expected deliverables.</p>
+    </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       {services.default.engagementModels.map(m => (
         <article class="card p-6 text-center flex flex-col justify-between">
@@ -86,7 +89,9 @@ const serviceJsonLd = {
   
   <!-- Why Choose Us -->
   <Section id="why">
-    <h2 class="section-title">Why Work With BhuCognito Solutions</h2>
+    <div class="text-center">
+      <h2 class="section-title">Why Work With BhuCognito Solutions</h2>
+    </div>
     <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
       {services.default.whyChooseUs.map(reason => (
         <div class="card p-4 flex items-start gap-3">
@@ -127,7 +132,9 @@ const serviceJsonLd = {
   
   <!-- FAQ -->
   <Section id="faq">
-    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="text-center">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+    </div>
     <div class="max-w-3xl mx-auto space-y-3 mt-6">
       {services.default.faq.map(faq => (
         <details class="group card p-5 sm:p-6">
