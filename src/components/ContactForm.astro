@@ -91,8 +91,9 @@ if (appsScriptUrl) {
         this.error = msgCheck.reason;
         return;
       }
-      if (rawPhone && (digitsOnly.length < 6 || digitsOnly.length > 15)) {
-        this.error = 'Please enter a valid WhatsApp number (6–15 digits) without repeating the country code.';
+      const waCheck = window.__normalizeWhatsappNumber(this.countryCode, rawPhone);
+      if (!waCheck.valid) {
+        this.error = waCheck.reason;
         return;
       }
       if (this.mode === 'unconfigured' || !this.endpoint) {
@@ -100,7 +101,7 @@ if (appsScriptUrl) {
         return;
       }
 
-      const whatsappFull = digitsOnly ? (this.countryCode + ' ' + digitsOnly) : 'Not provided';
+      const whatsappFull = waCheck.formatted;
       this.submitting = true;
       try {
         const emailCheck = await window.__verifyPortfolioEmail(email);
@@ -263,11 +264,11 @@ if (appsScriptUrl) {
     <textarea id="message" name="message" rows="3" minlength="15" maxlength="3000" class="input py-2.5 text-sm" placeholder="Tell me about your project, research idea, or inquiry..." required></textarea>
   </div>
 
-  <div x-show="error" style="display: none;" class="p-3.5 rounded-xl bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm" role="alert" x-transition>
+  <div x-show="error" style="display: none;" class="p-3.5 rounded-xl bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm" role="alert">
     <span x-text="error"></span>
   </div>
 
-  <div x-show="submitted" style="display: none;" class="p-3.5 rounded-xl bg-accent-50 dark:bg-accent-900/30 border border-accent-200 dark:border-accent-800 text-accent-800 dark:text-accent-300 text-sm" role="status" x-transition>
+  <div x-show="submitted" style="display: none;" class="p-3.5 rounded-xl bg-accent-50 dark:bg-accent-900/30 border border-accent-200 dark:border-accent-800 text-accent-800 dark:text-accent-300 text-sm" role="status">
     <span x-text="statusMessage"></span>
   </div>
 

@@ -310,11 +310,21 @@ export async function verifyPortfolioEmail(rawEmail: string): Promise<{ valid: b
 }
 
 // Balanced / Safe Relevance & Anti-Spam Policy (Option A)
-const GREETING_RE = /^(?:hi+|he+y+|hello+|hlo|namaste|hola|greetings|good\s+(?:morning|afternoon|evening|night)|ok|okay|k+|thanks?|thank\s+you|thx|ty|bye|goodbye|how\s+are\s+you|whats\s*up|what's\s+up|sup|yo+)[!.,?\s]*$/i;
-const JUNK_WORDS_RE = /^(?:test|testing|asdf+|qwerty|zxcv+|hjkl+|abc+|xyz+|sample|dummy|fake|check|checking|ping|12345+|0000+)[!.,?\s]*$/i;
+const GREETING_RE = /^(?:hi+|he+y+|hello+|hlo|namaste|hola|greetings|good\s+(?:morning|afternoon|evening|night)|ok|okay|k+|thanks?|thank\s+you|thx|ty|bye|goodbye|how\s+are\s+you|whats\s*up|what's\s+up|sup|yo+)(?:\s+(?:there|all|everyone|sir|madam|ma'am|friend|buddy|bot|mate|team|subhadip))?[!.,?\s]*$/i;
+const JUNK_TOKEN_RE = /^(?:test|testing|asdf+|qwerty|zxcv+|hjkl+|abc+|xyz+|sample|dummy|fake|check|checking|ping|ok|okay|blah|foo|bar|baz|lorem|ipsum|na|nil|none|\d+)$/i;
 const SPAM_PHRASE_RE = /(?:seo\s+backlink|guest\s+post|casino|betting|poker|crypto\s+pump|forex\s+signal|earn\s+\$?\d+|make\s+money\s+fast|viagra|cialis|porn|xxx|loan\s+offer|telegram\s+channel|whatsapp\s+group\s+link)/i;
-const OBVIOUS_TRIVIA_RE = /\b(?:recipe|pizza|pasta|biryani|burger|noodles|cooking|cricket\s+score|ipl\s+match|football\s+score|movie\s+download|song\s+lyrics|horoscope|zodiac|lottery|boyfriend|girlfriend|dating|tell\s+me\s+a\s+joke|joke|riddle)\b/i;
+const OBVIOUS_TRIVIA_RE = /\b(?:recipe|pizza|pasta|biryani|burger|noodles|cooking|cricket\s+score|ipl\s+(?:match|score)?|football\s+score|movie\s+download|song\s+lyrics|horoscope|zodiac|lottery|boyfriend|girlfriend|dating|tell\s+me\s+a\s+joke|joke|riddle|write\s+(?:a\s+)?(?:poem|story|essay|song)|capital\s+of\s+[a-z]+|prime\s+minister\s+of|president\s+of|weather\s+(?:in|today|tomorrow))\b/i;
 const DOMAIN_OR_INQUIRY_RE = /\b(?:subhadip|bhucognito|research|phd|iit|lake|lentic|cooling|urban|heat|climate|gis|qgis|geoinformatics|geospatial|remote\s+sensing|satellite|sar|insar|sentinel|landsat|gee|earth\s+engine|wrf|ai|ml|machine\s+learning|geoai|python|r\s+package|spatial|flood|water|forestry|mangrove|gate|cv|resume|publication|paper|manuscript|journal|review|training|course|workshop|bc-?10[1-4]|consulting|project|collaborat|co-?author|data|map|analysis|proposal|tender|government|policy|meeting|call|schedule|discuss|mentor|speak|lecture|quote|fee|price|cost|service|hire|internship|help|question|contact|email|whatsapp)\b/i;
+
+function isAllJunkOrRepeated(words: string[]): boolean {
+  const cleaned = words.map((w) => w.replace(/[^a-z0-9]/gi, '').toLowerCase()).filter(Boolean);
+  if (cleaned.length === 0) return true;
+  if (cleaned.every((w) => JUNK_TOKEN_RE.test(w))) return true;
+  if (cleaned.length >= 2 && new Set(cleaned).size === 1 && (cleaned[0].length <= 5 || JUNK_TOKEN_RE.test(cleaned[0]))) {
+    return true;
+  }
+  return false;
+}
 
 export type QuickGuideCategory = 'greeting' | 'spam_or_junk' | 'off_topic' | 'valid';
 
@@ -326,7 +336,8 @@ export function classifyQuickGuideQuery(rawText: string): QuickGuideCategory {
   if (GREETING_RE.test(clean) && !hasDomainTerm) {
     return 'greeting';
   }
-  if (JUNK_WORDS_RE.test(clean) && !hasDomainTerm) {
+  const words = clean.split(/\s+/).filter(Boolean);
+  if (isAllJunkOrRepeated(words)) {
     return 'spam_or_junk';
   }
   if (SPAM_PHRASE_RE.test(clean) || /(.)\1{4,}/.test(clean)) {
@@ -342,7 +353,6 @@ export function classifyQuickGuideQuery(rawText: string): QuickGuideCategory {
     return 'off_topic';
   }
 
-  const words = clean.split(/\s+/).filter(Boolean);
   const meaningfulWords = words.filter((w) => /[a-zA-Z]{2,}/.test(w) || /^(?:r|c)$/i.test(w));
   if (meaningfulWords.length === 0) {
     return 'spam_or_junk';
@@ -380,10 +390,10 @@ export function validateInquiryMessage(rawText: string): { valid: boolean; reaso
       reason: 'Please include your actual inquiry or collaboration details rather than just a greeting.',
     };
   }
-  if (JUNK_WORDS_RE.test(clean) && !hasDomainTerm) {
+  if (isAllJunkOrRepeated(words)) {
     return {
       valid: false,
-      reason: 'Test or placeholder text is not accepted. Please rewrite your message with a genuine inquiry.',
+      reason: 'Test, repeated, or placeholder text is not accepted. Please rewrite your message with a genuine inquiry.',
     };
   }
   if (/(.)\1{4,}/.test(clean)) {
@@ -439,10 +449,51 @@ export async function submitPortfolioInquiry(
   };
 }
 
+export function normalizeWhatsappNumber(
+  countryCode: string,
+  rawPhone: string
+): { valid: boolean; formatted: string; reason: string } {
+  const trimmed = (rawPhone || '').trim();
+  if (!trimmed) {
+    return { valid: true, formatted: 'Not provided', reason: '' };
+  }
+  const dialDigits = (countryCode || '+91').replace(/[^0-9]/g, '');
+  let localDigits = trimmed.replace(/[^0-9]/g, '');
+
+  if (trimmed.startsWith('+')) {
+    if (dialDigits && localDigits.startsWith(dialDigits)) {
+      const stripped = localDigits.slice(dialDigits.length);
+      if (stripped.length >= 6 && stripped.length <= 15) {
+        return { valid: true, formatted: `${countryCode} ${stripped}`, reason: '' };
+      }
+    }
+    return {
+      valid: false,
+      formatted: '',
+      reason: 'Please select the country code from the dropdown and enter only your WhatsApp number without repeating "+".',
+    };
+  }
+
+  if (dialDigits && localDigits.startsWith(dialDigits) && localDigits.length - dialDigits.length === 10) {
+    localDigits = localDigits.slice(dialDigits.length);
+  }
+
+  if (localDigits.length < 6 || localDigits.length > 15) {
+    return {
+      valid: false,
+      formatted: '',
+      reason: 'Please enter a valid WhatsApp number (6–15 digits) without repeating the country code.',
+    };
+  }
+
+  return { valid: true, formatted: `${countryCode} ${localDigits}`, reason: '' };
+}
+
 export function registerPortfolioHelpers() {
   const win = window as any;
   if (!win.__verifyPortfolioEmail) win.__verifyPortfolioEmail = verifyPortfolioEmail;
   if (!win.__classifyQuickGuideQuery) win.__classifyQuickGuideQuery = classifyQuickGuideQuery;
   if (!win.__validateInquiryMessage) win.__validateInquiryMessage = validateInquiryMessage;
+  if (!win.__normalizeWhatsappNumber) win.__normalizeWhatsappNumber = normalizeWhatsappNumber;
   if (!win.__submitPortfolioInquiry) win.__submitPortfolioInquiry = submitPortfolioInquiry;
 }

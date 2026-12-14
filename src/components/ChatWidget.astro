@@ -218,12 +218,12 @@ const chatFacts = {
           }
         },
         {
-          exact: (s) => /\b(cv|resume|biodata)\b/.test(s),
+          exact: (s) => /\\b(cv|resume|biodata)\\b/.test(s),
           keys: ['download cv', 'resume'],
           reply: { text: "You can view or download Subhadip Datta's latest CV (PDF) directly.", link: { label: 'Download CV (PDF) →', href: '/cv.pdf' } }
         },
         {
-          exact: (s) => /\b(contact|whatsapp|reach|message)\b/.test(s) && !s.includes('service'),
+          exact: (s) => /\\b(contact|whatsapp|reach|message)\\b/.test(s) && !s.includes('service'),
           keys: ['how to contact', 'contact page'],
           reply: {
             text: 'You can send a message directly to Subhadip right here, or use the full Contact page.',
@@ -257,12 +257,12 @@ const chatFacts = {
           reply: { text: this.facts.toolsReply, link: { label: 'View Works & Tools →', href: '/works' } }
         },
         {
-          exact: (s) => /\b(where|located|location|languages|speak|bengali|odia)\b/.test(s),
+          exact: (s) => /\\b(where|located|location|languages|speak|bengali|odia)\\b/.test(s),
           keys: ['where', 'location', 'languages'],
           reply: { text: 'Subhadip is based in Hyderabad / West Bengal, India, works remotely & on-site, and speaks English, Bengali, Hindi, and Odia.', link: { label: 'Get in Touch →', href: '/contact' } }
         },
         {
-          exact: (s) => /\b(review|reviews|testimonial|testimonials|rating)\b/.test(s),
+          exact: (s) => /\\b(review|reviews|testimonial|testimonials|rating)\\b/.test(s),
           keys: ['reviews', 'testimonials'],
           reply: { text: this.facts.reviewsReply, link: { label: 'Read Testimonials →', href: '/profile#testimonials' } }
         }
@@ -270,6 +270,21 @@ const chatFacts = {
 
       for (const item of curated) {
         if (item.exact(t)) return item.reply;
+      }
+
+      if (/\\b(collaborat|hire|build\\s+.*dashboard|custom\\s+.*project|can\\s+we\\s+discuss|can\\s+you\\s+build|consult|quote|proposal)\\b/i.test(t)) {
+        if (t.includes('lake') || t.includes('cooling') || t.includes('research')) {
+          return {
+            text: this.facts.researchReply + ' Would you like to send a collaboration inquiry directly to Subhadip?',
+            link: { label: 'Explore Research & Works →', href: '/works' },
+            askContact: true
+          };
+        }
+        return {
+          text: this.facts.servicesReply + ' Would you like to send your project inquiry directly to Subhadip?',
+          link: { label: 'Explore BhuCognito Services →', href: '/services' },
+          askContact: true
+        };
       }
 
       if (typeof window.__qgSearch === 'function') {
@@ -325,7 +340,6 @@ const chatFacts = {
       const email = (this.cEmail || '').trim();
       const message = (this.cMessage || '').trim();
       const rawPhone = (this.cWhatsapp || '').trim();
-      const digitsOnly = rawPhone.replace(/[^0-9]/g, '');
 
       if (name.length < 2) {
         this.cError = 'Please enter your full name (at least 2 characters).';
@@ -339,8 +353,11 @@ const chatFacts = {
         this.cError = 'Please wait a few seconds before sending another message.';
         return;
       }
-      if (rawPhone && (digitsOnly.length < 6 || digitsOnly.length > 15)) {
-        this.cError = 'Please enter a valid WhatsApp number (6–15 digits) without repeating the country code.';
+      const waCheck = typeof window.__normalizeWhatsappNumber === 'function'
+        ? window.__normalizeWhatsappNumber(this.cCode, rawPhone)
+        : { valid: true, formatted: rawPhone ? (this.cCode + ' ' + rawPhone.replace(/[^0-9]/g, '')) : 'Not provided', reason: '' };
+      if (!waCheck.valid) {
+        this.cError = waCheck.reason;
         return;
       }
       const msgCheck = typeof window.__validateInquiryMessage === 'function'
@@ -365,7 +382,7 @@ const chatFacts = {
             return;
           }
         }
-        const whatsappFull = digitsOnly ? (this.cCode + ' ' + digitsOnly) : 'Not provided';
+        const whatsappFull = waCheck.formatted;
         const res = await window.__submitPortfolioInquiry(this.appsScriptUrl, {
           name,
           email,
