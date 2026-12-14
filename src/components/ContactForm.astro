@@ -303,6 +303,12 @@ const ALL_COUNTRY_CODES = [
       const whatsappFull = digitsOnly ? (this.countryCode + ' ' + digitsOnly) : 'Not provided';
       this.submitting = true;
       try {
+        const emailCheck = await (window as any).__verifyPortfolioEmail(email);
+        if (!emailCheck.valid) {
+          this.error = emailCheck.reason;
+          this.submitting = false;
+          return;
+        }
         let response;
         if (this.mode === 'web3forms') {
           response = await fetch(this.endpoint, {
@@ -463,6 +469,103 @@ const ALL_COUNTRY_CODES = [
   </div>
 
   <div class="pt-1">
-    <button type="submit" class="btn-primary w-full sm:w-auto px-7" :disabled="submitting" x-text="submitting ? 'Sending...' : 'Send Message'"></button>
+    <button type="submit" class="btn-primary w-full sm:w-auto px-7" :disabled="submitting" x-text="submitting ? 'Verifying & Sending...' : 'Send Message'"></button>
   </div>
 </form>
+
+<script>
+  const BLOCKED_DOMAINS = new Set([
+    'test.com', 'test.org', 'test.net', 'test.in', 'test.io', 'testing.com',
+    'example.com', 'example.org', 'example.net', 'example.edu',
+    'fake.com', 'fake.org', 'dummy.com', 'sample.com', 'invalid.com', 'invalid',
+    'localhost', 'none.com', 'noemail.com', 'nomail.com', 'null.com', 'na.com',
+    'abc.com', 'xyz.com', 'asdf.com', 'qwerty.com', '123.com',
+    'mailinator.com', 'mailinator.net', 'mailinator2.com',
+    '10minutemail.com', '10minutemail.net', '10minmail.com',
+    'guerrillamail.com', 'guerrillamail.org', 'guerrillamail.net', 'guerrillamail.de', 'guerrillamailblock.com',
+    'sharklasers.com', 'grr.la', 'pokemail.net', 'spam4.me',
+    'yopmail.com', 'yopmail.fr', 'yopmail.net', 'cool.fr.nf', 'jetable.fr.nf',
+    'tempmail.com', 'tempmail.net', 'tempmail.org', 'temp-mail.org', 'temp-mail.io',
+    'tempmailo.com', 'tempail.com', 'tempr.email', 'tmpmail.org', 'tmpmail.net',
+    'emailtemp.org', 'mytemp.email', 'crazymailing.com', 'dropmail.me', 'internxt.com',
+    'throwawaymail.com', 'dispostable.com', 'getnada.com', 'nada.email',
+    'trashmail.com', 'trashmail.net', 'trashmail.org', 'mintemail.com', 'mohmal.com',
+    'maildrop.cc', 'fakeinbox.com', 'burner.kiwi', 'emailondeck.com', 'inboxbear.com',
+    'mailnesia.com', 'spamgourmet.com', 'discard.email', 'harakirimail.com',
+    'mailcatch.com', 'anonymbox.com', 'instantemailaddress.com', 'getairmail.com',
+    '33mail.com', 'mailexpire.com', 'mailnull.com', 'spambox.us', 'tempinbox.com'
+  ]);
+
+  const FAKE_LOCAL_RE = /^(test|testing|fake|dummy|asdf+|qwerty|noreply|no-reply|donotreply|do-not-reply|invalid|null|none)\d*$/i;
+
+  function isBlockedDomain(domain: string): boolean {
+    if (BLOCKED_DOMAINS.has(domain)) return true;
+    for (const bad of BLOCKED_DOMAINS) {
+      if (domain.endsWith('.' + bad)) return true;
+    }
+    return false;
+  }
+
+  async function fetchJsonWithTimeout(url: string, ms = 3000) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), ms);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch {
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  (window as any).__verifyPortfolioEmail = async function (rawEmail: string) {
+    const email = rawEmail.trim().toLowerCase();
+    const parts = email.split('@');
+    if (parts.length !== 2) {
+      return { valid: false, reason: 'Please enter a valid personal or work email address.' };
+    }
+    const [local, domain] = parts;
+    const validSyntax = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}$/i.test(local)
+      && !local.startsWith('.') && !local.endsWith('.') && !local.includes('..')
+      && /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/i.test(domain);
+    if (!validSyntax) {
+      return { valid: false, reason: 'Please enter a valid personal or work email address.' };
+    }
+
+    if (isBlockedDomain(domain) || FAKE_LOCAL_RE.test(local)) {
+      return {
+        valid: false,
+        reason: 'Fake, placeholder, or disposable email addresses are not accepted. Please enter a real personal or work email.'
+      };
+    }
+
+    const [dispRes, dnsRes] = await Promise.all([
+      fetchJsonWithTimeout(`https://disposable.debounce.io/?email=${encodeURIComponent(email)}`),
+      fetchJsonWithTimeout(`https://dns.google/resolve?name=${encodeURIComponent(domain)}&type=MX`)
+    ]);
+
+    if (dispRes && (dispRes.disposable === true || dispRes.disposable === 'true')) {
+      return {
+        valid: false,
+        reason: 'Temporary or disposable emails are not accepted. Please enter a real personal or work email.'
+      };
+    }
+
+    if (dnsRes && typeof dnsRes.Status === 'number') {
+      const answers = Array.isArray(dnsRes.Answer) ? dnsRes.Answer : [];
+      const hasValidMx = dnsRes.Status === 0 && answers.some((a: any) =>
+        a && a.type === 15 && typeof a.data === 'string' && !/^\d+\s+\.?$/.test(a.data.trim())
+      );
+      if (!hasValidMx) {
+        return {
+          valid: false,
+          reason: 'This email domain cannot receive emails. Please check for typos or use a valid personal or work email.'
+        };
+      }
+    }
+
+    return { valid: true, reason: '' };
+  };
+</script>
