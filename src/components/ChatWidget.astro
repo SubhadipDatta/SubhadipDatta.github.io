@@ -606,11 +606,14 @@ const chatFacts = {
   registerPortfolioHelpers();
 
   const STOP_WORDS = new Set([
-    'a', 'an', 'and', 'are', 'as', 'at', 'be', 'by', 'can', 'do', 'does', 'for',
-    'from', 'give', 'has', 'have', 'how', 'i', 'in', 'into', 'is', 'it', 'me',
-    'my', 'of', 'on', 'or', 'please', 'show', 'some', 'tell', 'that', 'the',
-    'their', 'this', 'to', 'use', 'what', 'when', 'where', 'which', 'who', 'why',
-    'with', 'you', 'your'
+    'a', 'about', 'an', 'and', 'are', 'as', 'at', 'based', 'be', 'best', 'by',
+    'can', 'could', 'do', 'does', 'else', 'for', 'from', 'give', 'good', 'great',
+    'has', 'have', 'he', 'her', 'him', 'his', 'how', 'i', 'in', 'interest', 'into',
+    'is', 'it', 'know', 'like', 'likes', 'many', 'me', 'more', 'most', 'my', 'of',
+    'on', 'or', 'other', 'please', 'really', 'she', 'should', 'show', 'some',
+    'something', 'tell', 'that', 'the', 'their', 'them', 'they', 'thing', 'things',
+    'this', 'to', 'use', 'want', 'what', 'when', 'where', 'which', 'who', 'why',
+    'with', 'would', 'you', 'your'
   ]);
 
   function normalizeToken(w: string): string {
@@ -687,7 +690,7 @@ const chatFacts = {
         }
       }
 
-      if (!best || bestScore < 1.8 || (qTokens.length >= 2 && bestHits < 1)) {
+      if (!best || bestScore < 2.6 || (qTokens.length >= 4 && bestHits < 2)) {
         return null;
       }
       return {
