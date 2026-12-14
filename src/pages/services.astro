@@ -138,7 +138,7 @@ const serviceJsonLd = {
     <div class="max-w-3xl mx-auto space-y-3 mt-6">
       {services.default.faq.map(faq => (
         <details class="group card p-5 sm:p-6">
-          <summary class="flex items-center justify-between cursor-pointer list-none text-base sm:text-lg font-medium text-[#21201E] dark:text-[#F2EDE9]">
+          <summary class="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden text-base sm:text-lg font-medium text-[#21201E] dark:text-[#F2EDE9]">
             {faq.question}
             <svg class="w-5 h-5 text-[#6B6B6B] dark:text-[#B09785] transition-transform duration-200 group-open:rotate-180 flex-shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </summary>

@@ -40,20 +40,20 @@ const topVisitedPosts = [...posts].sort((a, b) => (b.data.baseViews ?? 0) - (a.d
 
         <div class="lg:col-span-5 grid grid-cols-2 gap-3 text-center sm:text-left">
           <div class="card p-4">
-            <div class="font-mono text-lg font-bold text-[#301C0E] dark:text-primary-300">6+ Years</div>
-            <div class="text-xs text-[#6B6B6B] dark:text-[#B09785] mt-0.5">EO, Remote Sensing & GIS</div>
+            <div class="font-mono text-base sm:text-lg font-bold text-[#301C0E] dark:text-primary-300">IIT Hyderabad</div>
+            <div class="text-xs text-[#6B6B6B] dark:text-[#B09785] mt-0.5">PhD Scholar (Climate Change)</div>
           </div>
           <div class="card p-4">
-            <div class="font-mono text-lg font-bold text-accent-700 dark:text-accent-400">5 Packages</div>
-            <div class="text-xs text-[#6B6B6B] dark:text-[#B09785] mt-0.5">CRAN, PyPI & QGIS</div>
+            <div class="font-mono text-base sm:text-lg font-bold text-accent-700 dark:text-accent-400">Govt. & Policy</div>
+            <div class="text-xs text-[#6B6B6B] dark:text-[#B09785] mt-0.5">IIT Patna (Bihar) • FSI (Jharkhand)</div>
           </div>
           <div class="card p-4">
-            <div class="font-mono text-lg font-bold text-[#301C0E] dark:text-primary-300">IIT Hyderabad</div>
-            <div class="text-xs text-[#6B6B6B] dark:text-[#B09785] mt-0.5">PhD (Climate Change)</div>
+            <div class="font-mono text-base sm:text-lg font-bold text-[#301C0E] dark:text-primary-300">Peer-Reviewed</div>
+            <div class="text-xs text-[#6B6B6B] dark:text-[#B09785] mt-0.5">Springer Author • Elsevier/MDPI Reviewer</div>
           </div>
           <div class="card p-4">
-            <div class="font-mono text-lg font-bold text-accent-700 dark:text-accent-400">4.7 / 5.0</div>
-            <div class="text-xs text-[#6B6B6B] dark:text-[#B09785] mt-0.5">BhuCognito Reviews</div>
+            <div class="font-mono text-base sm:text-lg font-bold text-accent-700 dark:text-accent-400">5 Packages</div>
+            <div class="text-xs text-[#6B6B6B] dark:text-[#B09785] mt-0.5">CRAN, PyPI & QGIS (10k+ Downloads)</div>
           </div>
         </div>
       </div>
@@ -74,8 +74,8 @@ const topVisitedPosts = [...posts].sort((a, b) => (b.data.baseViews ?? 0) - (a.d
         { title: "Open-Source Tools", desc: "Developing reproducible geospatial workflows in Python, R, and QGIS for the research community", icon: "code" },
         { title: "Environmental Modelling", desc: "Climate resilience support, environmental impact assessment, sustainability analytics", icon: "flask" }
       ].map(item => (
-        <div class="card p-6 text-center hover:border-primary-200 dark:hover:border-primary-800 transition-colors">
-          <div class="w-14 h-14 rounded-xl bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center mx-auto mb-4 text-primary-600 dark:text-primary-400">
+        <div class="card p-6 text-center hover:border-[#B09785] dark:hover:border-primary-600 transition-colors">
+          <div class="w-14 h-14 rounded-xl bg-[#FFF8EA] dark:bg-[#2A241E] border border-[#EAE8E1] dark:border-[#3A322A] flex items-center justify-center mx-auto mb-4 text-accent-700 dark:text-accent-400">
             {item.icon === 'thermometer' && <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>}
             {item.icon === 'waveform' && <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12h18M7 16h10M11 8h6"/></svg>}
             {item.icon === 'cpu' && <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>}
@@ -83,8 +83,8 @@ const topVisitedPosts = [...posts].sort((a, b) => (b.data.baseViews ?? 0) - (a.d
             {item.icon === 'code' && <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>}
             {item.icon === 'flask' && <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>}
           </div>
-          <h3 class="text-lg font-semibold text-slate-900 dark:text-slate-50 mb-2">{item.title}</h3>
-          <p class="text-slate-600 dark:text-slate-400 text-sm">{item.desc}</p>
+          <h3 class="text-lg font-semibold text-[#21201E] dark:text-[#F2EDE9] mb-2">{item.title}</h3>
+          <p class="text-[#6B6B6B] dark:text-[#C7B9AE] text-sm">{item.desc}</p>
         </div>
       ))}
     </div>
@@ -107,7 +107,7 @@ const topVisitedPosts = [...posts].sort((a, b) => (b.data.baseViews ?? 0) - (a.d
   </Section>
   
   <!-- Testimonials -->
-  <Section id="testimonials" class="bg-slate-50 dark:bg-slate-900/50">
+  <Section id="testimonials" class="bg-white dark:bg-[#181512]">
     <div class="text-center mb-8">
       <h2 class="section-title">What Clients & Collaborators Say</h2>
       <p class="section-subtitle mx-auto">Reviews from LinkedIn Services (4.7/5 overall rating)</p>

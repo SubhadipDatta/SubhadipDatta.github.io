@@ -17,7 +17,7 @@ Subhadip Datta is a Climate Change and Geospatial Researcher with 6+ years of ex
 
 ## Peer-Reviewed Publications
 1. Kumar, S., Datta, S., Upadhyay, R., Dey, K., & Pathak, K. (2026). *Time Dependent Settlement Analysis of a Coal Mine Overburden Dump of Jharia Coalfield Using C-Band SAR Data*. Mining, Metallurgy & Exploration (Springer). DOI: https://doi.org/10.1007/s42461-026-01776-w
-2. Datta, S., Das, P., Dutta, D., & Giri, R. K. (2022). *Estimation of Surface Moisture Content using Sentinel-1 C-band SAR Data Through Machine Learning Models*. Journal of the Indian Society of Remote Sensing. DOI: https://doi.org/10.1007/s12524-020-01261-x
+2. Datta, S., Das, P., Dutta, D., & Giri, R. K. (2020). *Estimation of Surface Moisture Content using Sentinel-1 C-band SAR Data Through Machine Learning Models*. Journal of the Indian Society of Remote Sensing (Springer). DOI: https://doi.org/10.1007/s12524-020-01261-x
 3. Datta, S., & Dash, P. K. (2022). *Remote sensing and GIS applications for monitoring and managing urban forests*. In: Urban Forestry - Recent Advances and Applications (Springer).
 
 ## Open-Source Geospatial Packages

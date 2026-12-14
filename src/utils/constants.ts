@@ -6,7 +6,7 @@ export const SITE = {
   ogImage: '/images/avatar-portrait.jpg',
   email: 'mr.subhadip.work@gmail.com',
   location: 'Hyderabad, India',
-  availability: 'Remote / Open to collaborations'
+  availability: 'Remote & On-Site Collaborations / Consulting'
 };
 
 export const SOCIAL = {
@@ -14,8 +14,7 @@ export const SOCIAL = {
   linkedin: 'https://www.linkedin.com/in/subhadip-datta',
   instagram: 'https://www.instagram.com/isubhadipdatta/',
   twitter: 'https://x.com/isubhadipdatta',
-  facebook: 'https://www.facebook.com/isubhadipdatta/',
-  email: 'mailto:mr.subhadip.work@gmail.com'
+  facebook: 'https://www.facebook.com/isubhadipdatta/'
 };
 
 export const NAV_ITEMS = [

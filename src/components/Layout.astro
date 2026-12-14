@@ -31,6 +31,8 @@ const pageOGImage = ogImage || SITE.ogImage;
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
@@ -88,7 +90,7 @@ const pageOGImage = ogImage || SITE.ogImage;
         },
         ...(jsonLd ? [jsonLd] : [])
       ]
-    })} />
+    }).replace(/</g, '\\u003c')} />
     
     <!-- Fonts & Translation Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

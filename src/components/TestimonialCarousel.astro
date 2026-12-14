@@ -9,7 +9,7 @@ const testimonials = await import('../data/testimonials.json');
   $el.addEventListener('mouseenter', () => clearInterval(interval));
   $el.addEventListener('mouseleave', () => { interval = setInterval(() => { index = (index + 1) % total }, 5000); });
 ">
-  <div class="max-w-2xl mx-auto">
+  <div class="max-w-2xl mx-auto" aria-live="polite">
     {testimonials.default.map((t, i) => (
       <div x-show={`index === ${i}`} x-transition:enter="transition-opacity duration-300" style={i === 0 ? undefined : 'display: none;'}>
         <Testimonial {...t} />
@@ -17,16 +17,36 @@ const testimonials = await import('../data/testimonials.json');
     ))}
   </div>
   
-  <!-- Dots -->
-  <div class="flex justify-center gap-2 mt-8">
-    {testimonials.default.map((_, i) => (
-      <button 
-        type="button"
-        class={`w-2 h-2 rounded-full transition-all duration-300 ${i === 0 ? 'bg-primary-600 w-8' : 'bg-slate-300 dark:bg-slate-600'}`} 
-        @click={`index = ${i}`}
-        aria-label={`Go to testimonial ${i + 1}`}
-        x-bind:class={`{ 'bg-primary-600 w-8': index === ${i}, 'bg-slate-300 dark:bg-slate-600': index !== ${i} }`}
-      />
-    ))}
+  <!-- Controls & Dots -->
+  <div class="flex items-center justify-center gap-4 mt-6">
+    <button
+      type="button"
+      @click="index = (index - 1 + total) % total"
+      class="w-9 h-9 rounded-full border border-[#EAE8E1] dark:border-[#3A322A] bg-white dark:bg-[#1E1B18] text-[#301C0E] dark:text-primary-300 hover:border-[#B09785] flex items-center justify-center transition-colors"
+      aria-label="Previous testimonial"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+
+    <div class="flex items-center gap-2">
+      {testimonials.default.map((_, i) => (
+        <button 
+          type="button"
+          class={`h-2.5 rounded-full transition-all duration-300 ${i === 0 ? 'bg-primary-600 dark:bg-primary-400 w-8' : 'bg-[#D4C3B4] dark:bg-[#3A322A] w-2.5'}`} 
+          @click={`index = ${i}`}
+          aria-label={`Go to testimonial ${i + 1}`}
+          x-bind:class={`{ 'bg-primary-600 dark:bg-primary-400 w-8': index === ${i}, 'bg-[#D4C3B4] dark:bg-[#3A322A] w-2.5': index !== ${i} }`}
+        />
+      ))}
+    </div>
+
+    <button
+      type="button"
+      @click="index = (index + 1) % total"
+      class="w-9 h-9 rounded-full border border-[#EAE8E1] dark:border-[#3A322A] bg-white dark:bg-[#1E1B18] text-[#301C0E] dark:text-primary-300 hover:border-[#B09785] flex items-center justify-center transition-colors"
+      aria-label="Next testimonial"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+    </button>
   </div>
 </div>
