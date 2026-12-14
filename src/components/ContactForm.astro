@@ -38,6 +38,7 @@ if (appsScriptUrl) {
     submitted: false,
     statusMessage: '',
     error: null,
+    fieldErrors: { name: '', email: '', whatsapp: '', message: '' },
     cooldownUntil: 0,
     countryCode: '+91',
     whatsappNumber: '',
@@ -61,6 +62,7 @@ if (appsScriptUrl) {
     async handleSubmit(event) {
       event.preventDefault();
       this.error = null;
+      this.fieldErrors = { name: '', email: '', whatsapp: '', message: '' };
       this.submitted = false;
       this.statusMessage = '';
 
@@ -76,24 +78,9 @@ if (appsScriptUrl) {
       const subjectLabel = subjectSelect?.selectedOptions?.[0]?.textContent?.trim() || subjectVal;
       const message = (form.message?.value || '').trim();
       const rawPhone = (this.whatsappNumber || '').trim();
-      const digitsOnly = rawPhone.replace(/[^0-9]/g, '');
 
-      if (!email) {
-        this.error = 'Please provide a valid work or personal email address.';
-        return;
-      }
       if (Date.now() < this.cooldownUntil) {
         this.error = 'Please wait a few seconds before sending another message.';
-        return;
-      }
-      const msgCheck = window.__validateInquiryMessage(message);
-      if (!msgCheck.valid) {
-        this.error = msgCheck.reason;
-        return;
-      }
-      const waCheck = window.__normalizeWhatsappNumber(this.countryCode, rawPhone);
-      if (!waCheck.valid) {
-        this.error = waCheck.reason;
         return;
       }
       if (this.mode === 'unconfigured' || !this.endpoint) {
@@ -101,15 +88,22 @@ if (appsScriptUrl) {
         return;
       }
 
-      const whatsappFull = waCheck.formatted;
       this.submitting = true;
       try {
-        const emailCheck = await window.__verifyPortfolioEmail(email);
-        if (!emailCheck.valid) {
-          this.error = emailCheck.reason;
+        const check = await window.__validateAllContactFields({
+          name,
+          email,
+          countryCode: this.countryCode,
+          whatsapp: rawPhone,
+          message
+        });
+        if (!check.valid) {
+          this.fieldErrors = check.fieldErrors;
+          this.error = check.combinedError;
           this.submitting = false;
           return;
         }
+        const whatsappFull = check.whatsappFormatted;
         let response;
         if (this.mode === 'web3forms') {
           response = await fetch(this.endpoint, {
@@ -197,11 +191,13 @@ if (appsScriptUrl) {
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
     <div>
       <label for="name" class="label">Full Name <span class="text-red-500" aria-hidden="true">*</span></label>
-      <input type="text" id="name" name="name" autocomplete="name" minlength="2" maxlength="100" class="input py-2.5 text-sm" placeholder="Your full name" required />
+      <input type="text" id="name" name="name" autocomplete="name" minlength="4" maxlength="100" @input="fieldErrors.name = ''" class="input py-2.5 text-sm" placeholder="First and last name" required />
+      <p x-show="fieldErrors.name" style="display: none;" class="mt-1 text-xs text-red-600 dark:text-red-400" x-text="fieldErrors.name"></p>
     </div>
     <div>
       <label for="email" class="label">Work or Personal Email <span class="text-red-500" aria-hidden="true">*</span></label>
-      <input type="email" id="email" name="email" autocomplete="email" maxlength="254" class="input py-2.5 text-sm" placeholder="you@example.com" required />
+      <input type="email" id="email" name="email" autocomplete="email" maxlength="254" @input="fieldErrors.email = ''" class="input py-2.5 text-sm" placeholder="you@example.com" required />
+      <p x-show="fieldErrors.email" style="display: none;" class="mt-1 text-xs text-red-600 dark:text-red-400" x-text="fieldErrors.email"></p>
     </div>
   </div>
 
@@ -241,10 +237,12 @@ if (appsScriptUrl) {
           class="input py-2.5 text-sm"
           placeholder="WhatsApp number"
           maxlength="18"
+          @input="fieldErrors.whatsapp = ''"
           x-model="whatsappNumber"
         />
       </div>
     </div>
+    <p x-show="fieldErrors.whatsapp" style="display: none;" class="mt-1 text-xs text-red-600 dark:text-red-400" x-text="fieldErrors.whatsapp"></p>
   </div>
 
   <div>
@@ -261,7 +259,8 @@ if (appsScriptUrl) {
 
   <div>
     <label for="message" class="label">Message <span class="text-red-500" aria-hidden="true">*</span></label>
-    <textarea id="message" name="message" rows="3" minlength="15" maxlength="3000" class="input py-2.5 text-sm" placeholder="Tell me about your project, research idea, or inquiry..." required></textarea>
+    <textarea id="message" name="message" rows="3" minlength="15" maxlength="3000" @input="fieldErrors.message = ''" class="input py-2.5 text-sm" placeholder="Tell me about your project, research idea, or inquiry..." required></textarea>
+    <p x-show="fieldErrors.message" style="display: none;" class="mt-1 text-xs text-red-600 dark:text-red-400" x-text="fieldErrors.message"></p>
   </div>
 
   <div x-show="error" style="display: none;" class="p-3.5 rounded-xl bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm" role="alert">

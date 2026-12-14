@@ -166,6 +166,7 @@ const chatFacts = {
     cTopic: 'Other',
     cMessage: '',
     cError: '',
+    cFieldErrors: { name: '', email: '', whatsapp: '', message: '' },
     cSending: false,
     cCooldownUntil: 0,
     lastUserQuery: '',
@@ -336,35 +337,14 @@ const chatFacts = {
     },
     async submitChatContact() {
       this.cError = '';
+      this.cFieldErrors = { name: '', email: '', whatsapp: '', message: '' };
       const name = (this.cName || '').trim();
       const email = (this.cEmail || '').trim();
       const message = (this.cMessage || '').trim();
       const rawPhone = (this.cWhatsapp || '').trim();
 
-      if (name.length < 2) {
-        this.cError = 'Please enter your full name (at least 2 characters).';
-        return;
-      }
-      if (!email) {
-        this.cError = 'Please enter a valid work or personal email address.';
-        return;
-      }
       if (Date.now() < this.cCooldownUntil) {
         this.cError = 'Please wait a few seconds before sending another message.';
-        return;
-      }
-      const waCheck = typeof window.__normalizeWhatsappNumber === 'function'
-        ? window.__normalizeWhatsappNumber(this.cCode, rawPhone)
-        : { valid: true, formatted: rawPhone ? (this.cCode + ' ' + rawPhone.replace(/[^0-9]/g, '')) : 'Not provided', reason: '' };
-      if (!waCheck.valid) {
-        this.cError = waCheck.reason;
-        return;
-      }
-      const msgCheck = typeof window.__validateInquiryMessage === 'function'
-        ? window.__validateInquiryMessage(message)
-        : { valid: message.length >= 15, reason: 'Please write a brief message (at least 15 characters).' };
-      if (!msgCheck.valid) {
-        this.cError = msgCheck.reason;
         return;
       }
       if (!this.appsScriptUrl) {
@@ -374,15 +354,20 @@ const chatFacts = {
 
       this.cSending = true;
       try {
-        if (typeof window.__verifyPortfolioEmail === 'function') {
-          const emailCheck = await window.__verifyPortfolioEmail(email);
-          if (!emailCheck.valid) {
-            this.cError = emailCheck.reason;
-            this.cSending = false;
-            return;
-          }
+        const check = await window.__validateAllContactFields({
+          name,
+          email,
+          countryCode: this.cCode,
+          whatsapp: rawPhone,
+          message
+        });
+        if (!check.valid) {
+          this.cFieldErrors = check.fieldErrors;
+          this.cError = check.combinedError;
+          this.cSending = false;
+          return;
         }
-        const whatsappFull = waCheck.formatted;
+        const whatsappFull = check.whatsappFormatted;
         const res = await window.__submitPortfolioInquiry(this.appsScriptUrl, {
           name,
           email,
@@ -513,12 +498,14 @@ const chatFacts = {
 
         <div>
           <label for="qg-name" class="block text-[11px] font-medium text-[#5C4E43] dark:text-[#D5C3B3] mb-1">Full Name <span class="text-red-500">*</span></label>
-          <input id="qg-name" type="text" x-model="cName" minlength="2" maxlength="100" required placeholder="Your full name" class="w-full px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] dark:bg-[#141210] border border-[#EAE8E1] dark:border-[#2E2924] text-[#21201E] dark:text-[#F2EDE9] text-xs focus:outline-none focus:ring-1 focus:ring-primary-400" />
+          <input id="qg-name" type="text" x-model="cName" @input="cFieldErrors.name = ''" minlength="4" maxlength="100" required placeholder="First and last name" class="w-full px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] dark:bg-[#141210] border border-[#EAE8E1] dark:border-[#2E2924] text-[#21201E] dark:text-[#F2EDE9] text-xs focus:outline-none focus:ring-1 focus:ring-primary-400" />
+          <p x-show="cFieldErrors.name" style="display: none;" class="mt-1 text-[11px] text-red-600 dark:text-red-400" x-text="cFieldErrors.name"></p>
         </div>
 
         <div>
           <label for="qg-email" class="block text-[11px] font-medium text-[#5C4E43] dark:text-[#D5C3B3] mb-1">Work or Personal Email <span class="text-red-500">*</span></label>
-          <input id="qg-email" type="email" x-model="cEmail" maxlength="254" required placeholder="you@example.com" class="w-full px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] dark:bg-[#141210] border border-[#EAE8E1] dark:border-[#2E2924] text-[#21201E] dark:text-[#F2EDE9] text-xs focus:outline-none focus:ring-1 focus:ring-primary-400" />
+          <input id="qg-email" type="email" x-model="cEmail" @input="cFieldErrors.email = ''" maxlength="254" required placeholder="you@example.com" class="w-full px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] dark:bg-[#141210] border border-[#EAE8E1] dark:border-[#2E2924] text-[#21201E] dark:text-[#F2EDE9] text-xs focus:outline-none focus:ring-1 focus:ring-primary-400" />
+          <p x-show="cFieldErrors.email" style="display: none;" class="mt-1 text-[11px] text-red-600 dark:text-red-400" x-text="cFieldErrors.email"></p>
         </div>
 
         <div>
@@ -539,9 +526,10 @@ const chatFacts = {
               </select>
             </div>
             <div class="col-span-7">
-              <input id="qg-whatsapp" type="tel" inputmode="tel" x-model="cWhatsapp" maxlength="18" placeholder="WhatsApp number" class="w-full px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] dark:bg-[#141210] border border-[#EAE8E1] dark:border-[#2E2924] text-[#21201E] dark:text-[#F2EDE9] text-xs focus:outline-none focus:ring-1 focus:ring-primary-400" />
+              <input id="qg-whatsapp" type="tel" inputmode="tel" x-model="cWhatsapp" @input="cFieldErrors.whatsapp = ''" maxlength="18" placeholder="WhatsApp number" class="w-full px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] dark:bg-[#141210] border border-[#EAE8E1] dark:border-[#2E2924] text-[#21201E] dark:text-[#F2EDE9] text-xs focus:outline-none focus:ring-1 focus:ring-primary-400" />
             </div>
           </div>
+          <p x-show="cFieldErrors.whatsapp" style="display: none;" class="mt-1 text-[11px] text-red-600 dark:text-red-400" x-text="cFieldErrors.whatsapp"></p>
         </div>
 
         <div>
@@ -557,7 +545,8 @@ const chatFacts = {
 
         <div>
           <label for="qg-msg" class="block text-[11px] font-medium text-[#5C4E43] dark:text-[#D5C3B3] mb-1">Message <span class="text-red-500">*</span></label>
-          <textarea id="qg-msg" x-model="cMessage" rows="3" minlength="15" maxlength="3000" required placeholder="Briefly describe your project, research idea, or inquiry..." class="w-full px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] dark:bg-[#141210] border border-[#EAE8E1] dark:border-[#2E2924] text-[#21201E] dark:text-[#F2EDE9] text-xs focus:outline-none focus:ring-1 focus:ring-primary-400"></textarea>
+          <textarea id="qg-msg" x-model="cMessage" @input="cFieldErrors.message = ''" rows="3" minlength="15" maxlength="3000" required placeholder="Briefly describe your project, research idea, or inquiry..." class="w-full px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] dark:bg-[#141210] border border-[#EAE8E1] dark:border-[#2E2924] text-[#21201E] dark:text-[#F2EDE9] text-xs focus:outline-none focus:ring-1 focus:ring-primary-400"></textarea>
+          <p x-show="cFieldErrors.message" style="display: none;" class="mt-1 text-[11px] text-red-600 dark:text-red-400" x-text="cFieldErrors.message"></p>
         </div>
 
         <div x-show="cError" style="display: none;" class="p-2 rounded-lg bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-[11px]" role="alert">

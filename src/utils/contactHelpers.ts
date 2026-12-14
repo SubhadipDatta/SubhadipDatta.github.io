@@ -489,9 +489,126 @@ export function normalizeWhatsappNumber(
   return { valid: true, formatted: `${countryCode} ${localDigits}`, reason: '' };
 }
 
+const NON_NAME_WORDS = new Set([
+  'dog', 'cat', 'cow', 'goat', 'pig', 'rat', 'mouse', 'bird', 'fish', 'lion', 'tiger',
+  'monkey', 'donkey', 'horse', 'elephant', 'frog', 'snake', 'duck', 'chicken', 'hen',
+  'wolf', 'fox', 'bear', 'deer', 'rabbit', 'sheep', 'camel', 'crow', 'owl',
+  'test', 'testing', 'tester', 'fake', 'dummy', 'sample', 'user', 'admin', 'guest',
+  'nobody', 'someone', 'anyone', 'everyone', 'anonymous', 'unknown', 'noname', 'name',
+  'fullname', 'firstname', 'lastname', 'yourname', 'asdf', 'qwerty', 'zxcv', 'hjkl',
+  'null', 'none', 'nil', 'na', 'xyz', 'abc', 'spam', 'bot', 'robot', 'pizza', 'burger',
+  'hello', 'hi', 'hey', 'ok', 'okay', 'check', 'checking', 'ping', 'foo', 'bar', 'baz',
+  'lorem', 'ipsum', 'blah', 'demo', 'example', 'invalid'
+]);
+
+export function validateFullName(rawName: string): { valid: boolean; reason: string } {
+  const clean = (rawName || '').trim().replace(/\s+/g, ' ');
+  if (!clean) {
+    return { valid: false, reason: 'Please enter your full name.' };
+  }
+  if (/[0-9]/.test(clean)) {
+    return { valid: false, reason: 'Full name should not contain numbers.' };
+  }
+  if (!/^[\p{L}.'\-\s]+$/u.test(clean)) {
+    return { valid: false, reason: 'Please enter a valid full name using letters only.' };
+  }
+  if (/(.)\1{3,}/u.test(clean)) {
+    return { valid: false, reason: 'Please enter a real full name without repeated placeholder characters.' };
+  }
+
+  const words = clean.split(' ').filter(Boolean);
+  if (words.length < 2) {
+    return {
+      valid: false,
+      reason: 'Please enter your full name (at least first and last name separated by a space).',
+    };
+  }
+
+  const letterCount = (clean.match(/\p{L}/gu) || []).length;
+  if (letterCount < 4) {
+    return { valid: false, reason: 'Please enter your complete full name.' };
+  }
+
+  for (const w of words) {
+    const bare = w.replace(/[.'\-]/g, '').toLowerCase();
+    if (!bare || NON_NAME_WORDS.has(bare)) {
+      return {
+        valid: false,
+        reason: 'Please enter a real full name; placeholder or non-name words are not accepted.',
+      };
+    }
+  }
+
+  const uniqueLower = new Set(words.map((w) => w.replace(/[.'\-]/g, '').toLowerCase()));
+  if (uniqueLower.size === 1 && words[0].replace(/[.'\-]/g, '').length <= 4) {
+    return { valid: false, reason: 'Please enter your real first and last name.' };
+  }
+
+  return { valid: true, reason: '' };
+}
+
+export async function validateAllContactFields(input: {
+  name: string;
+  email: string;
+  countryCode: string;
+  whatsapp: string;
+  message: string;
+}): Promise<{
+  valid: boolean;
+  fieldErrors: { name: string; email: string; whatsapp: string; message: string };
+  combinedError: string;
+  whatsappFormatted: string;
+}> {
+  const fieldErrors = { name: '', email: '', whatsapp: '', message: '' };
+  const issues: { label: string; msg: string }[] = [];
+
+  const nameRes = validateFullName(input.name);
+  if (!nameRes.valid) {
+    fieldErrors.name = nameRes.reason;
+    issues.push({ label: 'Name', msg: nameRes.reason });
+  }
+
+  const emailTrimmed = (input.email || '').trim();
+  const emailRes = emailTrimmed
+    ? await verifyPortfolioEmail(emailTrimmed)
+    : { valid: false, reason: 'Please enter a valid personal or work email address.' };
+  if (!emailRes.valid) {
+    fieldErrors.email = emailRes.reason;
+    issues.push({ label: 'Email', msg: emailRes.reason });
+  }
+
+  const waRes = normalizeWhatsappNumber(input.countryCode, input.whatsapp);
+  if (!waRes.valid) {
+    fieldErrors.whatsapp = waRes.reason;
+    issues.push({ label: 'WhatsApp', msg: waRes.reason });
+  }
+
+  const msgRes = validateInquiryMessage(input.message);
+  if (!msgRes.valid) {
+    fieldErrors.message = msgRes.reason;
+    issues.push({ label: 'Message', msg: msgRes.reason });
+  }
+
+  const combinedError =
+    issues.length === 0
+      ? ''
+      : issues.length === 1
+        ? issues[0].msg
+        : issues.map((i) => `${i.label}: ${i.msg}`).join(' | ');
+
+  return {
+    valid: issues.length === 0,
+    fieldErrors,
+    combinedError,
+    whatsappFormatted: waRes.formatted,
+  };
+}
+
 export function registerPortfolioHelpers() {
   const win = window as any;
   if (!win.__verifyPortfolioEmail) win.__verifyPortfolioEmail = verifyPortfolioEmail;
+  if (!win.__validateFullName) win.__validateFullName = validateFullName;
+  if (!win.__validateAllContactFields) win.__validateAllContactFields = validateAllContactFields;
   if (!win.__classifyQuickGuideQuery) win.__classifyQuickGuideQuery = classifyQuickGuideQuery;
   if (!win.__validateInquiryMessage) win.__validateInquiryMessage = validateInquiryMessage;
   if (!win.__normalizeWhatsappNumber) win.__normalizeWhatsappNumber = normalizeWhatsappNumber;
