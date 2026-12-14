@@ -49,6 +49,6 @@ export const ANALYTICS = {
 // 3. formspreeId: Free (50/mo) form ID from https://formspree.io/
 export const CONTACT_FORM = {
   web3formsKey: '',
-  appsScriptUrl: '',
+  appsScriptUrl: 'https://script.google.com/macros/s/AKfycbzk36-usRjmeY6anY9JNWVeje2D5R4Vn1H4B8AaKNZAIWR6R_PcAfZHrSjsP-KgyhpG5Q/exec',
   formspreeId: ''
 };
