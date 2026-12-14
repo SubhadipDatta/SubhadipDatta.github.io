@@ -509,7 +509,7 @@ export function validateFullName(rawName: string): { valid: boolean; reason: str
   if (/[0-9]/.test(clean)) {
     return { valid: false, reason: 'Full name should not contain numbers.' };
   }
-  if (!/^[\p{L}.'\-\s]+$/u.test(clean)) {
+  if (!/^[\p{L}\p{M}.'\-\s]+$/u.test(clean)) {
     return { valid: false, reason: 'Please enter a valid full name using letters only.' };
   }
   if (/(.)\1{3,}/u.test(clean)) {

@@ -191,7 +191,7 @@ if (appsScriptUrl) {
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
     <div>
       <label for="name" class="label">Full Name <span class="text-red-500" aria-hidden="true">*</span></label>
-      <input type="text" id="name" name="name" autocomplete="name" minlength="4" maxlength="100" @input="fieldErrors.name = ''" class="input py-2.5 text-sm" placeholder="First and last name" required />
+      <input type="text" id="name" name="name" autocomplete="name" minlength="2" maxlength="100" @input="fieldErrors.name = ''" class="input py-2.5 text-sm" placeholder="First and last name" required />
       <p x-show="fieldErrors.name" style="display: none;" class="mt-1 text-xs text-red-600 dark:text-red-400" x-text="fieldErrors.name"></p>
     </div>
     <div>

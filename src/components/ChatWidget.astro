@@ -498,7 +498,7 @@ const chatFacts = {
 
         <div>
           <label for="qg-name" class="block text-[11px] font-medium text-[#5C4E43] dark:text-[#D5C3B3] mb-1">Full Name <span class="text-red-500">*</span></label>
-          <input id="qg-name" type="text" x-model="cName" @input="cFieldErrors.name = ''" minlength="4" maxlength="100" required placeholder="First and last name" class="w-full px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] dark:bg-[#141210] border border-[#EAE8E1] dark:border-[#2E2924] text-[#21201E] dark:text-[#F2EDE9] text-xs focus:outline-none focus:ring-1 focus:ring-primary-400" />
+          <input id="qg-name" type="text" x-model="cName" @input="cFieldErrors.name = ''" minlength="2" maxlength="100" required placeholder="First and last name" class="w-full px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] dark:bg-[#141210] border border-[#EAE8E1] dark:border-[#2E2924] text-[#21201E] dark:text-[#F2EDE9] text-xs focus:outline-none focus:ring-1 focus:ring-primary-400" />
           <p x-show="cFieldErrors.name" style="display: none;" class="mt-1 text-[11px] text-red-600 dark:text-red-400" x-text="cFieldErrors.name"></p>
         </div>
 
