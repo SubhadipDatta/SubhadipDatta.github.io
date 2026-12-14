@@ -272,7 +272,7 @@ const chatFacts = {
         if (item.exact(t)) return item.reply;
       }
 
-      if (/\\b(collaborat|hire|build\\s+.*dashboard|custom\\s+.*project|can\\s+we\\s+discuss|can\\s+you\\s+build|consult|quote|proposal)\\b/i.test(t)) {
+      if (/\\b(collaborat(?:e|ing|ion|ive)?|hire|build\\s+.*dashboards?|custom\\s+.*projects?|can\\s+we\\s+discuss|can\\s+you\\s+build|consult(?:ing|ancy)?|quote|proposal)\\b/i.test(t)) {
         if (t.includes('lake') || t.includes('cooling') || t.includes('research')) {
           return {
             text: this.facts.researchReply + ' Would you like to send a collaboration inquiry directly to Subhadip?',
