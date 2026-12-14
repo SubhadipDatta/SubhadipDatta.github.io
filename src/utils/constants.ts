@@ -42,3 +42,13 @@ export const CATEGORIES = [
 export const ANALYTICS = {
   goatcounterCode: 'subhadipdatta'
 };
+
+// Configure ONE direct email delivery backend for the Contact form:
+// 1. web3formsKey: Free (250/mo) access key from https://web3forms.com/
+// 2. appsScriptUrl: Free unlimited Google Apps Script Web App URL
+// 3. formspreeId: Free (50/mo) form ID from https://formspree.io/
+export const CONTACT_FORM = {
+  web3formsKey: '',
+  appsScriptUrl: '',
+  formspreeId: ''
+};
