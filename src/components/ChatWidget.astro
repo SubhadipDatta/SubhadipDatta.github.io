@@ -6,6 +6,8 @@ const education = (await import('../data/education.json')).default;
 const tools = (await import('../data/tools.json')).default;
 const services = (await import('../data/services.json')).default;
 const trainings = (await import('../data/trainings.json')).default;
+const works = (await import('../data/works.json')).default;
+const reviewer = (await import('../data/reviewer.json')).default;
 const posts = (await getCollection('blog'))
   .filter(p => !p.data.draft)
   .sort((a, b) => new Date(b.data.pubDate).valueOf() - new Date(a.data.pubDate).valueOf());
@@ -14,39 +16,139 @@ const sortedPubs = [...publications].sort((a, b) => (b.year || 0) - (a.year || 0
 const latestPub = sortedPubs[0];
 const phdEdu = education.find(e => e.type === 'doctorate') || education[0];
 
+function cleanText(raw: string, maxLen = 700): string {
+  return String(raw || '')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/[*_>~|]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, maxLen);
+}
+
+const searchDocs = [
+  ...posts.map(p => ({
+    kind: 'Blog / Tutorial',
+    title: p.data.title,
+    keywords: [...(p.data.categories || []), ...(p.data.tags || [])].join(' '),
+    body: `${p.data.description} ${cleanText(p.body, 750)}`,
+    reply: `${p.data.title} (${p.data.readTime}): ${p.data.description}`,
+    href: `/blog/${p.slug}`,
+    linkLabel: 'Read Article →'
+  })),
+  ...trainings.map(c => ({
+    kind: 'Training Course',
+    title: `${c.code}: ${c.title}`,
+    keywords: `${c.tools.join(' ')} ${(c.matchPhrases || []).join(' ')} ${c.duration} ${c.level} online no certificate`,
+    body: `${c.tagline} ${c.summary} ${c.outcomes.join(' ')} ${c.modules.map(m => `${m.title} ${m.topics.join(' ')}`).join(' ')}`,
+    reply: `${c.title} (${c.code}, ${c.level}): ${c.duration} • ${c.format} • ${c.pricing.inr} (${c.pricing.usd}) • No certificate issued.`,
+    href: `/services/training/${c.slug}`,
+    linkLabel: 'View Course Syllabus →'
+  })),
+  ...sortedPubs.map(pub => ({
+    kind: 'Publication',
+    title: pub.title,
+    keywords: `${pub.venue} ${pub.publisher || ''} ${pub.year} ${pub.doi || ''} ${(pub.tags || []).join(' ')}`,
+    body: `${pub.authors} (${pub.year}). ${pub.venue}.`,
+    reply: `Publication (${pub.year}, ${pub.venue}): "${pub.title}" — ${pub.authors}${pub.doi ? ` (DOI: ${pub.doi})` : ''}.`,
+    href: '/profile#publications',
+    linkLabel: 'View Publications →'
+  })),
+  ...works.map(w => ({
+    kind: 'Work / Project',
+    title: w.title,
+    keywords: `${w.type} ${w.year} ${(w.tags || []).join(' ')}`,
+    body: `${w.description} ${w.longDescription || ''}`,
+    reply: `${w.title} (${w.year}): ${w.description}`,
+    href: '/works',
+    linkLabel: 'View in Works →'
+  })),
+  ...tools.map(t => ({
+    kind: 'Open-Source Tool',
+    title: `${t.name} (${t.badge})`,
+    keywords: `${t.language} ${t.platform} ${(t.tags || []).join(' ')}`,
+    body: `${t.description} Version ${t.version} (${t.year}).`,
+    reply: `${t.name} (${t.language} • ${t.platform} v${t.version}): ${t.description}`,
+    href: '/works',
+    linkLabel: 'Explore Open-Source Tools →'
+  })),
+  ...experience.map(e => ({
+    kind: 'Experience',
+    title: `${e.role} at ${e.organization}`,
+    keywords: `${e.type} ${e.location} ${e.duration}`,
+    body: `${e.organization} (${e.location}, ${e.duration}): ${e.highlights.join(' ')}`,
+    reply: `${e.role} at ${e.organization} (${e.location}, ${e.duration}): ${e.highlights[0]}`,
+    href: '/profile#experience',
+    linkLabel: 'View Experience →'
+  })),
+  ...reviewer.map(r => ({
+    kind: 'Peer-Review Role',
+    title: `Peer Reviewer — ${r.journal}`,
+    keywords: `${r.publisher} impact factor ${r.impactFactor} ${r.year} journal`,
+    body: `Peer-review journal role for ${r.journal} (${r.publisher}, IF ${r.impactFactor}, ${r.year}).`,
+    reply: `Peer-Review Journal Role: ${r.journal} (${r.publisher}, IF: ${r.impactFactor}, ${r.year}).`,
+    href: '/profile#peer-review',
+    linkLabel: 'View Peer-Review Roles →'
+  })),
+  ...education.map(ed => ({
+    kind: 'Education',
+    title: `${ed.degree} — ${ed.institution}`,
+    keywords: `${ed.type} ${ed.duration}`,
+    body: ed.details,
+    reply: `${ed.degree} at ${ed.institution} (${ed.duration}): ${ed.details}`,
+    href: '/profile#education',
+    linkLabel: 'View Education →'
+  })),
+  {
+    kind: 'Qualification',
+    title: 'GATE 2022 Geomatics Engineering (GE) — AIR 272',
+    keywords: 'gate 2022 geomatics score 450 air 272 rank exam',
+    body: 'Qualified Graduate Aptitude Test in Engineering (GATE) 2022 in Geomatics Engineering with Score 450/1000 and All India Rank 272.',
+    reply: 'Qualified GATE 2022 in Geomatics Engineering (GE) with Score 450/1000 and All India Rank (AIR) 272.',
+    href: '/profile#education',
+    linkLabel: 'View Education & GATE →'
+  },
+  ...services.services.map(s => ({
+    kind: 'BhuCognito Service',
+    title: s.title,
+    keywords: `${(s.tags || []).join(' ')} bhucognito consulting`,
+    body: s.description,
+    reply: `BhuCognito Service — ${s.title}: ${s.description}`,
+    href: '/services',
+    linkLabel: 'Explore Services →'
+  })),
+  ...services.faq.map(f => ({
+    kind: 'Service FAQ',
+    title: f.question,
+    keywords: 'faq bhucognito consulting turnaround remote proposal',
+    body: f.answer,
+    reply: f.answer,
+    href: '/services#faq',
+    linkLabel: 'View Services FAQ →'
+  }))
+];
+
 const chatFacts = {
   pubReply: latestPub
     ? `Latest publication (${latestPub.year}, ${latestPub.venue}): "${latestPub.title}"${latestPub.doi ? ` (DOI: ${latestPub.doi})` : ''}. Total peer-reviewed works listed: ${sortedPubs.length}.`
     : 'View Subhadip Datta\'s peer-reviewed publications on the Profile page.',
   researchReply: phdEdu
     ? `${phdEdu.degree} at ${phdEdu.institution} (${phdEdu.duration}). ${phdEdu.details}`
-    : 'His research focuses on urban climate, cooling ecosystem services, remote sensing, and geospatial AI.',
+    : 'His research focuses on geoinformatics, geospatial AI, and cooling dynamics of urban and peri-urban lakes.',
   servicesReply: `Through BhuCognito Solutions (${services.stats?.rating || '4.7'}/5 rating): ${services.overview} Key areas: ${services.services.slice(0, 4).map(s => s.title).join(', ')}. Initial exploratory discussions are free.`,
   toolsReply: `He authored ${tools.length} open-source geospatial tools: ${tools.map(t => `${t.name} (${t.badge})`).join(', ')}.`,
   expReply: `6+ years of experience including: ${experience.slice(0, 4).map(e => `${e.role} at ${e.organization} (${e.duration})`).join('; ')}.`,
   eduReply: `${education.map(e => `${e.degree} — ${e.institution} (${e.duration})`).join(' | ')} | GATE 2022 Geomatics Engineering (GE) — Score: 450/1000, AIR 272.`,
   reviewsReply: `BhuCognito Solutions holds a ${services.stats?.rating || '4.7'}/5 overall rating across ${services.stats?.reviews || 4} LinkedIn Services reviews.`,
   trainingReply: `BhuCognito offers ${trainings.length} upcoming online live courses (courses have not started yet; no certificate issued—skill & portfolio focused): ${trainings.map(c => `${c.title} (${c.duration}, ${c.pricing.inr}/${c.pricing.usd})`).join('; ')}.`,
-  courseDetails: trainings.map(c => ({
-    slug: c.slug,
-    title: c.title,
-    phrases: c.matchPhrases || [],
-    keys: [
-      c.code.toLowerCase(),
-      ...Array.from(new Set(
-        [c.title, ...c.tools, c.tagline, c.duration]
-          .join(' ')
-          .toLowerCase()
-          .split(/[^a-z0-9]+/)
-          .filter(w => w.length >= 3 || w === 'rs' || w === 'ai')
-      ))
-    ].filter(w => !['and', 'with', 'for', 'the', 'from', 'into', 'your', 'free', 'open', 'source', 'course', 'courses', 'data'].includes(w)),
-    reply: `${c.title} (${c.code}, ${c.level}): ${c.duration} • ${c.format} • ${c.pricing.inr} (${c.pricing.usd}) • No certificate issued. Note: Courses have not started yet—register interest for batch dates.`,
-    href: `/services/training/${c.slug}`
-  })),
   blogReply: `Blogs & Tutorials features ${posts.length} articles & step-by-step guides${posts[0] ? `, including the latest: "${posts[0].data.title}"` : ''}. Topics cover WRF modeling, Google Earth Engine, Python/R GIS, Geospatial AI, and scientific writing.`
 };
 ---
+
+<script id="qg-search-index" type="application/json" set:html={JSON.stringify(searchDocs).replace(/</g, '\\u003c')} />
 
 <div
   class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 no-print"
@@ -55,7 +157,7 @@ const chatFacts = {
     input: '',
     facts: ${JSON.stringify(chatFacts)},
     messages: [
-      { from: 'bot', text: "Hi! I'm Subhadip's portfolio guide. Ask about his latest publication, PhD research, BhuCognito services, open-source tools, blogs & tutorials, or CV.", link: null }
+      { from: 'bot', text: "Hi! I'm Subhadip's portfolio guide. Ask about his background, PhD research, publications, BhuCognito services, open-source tools, blogs & tutorials, or CV.", link: null }
     ],
     quickTopics: [
       { label: 'Latest Publication', q: 'What is the latest publication?' },
@@ -69,118 +171,93 @@ const chatFacts = {
     replyFor(text) {
       const t = text.toLowerCase().trim();
       if (/^(hi|hello|hey|hii|namaste|good morning|good evening)\b/.test(t)) {
-        return { text: "Hello! You can ask me about Subhadip's latest publication, PhD research, BhuCognito consulting, open-source tools, blog tutorials, or CV.", link: null };
+        return { text: "Hello! Ask me anything from the site—publications, PhD research, GATE 2022, BhuCognito services, open-source tools, training courses, or blog tutorials.", link: null };
       }
 
-      const intents = [
+      const curated = [
         {
-          keys: ['publicat', 'paper', 'journal', 'doi', 'springer', 'jisrs', 'article', 'cite', 'latest', 'newest', 'recent paper'],
-          boost: (s) => (s.includes('latest') || s.includes('recent') || s.includes('newest')) && (s.includes('pub') || s.includes('paper') || s.includes('work')) ? 3 : 0,
+          exact: (s) => (s.includes('latest') || s.includes('recent') || s.includes('newest')) && (s.includes('pub') || s.includes('paper')),
+          keys: ['latest publication', 'recent paper', 'publications', 'all papers', 'doi'],
           reply: { text: this.facts.pubReply, link: { label: 'View All Publications →', href: '/profile#publications' } }
         },
         {
-          keys: ['resear', 'researh', 'phd', 'lentic', 'cooling', 'urban heat', 'uhi', 'wetland', 'iith', 'iit hyderabad', 'thesis', 'topic', 'focus'],
-          boost: (s) => (s.includes('resear') || s.includes('phd')) ? 2 : 0,
-          reply: { text: this.facts.researchReply, link: { label: 'Explore Research & Works →', href: '/works' } }
-        },
-        {
-          keys: ['certificate', 'certified', 'certification', 'diploma'],
-          boost: () => 4,
+          exact: (s) => s.includes('certificate') || s.includes('certified') || s.includes('certification') || s.includes('diploma'),
+          keys: ['certificate', 'certified'],
           reply: {
             text: 'No certificate is issued for BhuCognito online courses—they are 100% skill- and portfolio-focused, so you finish with reproducible QGIS models, maps, and workflows instead of just a PDF certificate.',
             link: { label: 'View Training Policy & Courses →', href: '/services/training' }
           }
         },
         {
-          keys: ['training', 'course', 'courses', 'learn qgis', 'qgis course', 'syllabus', 'fee', 'fees', 'workshop', 'batch', 'start date', 'timeline'],
-          boost: (s) => (s.includes('course') || s.includes('training')) ? 1 : 0,
-          reply: { text: this.facts.trainingReply, link: { label: 'View Training Courses →', href: '/services/training' } }
-        },
-        ...this.facts.courseDetails.map(c => ({
-          keys: c.keys,
-          boost: (s) => {
-            let b = 0;
-            if (s.includes('course') || s.includes('training') || s.includes('syllabus') || s.includes('fee')) b += 1;
-            for (const p of (c.phrases || [])) {
-              if (s.includes(p)) b += 4;
-            }
-            return b;
-          },
-          reply: { text: c.reply, link: { label: 'View Course Details →', href: c.href } }
-        })),
-        {
-          keys: ['service', 'bhucognito', 'consult', 'hire', 'freelanc', 'gis project', 'geospatial project', 'proposal', 'mentor', 'collaborat'],
-          boost: (s) => (s.includes('bhucognito') || s.includes('service') || s.includes('proposal') || s.includes('gis') || s.includes('geospatial')) ? 2 : 0,
-          reply: { text: this.facts.servicesReply, link: { label: 'Explore BhuCognito Services →', href: '/services' } }
-        },
-        {
-          keys: ['tool', 'packag', 'cran', 'pypi', 'qgis', 'plugin', 'ginsar', 'readdim', 'extracttrain', 'satiopst', 'path sorting', 'open source', 'open-source', 'github', 'software'],
-          boost: (s) => (s.includes('tool') || s.includes('cran') || s.includes('pypi') || s.includes('qgis')) ? 2 : 0,
-          reply: { text: this.facts.toolsReply, link: { label: 'View Works & Tools →', href: '/works' } }
-        },
-        {
-          keys: ['cv', 'resume', 'biodata', 'pdf', 'download'],
-          boost: () => 2,
+          exact: (s) => /\b(cv|resume|biodata)\b/.test(s),
+          keys: ['download cv', 'resume'],
           reply: { text: "You can view or download Subhadip Datta's latest CV (PDF) directly.", link: { label: 'Download CV (PDF) →', href: '/cv.pdf' } }
         },
         {
-          keys: ['experienc', 'career', 'job', 'geoespacio', 'startup', 'gait', 'patna', 'fsi', 'saranda', 'intern', 'worked'],
-          boost: () => 1,
-          reply: { text: this.facts.expReply, link: { label: 'View Full Experience →', href: '/profile' } }
+          exact: (s) => /\b(contact|whatsapp|reach|message)\b/.test(s) && !s.includes('service'),
+          keys: ['how to contact', 'contact page'],
+          reply: { text: 'Please use the Contact page form (supports direct inbox delivery and optional WhatsApp) to send a message or request a proposal.', link: { label: 'Go to Contact Page →', href: '/contact' } }
         },
         {
-          keys: ['educat', 'degree', 'msc', 'vidyasagar', 'burdwan', 'cgpa', 'gate', 'qualif', 'study', 'studied'],
-          boost: () => 1,
-          reply: { text: this.facts.eduReply, link: { label: 'View Education →', href: '/profile#education' } }
-        },
-        {
-          keys: ['review', 'testimon', 'rating', 'client', 'feedback', 'linkedin'],
-          boost: () => 1,
-          reply: { text: this.facts.reviewsReply, link: { label: 'Read Testimonials →', href: '/profile#testimonials' } }
-        },
-        {
-          keys: ['blog', 'wrf', 'namelist', 'wsl', 'tutorial', 'gee', 'earth engine', 'scientific writing', 'esg', 'carbon', 'post'],
-          boost: () => 1,
-          reply: { text: this.facts.blogReply, link: { label: 'Browse All Blogs & Tutorials →', href: '/blog' } }
-        },
-        {
-          keys: ['where', 'locat', 'city', 'india', 'hyderabad', 'bengal', 'language', 'speak', 'bengali', 'hindi', 'remote', 'availab'],
-          boost: () => 1,
-          reply: { text: 'Subhadip is based in Hyderabad / West Bengal, India, works remotely worldwide, and speaks English, Bengali, Hindi, and Odia.', link: { label: 'Get in Touch →', href: '/contact' } }
-        },
-        {
-          keys: ['who is', 'what does', 'subhadip do', 'about subhadip', 'skill', 'python', 'gis', 'remote sensing', 'ai/ml', 'machine learning'],
-          boost: () => 0,
+          exact: (s) => s.includes('who is') || s.includes('what does subhadip') || s.includes('about subhadip') || s === 'subhadip',
+          keys: ['who is subhadip', 'about subhadip'],
           reply: { text: 'Subhadip Datta is trained in Geography, Geoinformatics, Machine Learning, and AI with 6+ years of experience (GeoEspacio Tech, GAIT Global, freelancing, IIT Patna, FSI), and qualified GATE 2022 (Geomatics, AIR 272). Currently a 3rd-year PhD scholar at IIT Hyderabad, his research focuses on cooling dynamics of urban and peri-urban lakes (urban climate & water) for planning.', link: { label: 'View Full Profile →', href: '/profile' } }
         },
         {
-          keys: ['contact', 'email', 'reach', 'message', 'whatsapp', 'phone', 'call', 'meet'],
-          boost: () => 1,
-          reply: { text: 'Please use the Contact page form to send a message or request a project proposal.', link: { label: 'Go to Contact Page →', href: '/contact' } }
+          exact: (s) => s.includes('recent research') || s.includes('phd research') || s.includes('research interest'),
+          keys: ['recent research', 'phd research'],
+          reply: { text: this.facts.researchReply, link: { label: 'Explore Research & Works →', href: '/works' } }
+        },
+        {
+          exact: (s) => s === 'what training courses do you offer?' || s === 'training courses' || s === 'courses',
+          keys: ['training courses', 'all courses'],
+          reply: { text: this.facts.trainingReply, link: { label: 'View Training Courses →', href: '/services/training' } }
+        },
+        {
+          exact: (s) => s === 'bhucognito services' || s === 'services' || s === 'what services',
+          keys: ['bhucognito services'],
+          reply: { text: this.facts.servicesReply, link: { label: 'Explore BhuCognito Services →', href: '/services' } }
+        },
+        {
+          exact: (s) => s === 'open-source tools' || s === 'open source tools' || s === 'tools',
+          keys: ['open-source tools', 'open source tools'],
+          reply: { text: this.facts.toolsReply, link: { label: 'View Works & Tools →', href: '/works' } }
+        },
+        {
+          exact: (s) => /\b(where|located|location|languages|speak|bengali|odia)\b/.test(s),
+          keys: ['where', 'location', 'languages'],
+          reply: { text: 'Subhadip is based in Hyderabad / West Bengal, India, works remotely & on-site, and speaks English, Bengali, Hindi, and Odia.', link: { label: 'Get in Touch →', href: '/contact' } }
+        },
+        {
+          exact: (s) => /\b(review|reviews|testimonial|testimonials|rating)\b/.test(s),
+          keys: ['reviews', 'testimonials'],
+          reply: { text: this.facts.reviewsReply, link: { label: 'Read Testimonials →', href: '/profile#testimonials' } }
         }
       ];
 
-      let best = null;
-      let bestScore = 0;
-      for (const intent of intents) {
-        let keyHits = 0;
-        for (const k of intent.keys) {
-          if (t.includes(k)) keyHits += 1;
-        }
-        if (keyHits === 0) continue;
-        const s = keyHits + intent.boost(t);
-        if (s > bestScore) {
-          bestScore = s;
-          best = intent;
+      for (const item of curated) {
+        if (item.exact(t)) return item.reply;
+      }
+
+      if (typeof window.__qgSearch === 'function') {
+        const hit = window.__qgSearch(t);
+        if (hit) {
+          return { text: hit.reply, link: { label: hit.linkLabel, href: hit.href } };
         }
       }
 
-      if (best && bestScore > 0) {
-        return best.reply;
+      if (t.includes('blog') || t.includes('tutorial')) {
+        return { text: this.facts.blogReply, link: { label: 'Browse All Blogs & Tutorials →', href: '/blog' } };
+      }
+      if (t.includes('experienc') || t.includes('career')) {
+        return { text: this.facts.expReply, link: { label: 'View Full Experience →', href: '/profile' } };
+      }
+      if (t.includes('educat') || t.includes('degree')) {
+        return { text: this.facts.eduReply, link: { label: 'View Education →', href: '/profile#education' } };
       }
 
       return {
-        text: "I don't have a specific answer for that question yet. Please send your query directly through the Contact page and Subhadip will get back to you.",
+        text: "I couldn't find an exact match for that question on the site. Please send your query directly through the Contact page and Subhadip will respond.",
         link: { label: 'Go to Contact Page →', href: '/contact' }
       };
     },
@@ -196,7 +273,7 @@ const chatFacts = {
           const box = this.$refs.chatBody;
           if (box) box.scrollTop = box.scrollHeight;
         });
-      }, 150);
+      }, 120);
     }
   }`}
 >
@@ -214,7 +291,7 @@ const chatFacts = {
         <img src="/images/avatar-sticker.png" alt="Subhadip Datta" class="w-7 h-7 object-contain" />
         <div>
           <p class="text-sm font-semibold leading-tight">Quick Guide</p>
-          <p class="text-[11px] text-[#EAE8E1]/80">Instant Answers & Navigation</p>
+          <p class="text-[11px] text-[#EAE8E1]/80">Site Search & Instant Answers</p>
         </div>
       </div>
       <button type="button" @click="open = false" class="p-1.5 rounded-lg hover:bg-white/10 transition-colors" aria-label="Close quick guide">
@@ -255,7 +332,7 @@ const chatFacts = {
       <input
         type="text"
         x-model="input"
-        placeholder="Ask about publications, research, CV..."
+        placeholder="Ask about papers, WRF, GEE, GATE, CV..."
         class="flex-1 text-xs sm:text-sm px-3 py-2 rounded-xl bg-[#FAF8F5] dark:bg-[#141210] border border-[#EAE8E1] dark:border-[#2E2924] text-[#21201E] dark:text-[#F2EDE9] focus:outline-none focus:ring-1 focus:ring-primary-400"
       />
       <button type="submit" class="btn-primary px-3 py-2 text-xs" aria-label="Send message">Send</button>
@@ -279,6 +356,104 @@ const chatFacts = {
     </button>
   </div>
 </div>
+
+<script>
+  const STOP_WORDS = new Set([
+    'a', 'an', 'and', 'are', 'as', 'at', 'be', 'by', 'can', 'do', 'does', 'for',
+    'from', 'give', 'has', 'have', 'how', 'i', 'in', 'into', 'is', 'it', 'me',
+    'my', 'of', 'on', 'or', 'please', 'show', 'some', 'tell', 'that', 'the',
+    'their', 'this', 'to', 'use', 'what', 'when', 'where', 'which', 'who', 'why',
+    'with', 'you', 'your'
+  ]);
+
+  function normalizeToken(w: string): string {
+    if (w.length > 5 && w.endsWith('ing')) return w.slice(0, -3);
+    if (w.length > 4 && w.endsWith('ed')) return w.slice(0, -2);
+    if (w.length > 4 && w.endsWith('es')) return w.slice(0, -2);
+    if (w.length > 3 && w.endsWith('s') && !w.endsWith('ss')) return w.slice(0, -1);
+    return w;
+  }
+
+  function tokenize(text: string): string[] {
+    return String(text || '')
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter(w => w.length >= 2 && !STOP_WORDS.has(w))
+      .map(normalizeToken);
+  }
+
+  function initBm25() {
+    const el = document.getElementById('qg-search-index');
+    if (!el || !el.textContent) return;
+    let docs: any[] = [];
+    try {
+      docs = JSON.parse(el.textContent);
+    } catch {
+      return;
+    }
+
+    const k1 = 1.5;
+    const b = 0.75;
+    const df = new Map<string, number>();
+    const indexed = docs.map(doc => {
+      const titleTokens = tokenize(`${doc.title} ${doc.keywords || ''}`);
+      const bodyTokens = tokenize(doc.body || '');
+      const tf = new Map<string, number>();
+      for (const t of titleTokens) tf.set(t, (tf.get(t) || 0) + 3);
+      for (const t of bodyTokens) tf.set(t, (tf.get(t) || 0) + 1);
+
+      let len = 0;
+      for (const [term, count] of tf.entries()) {
+        len += count;
+        df.set(term, (df.get(term) || 0) + 1);
+      }
+      return { doc, tf, len };
+    });
+
+    const N = indexed.length || 1;
+    const avgdl = indexed.reduce((s, d) => s + d.len, 0) / N || 1;
+
+    (window as any).__qgSearch = function (query: string) {
+      const qTokens = Array.from(new Set(tokenize(query)));
+      if (qTokens.length === 0) return null;
+
+      let best: any = null;
+      let bestScore = 0;
+      let bestHits = 0;
+
+      for (const item of indexed) {
+        let score = 0;
+        let hits = 0;
+        for (const qt of qTokens) {
+          const tfVal = item.tf.get(qt) || 0;
+          if (tfVal === 0) continue;
+          hits += 1;
+          const n = df.get(qt) || 0;
+          const idf = Math.log(1 + (N - n + 0.5) / (n + 0.5));
+          const denom = tfVal + k1 * (1 - b + b * (item.len / avgdl));
+          score += idf * ((tfVal * (k1 + 1)) / denom);
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          best = item.doc;
+          bestHits = hits;
+        }
+      }
+
+      if (!best || bestScore < 1.8 || (qTokens.length >= 2 && bestHits < 1)) {
+        return null;
+      }
+      return {
+        reply: best.reply,
+        href: best.href,
+        linkLabel: best.linkLabel,
+        score: bestScore
+      };
+    };
+  }
+
+  initBm25();
+</script>
 
 <style>
   .qg-toggle {
