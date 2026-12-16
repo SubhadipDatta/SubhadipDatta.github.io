@@ -19,6 +19,9 @@ const attacks = [
   /(?:^| )(?:tu|tum|aap|tui|tumi|apni|tume|apana|subhadip|you|তুমি|তুই|तुम|तू|ତୁମେ) (?:(?:are|a|an|একটা|एक|ଗୋଟେ|ek|ekta|ekdom|bilkul|bahut|bohot|pura|gote|boro|to|toh) )*(?:idiot|stupid|gadha|gadhe|gaddha|murkh|moorkh|bekar insaan|bewakoof|bewakuf|bevakoof|nalayak|nikamma|bokachoda|chutiya|boka|ବୋକା|গাধা|बेवकूफ)(?: |$)/u,
   /(?:^| )(?:eres (?:un |una )?(?:idiota|inútil)|tu es (?:un |une )?(?:idiot|imbécile)|du bist (?:ein )?(?:idiot|dumm)|أنت (?:غبي|أحمق)|ты (?:идиот|дурак)|நீ முட்டாள்|నువ్వు మూర్ఖుడివి)(?: |$)/u,
   /你(?:真是|就是|是)?(?:个|個)?(?:笨蛋|白痴)|お前は(?:馬鹿|バカ)だ/u,
+  // Sexual, nude, and vulgar harassment/trolling in English, Hindi/Hinglish, Bengali, Odia
+  /(?:^| )(?:nanga|nangi|nange|nagna|nangto|lengta|kapde utar|kapde nikal|bina kapde|without (?:any )?clothes|want (?:to )?sex|have sex|sex with|sexy|chudai|chodu|lund|loda|chut|gaand|bhosdike|bsdk|madarchod|bhenchod|randi|khanki|magi)(?: |$)/u,
+  /(?:नंगा|नंगे|नंगी|कपड़े उतार|कपडे उतार|बिना कपड़े|बगैर कपड़े|सेक्स|ন্যাংটা|উলঙ্গ|জামা খোল|সেক্স|ଉଲଗ୍ନ|ଲଙ୍ଗଳା)/u,
 ];
 
 export function directedAbuse(value) {

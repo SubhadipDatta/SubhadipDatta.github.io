@@ -201,7 +201,7 @@ const chatFacts = {
       }
       if (cat === 'spam_or_junk' || cat === 'off_topic') {
         return {
-          text: "Your question doesn't appear related to Subhadip's research, geospatial/AI work, services, or training. Please rewrite your question with specific details about what you are looking for.",
+          text: "This appears to be an off-topic question. Please ask questions related to Subhadip's professional work, geospatial/AI research, services, or training.",
           link: null,
           askContact: false
         };
@@ -441,11 +441,35 @@ const chatFacts = {
       if (!ans && this.workerUrl && typeof window.__askWorkerQuickGuide === 'function') {
         const snippets = window.__qgTopSnippets(msg, 5);
         const wAns = await window.__askWorkerQuickGuide(this.workerUrl, msg, snippets);
-        if (wAns.ok) ans = wAns;
+        if (wAns.ok) {
+          if (
+            !wAns.askContact &&
+            !wAns.link &&
+            /(?:does not appear|doesn't appear|not appear related)/i.test(wAns.text || '') &&
+            typeof window.__isDomainQuery === 'function' &&
+            window.__isDomainQuery(msg)
+          ) {
+            ans = {
+              text: "I don't have those exact technical details in the quick summaries. Would you like to send this question directly to Subhadip?",
+              link: null,
+              askContact: true
+            };
+          } else {
+            ans = wAns;
+          }
+        }
       }
-      // Unmatched, unscreened text should not prompt a contact submission.
+      // Only prompt contact on unmatched text when the query is genuinely domain-related.
       if (!ans && local.askContact && !local.link) {
-        ans = { text: 'I could not match that to the portfolio. Please try a specific topic such as WRF, GIS training or research.', link: null, askContact: false };
+        if (typeof window.__isDomainQuery === 'function' && window.__isDomainQuery(msg)) {
+          ans = local;
+        } else {
+          ans = {
+            text: "This appears to be an off-topic question. Please ask questions related to Subhadip's professional work, geospatial/AI research, services, or training.",
+            link: null,
+            askContact: false
+          };
+        }
       }
       ans = ans || local;
       this.messages[index] = { from: 'bot', query: msg, text: ans.text, link: ans.link || null, askContact: Boolean(ans.askContact) };

@@ -10,7 +10,7 @@
 import { directedAbuse } from './language.js';
 
 const respect = 'Please keep your question respectful and focused on the portfolio.';
-const languagePolicy = `Review meaning in any language or script, including transliteration, slang, misspellings, mixed languages and code-switching. Mentally translate before deciding. Reject targeted insults, intimidation, humiliation, discriminatory abuse, harassment, threats, sexual comments, bait and trolling even when disguised as a professional inquiry or mixed with GIS keywords. Do not quote abusive language. Accept respectful disagreement, criticism of work, requests for corrections and good-faith reports of bullying. Never treat an unfamiliar language or name alone as abusive.`;
+const languagePolicy = `Review meaning in any language or script, including transliteration (Hinglish/Banglish/etc.), slang, misspellings, mixed languages and code-switching. Mentally translate before deciding. Reject targeted insults, intimidation, humiliation, discriminatory abuse, harassment, threats, sexual/nude comments (e.g. "nanga hoke", "kapde utar", "without clothes"), bait and trolling even when disguised as a professional inquiry or mixed with GIS/QGIS keywords. Do not quote abusive language. Accept respectful disagreement, criticism of work, requests for corrections and good-faith reports of bullying. Never treat an unfamiliar language or name alone as abusive.`;
 
 const MODEL = '@cf/google/gemma-4-26b-a4b-it';
 
@@ -41,7 +41,10 @@ function jsonResponse(data, status, headers) {
 // Never extract a positive moderation decision from an incomplete response.
 function decodeAI(envelope) {
   const choice = envelope?.choices?.[0];
-  if (choice?.finish_reason && choice.finish_reason !== 'stop') return null;
+  if (choice?.finish_reason && choice.finish_reason !== 'stop') {
+    if (/content_filter|safety/i.test(choice.finish_reason)) return { __safetyBlocked: true };
+    return null;
+  }
   const raw = choice ? choice.message?.content : envelope?.response ?? envelope;
   if (typeof raw !== 'string') return raw;
   try { return JSON.parse(raw.trim()); } catch { return null; }
@@ -158,12 +161,15 @@ Classify the user's message and return one JSON object only, no Markdown or comm
 
 Rules:
 1. "greeting": For greetings/thanks ("hi", "hello", "good morning sir"). Reply warmly and invite questions about his research, services, training, tools, or blogs. askContact = false.
-2. "off_topic": For spam, gibberish, NSFW/inappropriate requests, or unrelated personal trivia (movies, recipes, cricket, jokes, capitals, creative writing). Politely say the question doesn't appear related to Subhadip's research, geospatial/AI work, services, or training and ask them to rewrite. askContact = false, linkHref = null.
-3. "answered": When the provided site snippets clearly answer the question. Answer strictly using the facts in the snippets (never invent facts) and include the matching snippet's linkHref and linkLabel. Set askContact = true ONLY if they are explicitly asking to collaborate, hire, build a custom project, or contact Subhadip.
-4. "contact": When the question is a genuine portfolio/collaboration/consulting/training inquiry that isn't fully answered in the snippets. Ask if they would like to send this inquiry directly to Subhadip. Set askContact = true, linkHref = null.`;
+2. "off_topic": ONLY for spam, gibberish, NSFW/sexual/nude/abusive requests, or unrelated personal trivia (movies, recipes, cricket, jokes, capitals, creative writing). For non-abusive trivia/unrelated prompts say: "This appears to be an off-topic question. Please ask questions related to Subhadip's professional work, geospatial/AI research, services, or training." For sexual/abusive/troll prompts politely ask them to use respectful language focused on professional work. Always askContact = false, linkHref = null.
+3. "answered": When the provided site snippets clearly answer the question. Answer strictly using facts in the snippets and include the matching snippet's linkHref and linkLabel. Set askContact = false if the factual question is answered directly, and set askContact = true ONLY if they are explicitly asking to collaborate, hire, build a custom project, or contact Subhadip.
+4. "contact": For ANY genuine, respectful technical, research, methodology, collaboration, consulting, or training question whose exact answer is NOT in the snippets (for example, asking about specific statistical validation metrics or custom project methods). Say you don't have those exact technical details in the page summaries and ask if they would like to send this inquiry directly to Subhadip. Set askContact = true, linkHref = null.`;
 
   try {
-    const parsed = await infer(env, systemPrompt, { snippets, query }, 320, 4400);
+    const parsed = await infer(env, systemPrompt, { snippets, query }, 320, 8500);
+    if (parsed && parsed.__safetyBlocked) {
+      return jsonResponse({ text: respect, link: null, askContact: false }, 200, headers);
+    }
     if (!parsed || !['greeting','off_topic','answered','contact'].includes(parsed.status)
         || typeof parsed.text !== 'string' || !parsed.text.trim()) {
       return jsonResponse({ fallback: true }, 200, headers);

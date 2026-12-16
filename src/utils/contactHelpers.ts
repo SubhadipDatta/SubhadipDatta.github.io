@@ -319,7 +319,13 @@ const GREETING_RE = /^(?:hi+|he+y+|hello+|hlo|namaste|hola|greetings|good\s+(?:m
 const JUNK_TOKEN_RE = /^(?:test|testing|asdf+|qwerty|zxcv+|hjkl+|abc+|xyz+|sample|dummy|fake|check|checking|ping|ok|okay|blah|foo|bar|baz|lorem|ipsum|na|nil|none|\d+)$/i;
 const SPAM_PHRASE_RE = /(?:seo\s+backlink|guest\s+post|casino|betting|poker|crypto\s+pump|forex\s+signal|earn\s+\$?\d+|make\s+money\s+fast|viagra|cialis|porn|xxx|nude|naked|without\s+(?:any\s+)?clothes|hot\s+scenes|romantic\s+movie|erotic|sex\s+chat|loan\s+offer|telegram\s+channel|whatsapp\s+group\s+link)/i;
 const OBVIOUS_TRIVIA_RE = /\b(?:recipe|pizza|pasta|biryani|burger|noodles|cooking|cricket\s+score|ipl\s+(?:match|score)?|football\s+score|movies?|films?|song\s+lyrics|horoscope|zodiac|lottery|boyfriend|girlfriend|dating|tell\s+me\s+a\s+joke|joke|riddle|write\s+(?:a\s+)?(?:poem|story|essay|song)|capital\s+of\s+[a-z]+|prime\s+minister\s+of|president\s+of|weather\s+(?:in|today|tomorrow)|favou?rite\s+(?:movie|film|food|dish|song|actor|actress|colou?r|sport|book|game|hero|cricketer)|best\s+(?:movie|film|food|restaurant|song|game))\b/i;
-const DOMAIN_OR_INQUIRY_RE = /\b(?:subhadip|bhucognito|research|phd|iit|lake|lentic|cooling|urban|heat|climate|gis|qgis|geoinformatics|geospatial|remote\s+sensing|satellite|sar|insar|sentinel|landsat|gee|earth\s+engine|wrf|ai|ml|machine\s+learning|geoai|python|r\s+package|spatial|flood|water|forestry|mangrove|gate|cv|resume|publication|paper|manuscript|journal|review|training|course|workshop|bc-?10[1-4]|consulting|project|collaborat|co-?author|data|map|analysis|proposal|tender|government|policy|meeting|call|schedule|discuss|mentor|speak|lecture|quote|fee|price|cost|service|hire|internship|help|question|contact|email|whatsapp)\b/i;
+const DOMAIN_OR_INQUIRY_RE = /\b(?:subhadip|bhucognito|research|phd|iit|lake|lentic|cooling|urban|heat|uhi|lst|climate|gis|qgis|geoinformatics|geospatial|remote\s+sensing|satellite|sar|insar|sentinel|landsat|modis|ndvi|lulc|gee|earth\s+engine|wrf|ai|ml|machine\s+learning|geoai|python|r\s+package|spatial|flood|water|forestry|mangrove|gate|cv|resume|publication|paper|manuscript|journal|review|training|course|workshop|bc-?10[1-4]|consulting|project|collaborat|co-?author|data|map|analysis|metrics?|statistical|validation|accuracy|rmse|proposal|tender|government|policy|meeting|call|schedule|discuss|mentor|speak|lecture|quote|fee|price|cost|service|hire|internship|help|question|contact|email|whatsapp)\b/i;
+
+export function isDomainQuery(text: string): boolean {
+  const clean = (text || '').trim();
+  if (!clean || directedAbuse(clean) || isTrivia(clean)) return false;
+  return DOMAIN_OR_INQUIRY_RE.test(clean);
+}
 
 function isTrivia(text: string) {
   // A name alone does not make personal trivia relevant to the portfolio.
@@ -608,7 +614,7 @@ export async function validateAllContactFields(input: {
 // Per-page cooldown only. No prompts or visitor details are persisted.
 let chatRetryAfter = 0;
 function unavailableChat() {
-  chatRetryAfter = Date.now() + 60000;
+  chatRetryAfter = Date.now() + 8000;
   return { ok: false };
 }
 
@@ -624,7 +630,7 @@ export async function askWorkerQuickGuide(
 }> {
   if (!workerUrl || Date.now() < chatRetryAfter) return { ok: false };
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 5000);
+  const timer = setTimeout(() => ctrl.abort(), 9000);
   try {
     const res = await fetch(`${workerUrl.replace(/\/$/, '')}/chat`, {
       method: 'POST',
@@ -715,6 +721,7 @@ export function registerPortfolioHelpers() {
   if (!win.__validateFullName) win.__validateFullName = validateFullName;
   if (!win.__validateAllContactFields) win.__validateAllContactFields = validateAllContactFields;
   if (!win.__classifyQuickGuideQuery) win.__classifyQuickGuideQuery = classifyQuickGuideQuery;
+  if (!win.__isDomainQuery) win.__isDomainQuery = isDomainQuery;
   if (!win.__validateInquiryMessage) win.__validateInquiryMessage = validateInquiryMessage;
   if (!win.__normalizeWhatsappNumber) win.__normalizeWhatsappNumber = normalizeWhatsappNumber;
   if (!win.__askWorkerQuickGuide) win.__askWorkerQuickGuide = askWorkerQuickGuide;
