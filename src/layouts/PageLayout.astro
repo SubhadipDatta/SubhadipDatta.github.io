@@ -5,6 +5,7 @@ import Hero from '../components/Hero.astro';
 interface Props {
   title: string;
   description?: string;
+  noIndex?: boolean;
   hero?: {
     title?: string;
     subtitle?: string;
@@ -16,10 +17,10 @@ interface Props {
   };
   jsonLd?: Record<string, any>;
 }
-const { title, description, hero, jsonLd } = Astro.props;
+const { title, description, noIndex, hero, jsonLd } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+<BaseLayout noIndex={noIndex} title={title} description={description} jsonLd={jsonLd}>
   {hero && (
     <Hero 
       title={hero.title}

@@ -42,15 +42,7 @@ export const ANALYTICS = {
   goatcounterCode: 'subhadipdatta'
 };
 
-// Configure ONE direct email delivery backend for the Contact form:
-// 1. web3formsKey: Free (250/mo) access key from https://web3forms.com/
-// 2. appsScriptUrl: Free unlimited Google Apps Script Web App URL
-// 3. formspreeId: Free (50/mo) form ID from https://formspree.io/
+// Contact delivery and chat both go through the Worker.
 export const CONTACT_FORM = {
-  // Optional Cloudflare Worker AI URL (e.g. 'https://portfolio-ai-guard.<subdomain>.workers.dev')
-  // Enables semantic anti-troll filtering on Contact + AI-powered Quick Guide Q&A.
-  workerUrl: 'https://security.subhadipdatta007.workers.dev',
-  web3formsKey: '',
-  appsScriptUrl: 'https://script.google.com/macros/s/AKfycbzk36-usRjmeY6anY9JNWVeje2D5R4Vn1H4B8AaKNZAIWR6R_PcAfZHrSjsP-KgyhpG5Q/exec',
-  formspreeId: ''
+  workerUrl: 'https://security.subhadipdatta007.workers.dev'
 };

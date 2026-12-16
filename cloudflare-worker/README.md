@@ -1,14 +1,11 @@
-# Cloudflare Worker AI Guard & Quick Guide Backend
+# Portfolio Worker
 
-This folder contains the serverless Cloudflare Worker (`worker.js`) that powers:
-- `POST /chat`: Hybrid BM25-RAG Quick Guide using `@cf/meta/llama-3.2-3b-instruct` (free tier: 10,000 Neurons/day).
-- `POST /contact`: Semantic anti-troll, NSFW, fake-email, and dummy-phone guard before forwarding clean inquiries to Google Apps Script.
+Quick Guide sends questions to `POST /chat` and falls back to local BM25 search when AI is unavailable. Both contact forms use `POST /contact`. The Worker checks the submission locally, then requires explicit model approval before forwarding it to Apps Script. If moderation is unavailable, it returns HTTP 503 without sending the message.
 
-## Quick 3-Step Setup (Free Tier, No Credit Card Required)
-1. Go to [Cloudflare Dashboard](https://dash.cloudflare.com/) -> **Workers & Pages** -> **Create** -> **Create Worker** (e.g. `portfolio-ai-guard`).
-2. Paste the contents of `worker.js` and click **Deploy**.
-3. Go to **Settings -> Bindings & Variables**:
-   - **Add Binding -> Workers AI**: Variable name `AI`
-   - **Add Secret**: Name `APPS_SCRIPT_URL`, Value = your Google Apps Script Web App URL
-   - **Add Variable (optional)**: Name `ALLOWED_ORIGIN`, Value = `https://subhadipdatta.github.io`
-4. Copy your Worker URL (e.g. `https://portfolio-ai-guard.<your-subdomain>.workers.dev`) into `CONTACT_FORM.workerUrl` in `src/utils/constants.ts`.
+## Deploy separately from GitHub Pages
+
+Deploy `worker.js` as the ES module entry point and include `language.js` beside it. The latter contains the shared multilingual rules. A single-file dashboard editor requires bundling both files first.
+
+Keep the Workers AI binding named `AI` and configure `APPS_SCRIPT_URL` as a Worker secret. The optional `ALLOWED_ORIGIN` defaults to `https://subhadipdatta.github.io`. The optional `AI_MODEL` overrides the default `@cf/google/gemma-4-26b-a4b-it`. Check for old overrides before rollout.
+
+Keep the public Worker URL in `src/utils/constants.ts` aligned with the deployed Worker. The GitHub Pages workflow publishes the frontend only.

@@ -107,18 +107,25 @@ const currentPath = Astro.url.pathname;
   </nav>
   
   <script>
-    // Theme toggle persistence
+    const preferences = {
+      getItem(key: string) {
+        try { return localStorage.getItem(key); } catch { return null; }
+      },
+      setItem(key: string, value: string) {
+        try { localStorage.setItem(key, value); } catch { /* Session only */ }
+      }
+    };
     const toggle = document.getElementById('theme-toggle');
     const html = document.documentElement;
     
     function setTheme(dark) {
       if (dark) html.classList.add('dark');
       else html.classList.remove('dark');
-      localStorage.setItem('theme', dark ? 'dark' : 'light');
+      preferences.setItem('theme', dark ? 'dark' : 'light');
     }
     
     // Initialize (dark mode by default)
-    const saved = localStorage.getItem('theme');
+    const saved = preferences.getItem('theme');
     setTheme(saved ? saved === 'dark' : true);
     
     toggle?.addEventListener('click', () => {
@@ -127,7 +134,7 @@ const currentPath = Astro.url.pathname;
     
     // Listen for system changes
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-      if (!localStorage.getItem('theme')) setTheme(e.matches);
+      if (!preferences.getItem('theme')) setTheme(e.matches);
     });
 
     // Auto-translate via Google Translate Element
@@ -137,13 +144,13 @@ const currentPath = Astro.url.pathname;
       document.cookie = `googtrans=${val}; path=/`;
       document.cookie = `googtrans=${val}; path=/; domain=${window.location.hostname}`;
     }
-    const savedLang = localStorage.getItem('site_lang') || 'en';
+    const savedLang = preferences.getItem('site_lang') || 'en';
     if (langSelect) {
       langSelect.value = savedLang;
       if (savedLang !== 'en') setTranslateCookie(savedLang);
       langSelect.addEventListener('change', () => {
         const lang = langSelect.value;
-        localStorage.setItem('site_lang', lang);
+        preferences.setItem('site_lang', lang);
         setTranslateCookie(lang);
         if (lang === 'en') {
           window.location.reload();

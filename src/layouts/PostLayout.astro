@@ -59,7 +59,10 @@ const blogPostingLd = {
               .then(d => { if (d && typeof d.value === 'number') views = base + d.value; })
               .catch(() => {});
 
-            if (!localStorage.getItem('viewed_' + k)) {
+            // If storage is blocked, show the count but skip untrackable increments.
+            let eligible = false;
+            try { eligible = !localStorage.getItem('viewed_' + k); } catch {}
+            if (eligible) {
               let scrolled = document.documentElement.scrollHeight <= window.innerHeight + 120;
               let elapsed = 0;
               let counted = false;

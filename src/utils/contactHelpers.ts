@@ -1,3 +1,5 @@
+import { directedAbuse } from '../../cloudflare-worker/language.js';
+
 export interface DialCode {
   name: string;
   dial: string;
@@ -260,7 +262,7 @@ async function fetchJsonWithTimeout(url: string, ms = 3000) {
   }
 }
 
-export async function verifyPortfolioEmail(rawEmail: string): Promise<{ valid: boolean; reason: string }> {
+export async function verifyPortfolioEmail(rawEmail: string, localOnly = false): Promise<{ valid: boolean; reason: string }> {
   const email = rawEmail.trim().toLowerCase();
   const parts = email.split('@');
   if (parts.length !== 2) {
@@ -281,6 +283,9 @@ export async function verifyPortfolioEmail(rawEmail: string): Promise<{ valid: b
     };
   }
 
+  // The Worker performs the external checks once, after local validation.
+  if (localOnly) return { valid: true, reason: '' };
+
   const [dispRes, dnsRes] = await Promise.all([
     fetchJsonWithTimeout(`https://disposable.debounce.io/?email=${encodeURIComponent(email)}`),
     fetchJsonWithTimeout(`https://dns.google/resolve?name=${encodeURIComponent(domain)}&type=MX`),
@@ -293,7 +298,7 @@ export async function verifyPortfolioEmail(rawEmail: string): Promise<{ valid: b
     };
   }
 
-  if (dnsRes && typeof dnsRes.Status === 'number') {
+  if (dnsRes && [0, 3].includes(dnsRes.Status)) {
     const answers = Array.isArray(dnsRes.Answer) ? dnsRes.Answer : [];
     const hasValidMx = dnsRes.Status === 0 && answers.some((a: any) =>
       a && a.type === 15 && typeof a.data === 'string' && !/^\d+\s+\.?$/.test(a.data.trim())
@@ -316,8 +321,15 @@ const SPAM_PHRASE_RE = /(?:seo\s+backlink|guest\s+post|casino|betting|poker|cryp
 const OBVIOUS_TRIVIA_RE = /\b(?:recipe|pizza|pasta|biryani|burger|noodles|cooking|cricket\s+score|ipl\s+(?:match|score)?|football\s+score|movies?|films?|song\s+lyrics|horoscope|zodiac|lottery|boyfriend|girlfriend|dating|tell\s+me\s+a\s+joke|joke|riddle|write\s+(?:a\s+)?(?:poem|story|essay|song)|capital\s+of\s+[a-z]+|prime\s+minister\s+of|president\s+of|weather\s+(?:in|today|tomorrow)|favou?rite\s+(?:movie|film|food|dish|song|actor|actress|colou?r|sport|book|game|hero|cricketer)|best\s+(?:movie|film|food|restaurant|song|game))\b/i;
 const DOMAIN_OR_INQUIRY_RE = /\b(?:subhadip|bhucognito|research|phd|iit|lake|lentic|cooling|urban|heat|climate|gis|qgis|geoinformatics|geospatial|remote\s+sensing|satellite|sar|insar|sentinel|landsat|gee|earth\s+engine|wrf|ai|ml|machine\s+learning|geoai|python|r\s+package|spatial|flood|water|forestry|mangrove|gate|cv|resume|publication|paper|manuscript|journal|review|training|course|workshop|bc-?10[1-4]|consulting|project|collaborat|co-?author|data|map|analysis|proposal|tender|government|policy|meeting|call|schedule|discuss|mentor|speak|lecture|quote|fee|price|cost|service|hire|internship|help|question|contact|email|whatsapp)\b/i;
 
+function isTrivia(text: string) {
+  // A name alone does not make personal trivia relevant to the portfolio.
+  const subject = text.replace(/\b(?:subhadip|datta|bhucognito)\b/gi, '');
+  return /\b(?:favou?rite|best)\s+(?:movie|film|actor|song)\b/i.test(text)
+    || (OBVIOUS_TRIVIA_RE.test(text) && !DOMAIN_OR_INQUIRY_RE.test(subject));
+}
+
 function isAllJunkOrRepeated(words: string[]): boolean {
-  const cleaned = words.map((w) => w.replace(/[^a-z0-9]/gi, '').toLowerCase()).filter(Boolean);
+  const cleaned = words.map((w) => w.replace(/[^\p{L}\p{M}\p{N}]/gu, '').toLowerCase()).filter(Boolean);
   if (cleaned.length === 0) return true;
   if (cleaned.every((w) => JUNK_TOKEN_RE.test(w))) return true;
   if (cleaned.length >= 2 && new Set(cleaned).size === 1 && (cleaned[0].length <= 5 || JUNK_TOKEN_RE.test(cleaned[0]))) {
@@ -326,11 +338,12 @@ function isAllJunkOrRepeated(words: string[]): boolean {
   return false;
 }
 
-export type QuickGuideCategory = 'greeting' | 'spam_or_junk' | 'off_topic' | 'valid';
+export type QuickGuideCategory = 'abuse' | 'greeting' | 'spam_or_junk' | 'off_topic' | 'valid';
 
 export function classifyQuickGuideQuery(rawText: string): QuickGuideCategory {
   const clean = (rawText || '').trim();
   if (!clean) return 'spam_or_junk';
+  if (directedAbuse(clean)) return 'abuse';
 
   const hasDomainTerm = DOMAIN_OR_INQUIRY_RE.test(clean);
   if (GREETING_RE.test(clean) && !hasDomainTerm) {
@@ -349,16 +362,16 @@ export function classifyQuickGuideQuery(rawText: string): QuickGuideCategory {
     return 'spam_or_junk';
   }
 
-  if (OBVIOUS_TRIVIA_RE.test(clean) && !hasDomainTerm) {
+  if (isTrivia(clean)) {
     return 'off_topic';
   }
 
-  const meaningfulWords = words.filter((w) => /[a-zA-Z]{2,}/.test(w) || /^(?:r|c)$/i.test(w));
+  const meaningfulWords = words.filter((w) => /\p{L}[\p{L}\p{M}]+/u.test(w) || /^(?:r|c)$/i.test(w));
   if (meaningfulWords.length === 0) {
     return 'spam_or_junk';
   }
   // Allow single-word domain acronyms like "GATE", "CV", "GEE", "QGIS", "BhuCognito"
-  if (meaningfulWords.length === 1 && !hasDomainTerm) {
+  if (meaningfulWords.length === 1 && !hasDomainTerm && !/[^\x00-\x7F]/.test(clean) && !/^(tools|courses|services|publications|testimonials|reviews)$/i.test(clean)) {
     return 'spam_or_junk';
   }
 
@@ -367,6 +380,9 @@ export function classifyQuickGuideQuery(rawText: string): QuickGuideCategory {
 
 export function validateInquiryMessage(rawText: string): { valid: boolean; reason: string } {
   const clean = (rawText || '').trim();
+  if (directedAbuse(clean)) {
+    return { valid: false, reason: 'Please remove personal attacks. Constructive criticism is welcome.' };
+  }
   if (clean.length < 15) {
     return {
       valid: false,
@@ -375,8 +391,9 @@ export function validateInquiryMessage(rawText: string): { valid: boolean; reaso
   }
 
   const words = clean.split(/\s+/).filter(Boolean);
-  const alphaWords = words.filter((w) => /[a-zA-Z]{2,}/.test(w));
-  if (alphaWords.length < 3) {
+  const alphaWords = words.filter((w) => /\p{L}[\p{L}\p{M}]+/u.test(w));
+  const unspacedScript = /[\p{Script=Han}\p{Script=Thai}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u.test(clean);
+  if (alphaWords.length < 3 && !unspacedScript) {
     return {
       valid: false,
       reason: 'Your message is too short or unclear. Please rewrite it with a few words about your inquiry or topic.',
@@ -408,7 +425,7 @@ export function validateInquiryMessage(rawText: string): { valid: boolean; reaso
       reason: 'Promotional or link-heavy messages are not accepted. Please describe your specific inquiry in plain text.',
     };
   }
-  if (OBVIOUS_TRIVIA_RE.test(clean) && !hasDomainTerm) {
+  if (isTrivia(clean)) {
     return {
       valid: false,
       reason: "Your message doesn't appear related to Subhadip's research, geospatial/AI work, consulting, or training. Please rewrite it with your inquiry.",
@@ -416,37 +433,6 @@ export function validateInquiryMessage(rawText: string): { valid: boolean; reaso
   }
 
   return { valid: true, reason: '' };
-}
-
-export async function submitPortfolioInquiry(
-  endpoint: string,
-  payload: {
-    name: string;
-    email: string;
-    whatsapp: string;
-    topic: string;
-    message: string;
-    source?: string;
-  }
-): Promise<{ ok: boolean; message: string }> {
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({
-      name: payload.name,
-      email: payload.email,
-      whatsapp: payload.whatsapp,
-      topic: payload.topic,
-      message: payload.message,
-      source: payload.source || 'subhadipdatta.github.io',
-    }),
-  });
-  const result = await response.json().catch(() => null);
-  const ok = !!(response.ok && result && result.status === 'success');
-  return {
-    ok,
-    message: (result && (result.message || result.error)) || '',
-  };
 }
 
 export function normalizeWhatsappNumber(
@@ -523,6 +509,7 @@ export function validateFullName(rawName: string): { valid: boolean; reason: str
   if (/[0-9]/.test(clean)) {
     return { valid: false, reason: 'Full name should not contain numbers.' };
   }
+  if (directedAbuse(clean)) return {valid:false, reason:'Please enter your full name.'};
   if (!/^[\p{L}\p{M}.'\-\s]+$/u.test(clean)) {
     return { valid: false, reason: 'Please enter a valid full name using letters only.' };
   }
@@ -584,7 +571,7 @@ export async function validateAllContactFields(input: {
 
   const emailTrimmed = (input.email || '').trim();
   const emailRes = emailTrimmed
-    ? await verifyPortfolioEmail(emailTrimmed)
+    ? await verifyPortfolioEmail(emailTrimmed, true)
     : { valid: false, reason: 'Please enter a valid personal or work email address.' };
   if (!emailRes.valid) {
     fieldErrors.email = emailRes.reason;
@@ -618,6 +605,13 @@ export async function validateAllContactFields(input: {
   };
 }
 
+// Per-page cooldown only. No prompts or visitor details are persisted.
+let chatRetryAfter = 0;
+function unavailableChat() {
+  chatRetryAfter = Date.now() + 60000;
+  return { ok: false };
+}
+
 export async function askWorkerQuickGuide(
   workerUrl: string,
   query: string,
@@ -628,7 +622,7 @@ export async function askWorkerQuickGuide(
   link?: { label: string; href: string } | null;
   askContact?: boolean;
 }> {
-  if (!workerUrl) return { ok: false };
+  if (!workerUrl || Date.now() < chatRetryAfter) return { ok: false };
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 5000);
   try {
@@ -638,17 +632,21 @@ export async function askWorkerQuickGuide(
       signal: ctrl.signal,
       body: JSON.stringify({ query, snippets }),
     });
-    if (!res.ok) return { ok: false };
+    if (!res.ok) return unavailableChat();
     const data = await res.json();
-    if (!data || typeof data.text !== 'string') return { ok: false };
+    if (!data || data.fallback || typeof data.text !== 'string' || !data.text.trim()) return unavailableChat();
+    // Use a known destination and label from the local index.
+    const href = data.link?.href;
+    const match = snippets.find(item => item.href === href);
     return {
       ok: true,
       text: data.text,
-      link: data.link && data.link.href ? data.link : null,
-      askContact: Boolean(data.askContact),
+      link: href === '/contact' ? { href, label: 'Contact Subhadip' }
+        : match && /^\/(?!\/)[a-zA-Z0-9_/#-]*$/.test(match.href) ? { href: match.href, label: match.linkLabel } : null,
+      askContact: data.askContact === true,
     };
   } catch {
-    return { ok: false };
+    return unavailableChat();
   } finally {
     clearTimeout(timer);
   }
@@ -675,7 +673,9 @@ export async function submitViaWorker(
 }> {
   if (!workerUrl) return { handled: false, ok: false };
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 8000);
+  // A timeout can happen after delivery. Avoid silently posting a second copy.
+  const uncertain = { handled: true, ok: false, combinedError: 'Delivery could not be confirmed. Your message may have been sent. Please wait before retrying.' };
+  const timer = setTimeout(() => ctrl.abort(), 19000);
   try {
     const res = await fetch(`${workerUrl.replace(/\/$/, '')}/contact`, {
       method: 'POST',
@@ -684,7 +684,7 @@ export async function submitViaWorker(
       body: JSON.stringify(payload),
     });
     const data = await res.json().catch(() => null);
-    if (!data) return { handled: false, ok: false };
+    if (!data) return uncertain;
     if (res.ok && data.status === 'success') {
       return { handled: true, ok: true };
     }
@@ -696,14 +696,14 @@ export async function submitViaWorker(
         combinedError: data.combinedError || 'Please review the highlighted fields.',
       };
     }
-    if (data.fallback === true) return { handled: false, ok: false };
+    if (data.fallback === true) return { handled: true, ok: false, combinedError: 'Message checks are unavailable. Please retry later.' };
     return {
       handled: true,
       ok: false,
       combinedError: data.message || 'Could not send your message right now. Please try again.',
     };
   } catch {
-    return { handled: false, ok: false };
+    return uncertain;
   } finally {
     clearTimeout(timer);
   }
@@ -717,7 +717,6 @@ export function registerPortfolioHelpers() {
   if (!win.__classifyQuickGuideQuery) win.__classifyQuickGuideQuery = classifyQuickGuideQuery;
   if (!win.__validateInquiryMessage) win.__validateInquiryMessage = validateInquiryMessage;
   if (!win.__normalizeWhatsappNumber) win.__normalizeWhatsappNumber = normalizeWhatsappNumber;
-  if (!win.__submitPortfolioInquiry) win.__submitPortfolioInquiry = submitPortfolioInquiry;
   if (!win.__askWorkerQuickGuide) win.__askWorkerQuickGuide = askWorkerQuickGuide;
   if (!win.__submitViaWorker) win.__submitViaWorker = submitViaWorker;
 }

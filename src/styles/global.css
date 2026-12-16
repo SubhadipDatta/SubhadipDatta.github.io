@@ -224,3 +224,4 @@ body {
     color: inherit;
   }
 }
+.blog-prose, article > header h1 { overflow-wrap: anywhere; }
