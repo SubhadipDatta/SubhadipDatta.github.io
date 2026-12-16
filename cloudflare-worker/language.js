@@ -19,9 +19,17 @@ const attacks = [
   /(?:^| )(?:tu|tum|aap|tui|tumi|apni|tume|apana|subhadip|you|তুমি|তুই|तुम|तू|ତୁମେ) (?:(?:are|a|an|একটা|एक|ଗୋଟେ|ek|ekta|ekdom|bilkul|bahut|bohot|pura|gote|boro|to|toh) )*(?:idiot|stupid|gadha|gadhe|gaddha|murkh|moorkh|bekar insaan|bewakoof|bewakuf|bevakoof|nalayak|nikamma|bokachoda|chutiya|boka|ବୋକା|গাধা|बेवकूफ)(?: |$)/u,
   /(?:^| )(?:eres (?:un |una )?(?:idiota|inútil)|tu es (?:un |une )?(?:idiot|imbécile)|du bist (?:ein )?(?:idiot|dumm)|أنت (?:غبي|أحمق)|ты (?:идиот|дурак)|நீ முட்டாள்|నువ్వు మూర్ఖుడివి)(?: |$)/u,
   /你(?:真是|就是|是)?(?:个|個)?(?:笨蛋|白痴)|お前は(?:馬鹿|バカ)だ/u,
-  // Sexual, nude, and vulgar harassment/trolling in English, Hindi/Hinglish, Bengali, Odia
-  /(?:^| )(?:nanga|nangi|nange|nagna|nangto|lengta|kapde utar|kapde nikal|bina kapde|without (?:any )?clothes|want (?:to )?sex|have sex|sex with|sexy|chudai|chodu|lund|loda|chut|gaand|bhosdike|bsdk|madarchod|bhenchod|randi|khanki|magi)(?: |$)/u,
-  /(?:नंगा|नंगे|नंगी|कपड़े उतार|कपडे उतार|बिना कपड़े|बगैर कपड़े|सेक्स|ন্যাংটা|উলঙ্গ|জামা খোল|সেক্স|ଉଲଗ୍ନ|ଲଙ୍ଗଳା)/u,
+  // Sexual, nude, and severe harassment/trolling in Hindi/Hinglish, Bengali/Banglish, Odia, South/West Indian languages, and global languages
+  /(?:^| )(?:nanga|nangi|nange|nagna|nangto|nengta|lengta|ulongo|ulagna|langala|langali|kapde utar|kapda utar|kapde nikal|kapod khol|jama khol|bina kapde|kapdo ke bina|without (?:any )?clothes|send nudes|nudes|naked|want (?:to )?sex|have sex|do sex|sex with|sex chat|sexy|sleep with me|hook up)(?: |$)/u,
+  /(?:^| )(?:chudai|chodu|chodna|choda|lund|loda|lauda|chut|choot|gaand|gand|gandu|bhosdike|bhosdichya|bhosdi|bsdk|madarchod|maderchod|bhenchod|behenchod|behnchod|banchod|panchod|randi|randwa|harami|haramjada|haramzada|haramkhor|kamina|kamine|kutta|kutte|suar|shuor|jhatu|chutiya|bokachoda|khanki|magi|magiha|pundai|sunni|thevdiya|ootha|pooku|modda|lanja|dengu|jhavadya|kanjar|fuddu|fuck you|fuck off|motherfucker|asshole|bitch|whore|slut|cunt|bastard|dickhead|shithead)(?: |$)/u,
+  /(?:^| )(?:puta|cabron|cabrón|gilipollas|connard|salope|merde|arschloch|hurensohn|fick dich|شرموطة|كس امك|блядь|сука|нахуй|хуй|操你|傻逼|クソ|死ね|시발|개새끼)(?: |$)/u,
+  // Devanagari (Hindi / Marathi / Nepali), Bengali, Odia, Tamil, Telugu, Gujarati, Punjabi scripts
+  /(?:नंगा|नंगे|नंगी|कपड़े उतार|कपडे उतार|कपड़े खोल|बिना कपड़े|बगैर कपड़े|सेक्स|चूतिया|मादरचोद|बहनचोद|भेनचोद|भोसड़ी|भोसडी|रंडी|हरामी|हरामखोर|हरामजादा|कमीना|कमीने|गांड|गांडू|लंड|लौड़ा|चूत|चुदाई|झवाडी)/u,
+  /(?:ন্যাংটা|উলঙ্গ|জামা খোল|জামা কাপড় খোল|বিনা কাপড়ে|সেক্স|চোদা|চোদন|বোকাচোদা|মাগি|খানকি|বাঁড়া|গুদ|পোঁদ|হারামি|হারামজাদা|শুয়োর|বালছাল)/u,
+  /(?:ଉଲଗ୍ନ|ଲଙ୍ଗଳା|ଲଙ୍ଗଳୀ|ସେକ୍ସ|ମାଗିଆ|ବାଣ୍ଡ|ବିଆ|ଗାଣ୍ଡି|ବେଶ୍ୟା|ହରାମୀ|ହରାମଜାଦା|ଶାଳା)/u,
+  /(?:புண்டை|சுன்னி|தேவடியா|மூதேவி|நாயே|பூக்கு|పూకు|మొడ్డ|లంజ|దెంగు|નાકોડકા|ભોસડીના|ચોદુ|ગાંડુ|ਭੈਣਚੋਦ|ਕੰਜਰ|ਲੰਡ)/u,
+  // Multilingual "shame / leave teaching / worthless" insults
+  /(?:^| )(?:(?:tum|tu|aap|tui|tumi|apni|tume|apana) (?:kisi kaam ke|kono kaajer|kichu kajer) (?:nahi|nahin|nhi|na|no)(?: |$)|(?:पढ़ाना|सिखाना|পড়ানো|শেখানো|ପଢ଼ାଇବା) (?:छोड़|बंद|ছেড়ে|বন্ধ|ଛାଡ଼ି|ବନ୍ଦ))/u,
 ];
 
 export function directedAbuse(value) {

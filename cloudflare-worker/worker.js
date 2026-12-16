@@ -240,11 +240,18 @@ async function handleContact(request, env, headers) {
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fieldErrors.email = 'Please enter a valid email address.';
   if (whatsappFormatted !== 'Not provided') {
     const phone = whatsappFormatted.match(/^\+\d{1,4}\s(\d{6,15})$/);
-    if (!phone || /^(\d)\1+$/.test(phone[1]) || ['1234567890','0123456789','9876543210'].includes(phone[1])) {
-      fieldErrors.whatsapp = 'Please check the WhatsApp number or leave it blank.';
+    if (
+      !phone ||
+      /^(\d)\1+$/.test(phone[1]) ||
+      /^(\d{2})\1{3,}$/.test(phone[1]) ||
+      '0123456789012345'.includes(phone[1]) ||
+      '9876543210987654'.includes(phone[1])
+    ) {
+      fieldErrors.whatsapp = 'Please enter a real WhatsApp number or leave it blank.';
     }
   }
   if (directedAbuse(name)) fieldErrors.name = 'Please enter your full name.';
+  if (directedAbuse(email.split('@')[0])) fieldErrors.email = 'Please enter a valid personal or work email address.';
   if (directedAbuse(message) || directedAbuse(topic)) fieldErrors.message = respect;
   if (topic.length > 200 || source.length > 200) return jsonResponse({ status: 'error', message: 'Invalid inquiry details.' }, 400, headers);
   const errors = Object.values(fieldErrors).filter(Boolean);
@@ -280,7 +287,15 @@ Policy:
     const parsed = await infer(env, modPrompt, {
       name, email: email.split('@')[0], topic, message: message.normalize('NFKC').replace(/\p{Cf}/gu, '')
     }, 240, 9000);
+    if (parsed && parsed.__safetyBlocked) {
+      return jsonResponse(
+        { status: 'rejected', fieldErrors: { ...fieldErrors, message: respect }, combinedError: respect },
+        422,
+        headers
+      );
+    }
     const fields = ['name', 'email', 'message'];
+    const labels = { name: 'Name', email: 'Email', message: 'Message' };
     if (!parsed || typeof parsed.allow !== 'boolean') return unavailable(headers);
     for (const field of fields) {
       const reason = parsed[field + 'Violation'];
@@ -290,7 +305,7 @@ Policy:
       }
       if (reason.trim()) {
         fieldErrors[field] = directedAbuse(reason) ? respect : reason.trim().slice(0, 200);
-        issues.push(field + ': ' + fieldErrors[field]);
+        issues.push(labels[field] + ': ' + fieldErrors[field]);
       }
     }
     if (!parsed.allow && !issues.length) {
