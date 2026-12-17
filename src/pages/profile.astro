@@ -16,9 +16,8 @@ const testimonials = await import('../data/testimonials.json');
   hero={{
     title: "Academic & Professional Profile",
     subtitle: "Geoinformatics, AI & Urban Environment Researcher | 4th-Year PhD Scholar, IIT Hyderabad",
-    ctaPrimary: { label: "Download CV (PDF)", href: "/cv.pdf" },
-    ctaSecondary: { label: "View Works", href: "/works" },
-    ctaTertiary: { label: "Recent Activity", href: "https://www.linkedin.com/in/isubhadipdatta/recent-activity/all/" }
+    ctaPrimary: { label: "View Works", href: "/works" },
+    ctaSecondary: { label: "Recent Activity", href: "https://www.linkedin.com/in/isubhadipdatta/recent-activity/all/" }
   }}
 >
   <Section>
@@ -231,6 +230,21 @@ const testimonials = await import('../data/testimonials.json');
               <Testimonial {...t} />
             ))}
           </div>
+        </div>
+      </div>
+
+      <!-- Bottom CV Download Section -->
+      <div class="mt-10 pt-8 border-t border-[#EAE8E1] dark:border-[#2E2924]">
+        <div class="card p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <div>
+            <h3 class="text-base font-bold text-[#21201E] dark:text-[#F2EDE9]">Full Curriculum Vitae</h3>
+            <p class="text-sm text-[#6B6B6B] dark:text-[#B09785] mt-0.5">
+              Prefer an offline summary of education, publications, and project experience?
+            </p>
+          </div>
+          <a href="/cv.pdf" class="btn-primary whitespace-nowrap">
+            Download CV (PDF)
+          </a>
         </div>
       </div>
     </div>

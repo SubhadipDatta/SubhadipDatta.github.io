@@ -51,7 +51,12 @@ const { SOCIAL } = await import('../utils/constants.ts');
               </a>
             )}
             {ctaSecondary && (
-              <a href={ctaSecondary.href} class="btn-outline">
+              <a
+                href={ctaSecondary.href}
+                target={ctaSecondary.href.startsWith('http') ? '_blank' : undefined}
+                rel={ctaSecondary.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                class="btn-outline"
+              >
                 {ctaSecondary.label}
               </a>
             )}
@@ -100,7 +105,12 @@ const { SOCIAL } = await import('../utils/constants.ts');
               </a>
             )}
             {ctaSecondary && (
-              <a href={ctaSecondary.href} class="btn-outline">
+              <a
+                href={ctaSecondary.href}
+                target={ctaSecondary.href.startsWith('http') ? '_blank' : undefined}
+                rel={ctaSecondary.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                class="btn-outline"
+              >
                 {ctaSecondary.label}
               </a>
             )}
