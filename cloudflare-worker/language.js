@@ -90,8 +90,13 @@ export function directedAbuse(value) {
 
   if (attacks.some((pattern) => pattern.test(text))) return true;
 
-  // Collapse spaced obfuscation like "n a n g a" or leetspeak like "n@ng4" / "bh0sd1ke99"
-  const collapsed = text.replace(SPACED_INTERLEAVE_RE, (...m) => m.slice(1, 8).filter(Boolean).join(''));
-  const leet = normalizeLeetStem(collapsed);
-  return leetAttacks.some((pattern) => pattern.test(leet)) || attacks.some((pattern) => pattern.test(leet));
+  // 1) Strip attached digits (e.g. "madarchod123" -> "madarchod") and re-check spaced tokens
+  const noDigits = text.replace(/\d+/g, ' ').replace(SPACED_INTERLEAVE_RE, (...m) => m.slice(1, 8).filter(Boolean).join(''));
+  if (leetAttacks.some((pattern) => pattern.test(noDigits)) || attacks.some((pattern) => pattern.test(noDigits))) {
+    return true;
+  }
+
+  // 2) Normalize leetspeak FIRST ("n @ n g 4" -> "n a n g a"), THEN collapse spaced letters ("nanga")
+  const leetSpaced = normalizeLeetStem(raw).replace(SPACED_INTERLEAVE_RE, (...m) => m.slice(1, 8).filter(Boolean).join(''));
+  return leetAttacks.some((pattern) => pattern.test(leetSpaced)) || attacks.some((pattern) => pattern.test(leetSpaced));
 }
