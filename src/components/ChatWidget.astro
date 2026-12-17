@@ -479,7 +479,7 @@ const chatFacts = {
         const wAns = await window.__askWorkerQuickGuide(this.workerUrl, msg, snippets);
         if (wAns.ok) {
           const admitsMissing = /(?:do(?:es)? not (?:specify|mention|include|have|provide|appear)|not (?:specified|mentioned|listed|found|appear related)|couldn't find)/i.test(wAns.text || '');
-          const explicitContactIntent = /\b(contact|collaborat\w*|hire|custom|discuss|quote|proposal|consult\w*|workshop|help me with)\b/i.test(msg);
+          const explicitContactIntent = /\\b(contact|collaborat\\w*|hire|custom|discuss|quote|proposal|consult\\w*|workshop|help me with)\\b/i.test(msg);
           if (
             !wAns.askContact &&
             admitsMissing &&
