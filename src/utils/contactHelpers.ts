@@ -276,10 +276,10 @@ export async function verifyPortfolioEmail(rawEmail: string, localOnly = false):
     return { valid: false, reason: 'Please enter a valid personal or work email address.' };
   }
 
-  if (isBlockedDomain(domain) || FAKE_LOCAL_RE.test(local)) {
+  if (isBlockedDomain(domain) || FAKE_LOCAL_RE.test(local) || directedAbuse(local)) {
     return {
       valid: false,
-      reason: 'Fake, placeholder, or disposable email addresses are not accepted. Please enter a real personal or work email.',
+      reason: 'Fake, placeholder, or abusive email addresses are not accepted. Please enter a real personal or work email.',
     };
   }
 
