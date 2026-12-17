@@ -105,7 +105,12 @@ const { SOCIAL } = await import('../utils/constants.ts');
               </a>
             )}
             {ctaTertiary && (
-              <a href={ctaTertiary.href} class="btn-secondary">
+              <a
+                href={ctaTertiary.href}
+                target={ctaTertiary.href.startsWith('http') ? '_blank' : undefined}
+                rel={ctaTertiary.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                class="btn-secondary"
+              >
                 {ctaTertiary.label}
               </a>
             )}
