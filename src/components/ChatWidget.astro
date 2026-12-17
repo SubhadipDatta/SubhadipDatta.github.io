@@ -478,18 +478,21 @@ const chatFacts = {
         const snippets = window.__qgTopSnippets(msg, 5);
         const wAns = await window.__askWorkerQuickGuide(this.workerUrl, msg, snippets);
         if (wAns.ok) {
+          const admitsMissing = /(?:do(?:es)? not (?:specify|mention|include|have|provide|appear)|not (?:specified|mentioned|listed|found|appear related)|couldn't find)/i.test(wAns.text || '');
+          const explicitContactIntent = /\b(contact|collaborat\w*|hire|custom|discuss|quote|proposal|consult\w*|workshop|help me with)\b/i.test(msg);
           if (
             !wAns.askContact &&
-            !wAns.link &&
-            /(?:does not appear|doesn't appear|not appear related)/i.test(wAns.text || '') &&
+            admitsMissing &&
             typeof window.__isDomainQuery === 'function' &&
             window.__isDomainQuery(msg)
           ) {
             ans = {
-              text: "I don't have those exact technical details in the quick summaries. Would you like to send this question directly to Subhadip?",
-              link: null,
+              text: wAns.text + ' Would you like to send this question directly to Subhadip?',
+              link: wAns.link || null,
               askContact: true
             };
+          } else if (wAns.askContact && wAns.link && !admitsMissing && !explicitContactIntent) {
+            ans = { ...wAns, askContact: false };
           } else {
             ans = wAns;
           }
@@ -701,14 +704,14 @@ const chatFacts = {
   registerPortfolioHelpers();
 
   const STOP_WORDS = new Set([
-    'a', 'about', 'an', 'and', 'are', 'as', 'at', 'based', 'be', 'best', 'by',
-    'can', 'could', 'do', 'does', 'else', 'for', 'from', 'give', 'good', 'great',
-    'has', 'have', 'he', 'her', 'him', 'his', 'how', 'i', 'in', 'interest', 'into',
-    'is', 'it', 'know', 'like', 'likes', 'many', 'me', 'more', 'most', 'my', 'of',
-    'on', 'or', 'other', 'please', 'really', 'she', 'should', 'show', 'some',
-    'something', 'tell', 'that', 'the', 'their', 'them', 'they', 'thing', 'things',
-    'this', 'to', 'use', 'want', 'what', 'when', 'where', 'which', 'who', 'why',
-    'with', 'would', 'you', 'your'
+    'a', 'about', 'an', 'and', 'are', 'article', 'articles', 'as', 'at', 'based', 'be',
+    'best', 'blog', 'blogs', 'by', 'can', 'could', 'do', 'does', 'else', 'find', 'for',
+    'from', 'give', 'good', 'great', 'has', 'have', 'he', 'her', 'him', 'his', 'how',
+    'i', 'in', 'interest', 'into', 'is', 'it', 'know', 'like', 'likes', 'many', 'me',
+    'more', 'most', 'my', 'of', 'on', 'or', 'other', 'please', 'post', 'posts',
+    'really', 'she', 'should', 'show', 'some', 'something', 'tell', 'that', 'the',
+    'their', 'them', 'they', 'thing', 'things', 'this', 'to', 'use', 'version', 'want',
+    'what', 'when', 'where', 'which', 'who', 'why', 'with', 'would', 'you', 'your'
   ]);
 
   function normalizeToken(w: string): string {
@@ -757,9 +760,38 @@ const chatFacts = {
 
     const N = indexed.length || 1;
     const avgdl = indexed.reduce((s, d) => s + d.len, 0) / N || 1;
+    const vocab = Array.from(df.keys());
+
+    function editDist1(a: string, b: string): boolean {
+      if (Math.abs(a.length - b.length) > 1) return false;
+      let i = 0, j = 0, diffs = 0;
+      while (i < a.length && j < b.length) {
+        if (a[i] === b[j]) { i++; j++; continue; }
+        if (++diffs > 1) return false;
+        if (a.length > b.length) i++;
+        else if (b.length > a.length) j++;
+        else { i++; j++; }
+      }
+      return diffs + (a.length - i) + (b.length - j) <= 1;
+    }
+
+    function expandQueryTokens(query: string): string[] {
+      const raw = Array.from(new Set(tokenize(query)));
+      const expanded = new Set<string>();
+      for (const qt of raw) {
+        if (df.has(qt)) {
+          expanded.add(qt);
+        } else if (qt.length >= 4) {
+          for (const term of vocab) {
+            if (editDist1(qt, term)) expanded.add(term);
+          }
+        }
+      }
+      return Array.from(expanded);
+    }
 
     (window as any).__qgTopSnippets = function (query: string, limit = 5) {
-      const qTokens = Array.from(new Set(tokenize(query)));
+      const qTokens = expandQueryTokens(query);
       if (qTokens.length === 0) return [];
       const scored = [];
       const latest = /\b(latest|recent|newest)\b/i.test(query) && /\b(publications?|papers?)\b/i.test(query);
@@ -787,7 +819,7 @@ const chatFacts = {
     };
 
     (window as any).__qgSearch = function (query: string) {
-      const qTokens = Array.from(new Set(tokenize(query)));
+      const qTokens = expandQueryTokens(query);
       if (qTokens.length === 0) return null;
 
       let best: any = null;

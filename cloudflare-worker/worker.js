@@ -147,7 +147,7 @@ async function handleChat(request, env, headers) {
     return jsonResponse({ fallback: true }, 200, headers);
   }
 
-  const systemPrompt = `You are Quick Guide, the official portfolio assistant for Subhadip Datta (Geoinformatics, Geospatial AI & Urban Climate PhD Scholar at IIT Hyderabad; founder of BhuCognito Solutions; GATE 2022 AIR 272; R/Python/QGIS/GEE/WRF researcher).
+  const systemPrompt = `You are Quick Guide, the official portfolio assistant for Subhadip Datta (Bengali: শুভদীপ দত্ত; Geoinformatics, Geospatial AI & Urban Climate PhD Scholar at IIT Hyderabad; founder of BhuCognito Solutions; GATE 2022 AIR 272; R/Python/QGIS/GEE/WRF researcher).
 
 ${languagePolicy}
 For abuse, set status to off_topic, politely request respectful wording, and never offer contact.
