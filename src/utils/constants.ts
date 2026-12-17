@@ -1,7 +1,7 @@
 export const SITE = {
   name: 'Subhadip Datta',
   title: 'Geoinformatics, AI & Urban Environment Researcher',
-  description: 'Trained in Geography, Geoinformatics, Machine Learning, and AI with 6+ years of experience. Currently a 3rd-year PhD scholar at IIT Hyderabad researching cooling dynamics of urban and peri-urban lakes (urban climate & water).',
+  description: 'Trained in Geography, Geoinformatics, Machine Learning, and AI with 6+ years of experience. Currently a 4th-year PhD scholar at IIT Hyderabad researching cooling dynamics of urban and peri-urban lakes (urban climate & water).',
   url: 'https://subhadipdatta.github.io',
   ogImage: '/images/avatar-portrait.jpg',
   email: 'mr.subhadip.work@gmail.com',
