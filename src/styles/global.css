@@ -182,7 +182,7 @@
   @apply my-6 rounded-2xl border border-[#EAE8E1] dark:border-[#2E2924] max-w-full h-auto;
 }
 
-/* Hide Google Translate top banner, hover tooltip & loading spinner */
+/* Hide Google Translate top banner, hover tooltip, loading spinner & text hover highlight */
 .goog-te-banner-frame.skiptranslate,
 .VIpgJd-ZVi9od-ORHb-OEVmcd,
 .VIpgJd-yAWNEb-hvhgNd-Ud7fr,
@@ -191,6 +191,16 @@
 .goog-te-balloon-frame,
 #google_translate_element {
   display: none !important;
+}
+.goog-text-highlight,
+[class*="goog-text-highlight"],
+.VIpgJd-yAWNEb-VIpgJd-fmcmS-sn54Q,
+font[class*="VIpgJd-"],
+span[class*="VIpgJd-"] {
+  background-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
 }
 body {
   top: 0 !important;

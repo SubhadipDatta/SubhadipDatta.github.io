@@ -176,6 +176,39 @@ const chatFacts = {
     messages: [
       { from: 'bot', text: "Hi! I'm Subhadip's portfolio guide. Ask about his background, PhD research, publications, BhuCognito services, open-source tools, blogs & tutorials, or CV.", link: null, askContact: false }
     ],
+    init() {
+      try {
+        const raw = sessionStorage.getItem('qg_session_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.messages) && parsed.messages.length > 0) {
+            const restored = parsed.messages.filter(m => m && m.text !== '…');
+            if (restored.length > 0) this.messages = restored;
+          }
+          if (typeof parsed.open === 'boolean') this.open = parsed.open;
+          if (typeof parsed.autoPrefill === 'string') this.autoPrefill = parsed.autoPrefill;
+        }
+      } catch { /* Ignore storage restrictions */ }
+      this.$watch('open', () => this.saveSession());
+      if (this.open) {
+        this.$nextTick(() => {
+          const box = this.$refs.chatBody;
+          if (box) box.scrollTop = box.scrollHeight;
+        });
+      }
+    },
+    saveSession() {
+      try {
+        const cleanMessages = this.messages
+          .filter(m => m && m.text !== '…')
+          .slice(-40);
+        sessionStorage.setItem('qg_session_v1', JSON.stringify({
+          open: Boolean(this.open),
+          autoPrefill: String(this.autoPrefill || ''),
+          messages: cleanMessages
+        }));
+      } catch { /* Ignore storage restrictions */ }
+    },
     quickTopics: [
       { label: 'Latest Publication', q: 'What is the latest publication?' },
       { label: 'Recent Research', q: 'Tell me about recent research' },
@@ -331,6 +364,7 @@ const chatFacts = {
         const box = this.$refs.chatBody;
         if (box) box.scrollTop = box.scrollHeight;
       });
+      this.saveSession();
     },
     declineContactInChat(idx) {
       if (this.messages[idx]) this.messages[idx].askContact = false;
@@ -344,6 +378,7 @@ const chatFacts = {
         const box = this.$refs.chatBody;
         if (box) box.scrollTop = box.scrollHeight;
       });
+      this.saveSession();
     },
     async submitChatContact() {
       if (this.cSending) return;
@@ -408,6 +443,7 @@ const chatFacts = {
                 link: null,
                 askContact: false
               });
+              this.saveSession();
             } else {
               if (wRes.fieldErrors) this.cFieldErrors = wRes.fieldErrors;
               this.cError = wRes.combinedError || 'Could not send your message right now. Please try again.';
@@ -473,6 +509,7 @@ const chatFacts = {
       }
       ans = ans || local;
       this.messages[index] = { from: 'bot', query: msg, text: ans.text, link: ans.link || null, askContact: Boolean(ans.askContact) };
+      this.saveSession();
         this.$nextTick(() => {
           const box = this.$refs.chatBody;
           if (box) box.scrollTop = box.scrollHeight;
