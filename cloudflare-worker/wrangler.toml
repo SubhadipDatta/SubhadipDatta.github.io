@@ -1,0 +1,9 @@
+name = "security"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Preserve APPS_SCRIPT_URL and other secrets/variables managed in the Cloudflare Dashboard
+keep_vars = true
+
+[ai]
+binding = "AI"

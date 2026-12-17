@@ -1,11 +1,20 @@
-# Portfolio Worker
+# Cloudflare Worker AI Guard & Quick Guide Backend
 
-Quick Guide sends questions to `POST /chat` and falls back to local BM25 search when AI is unavailable. Both contact forms use `POST /contact`. The Worker checks the submission locally, then requires explicit model approval before forwarding it to Apps Script. If moderation is unavailable, it returns HTTP 503 without sending the message.
+This folder contains the serverless Cloudflare Worker (`worker.js` + `language.js`) deployed at `security.subhadipdatta007.workers.dev` that powers:
+- `POST /chat`: Hybrid BM25-RAG Quick Guide using `@cf/google/gemma-4-26b-a4b-it` (free tier: 10,000 Neurons/day) + `language.js`.
+- `POST /contact`: Semantic + deterministic anti-troll, multilingual abuse, fake-email, and dummy-phone guard before forwarding clean inquiries to Google Apps Script (graceful fallback enabled).
 
-## Deploy separately from GitHub Pages
+## Automated Sync via GitHub Actions (Recommended)
+`wrangler.toml` (`keep_vars = true`, `[ai] binding = "AI"`) and `.github/workflows/deploy-worker.yml` deploy both `worker.js` and `language.js` automatically whenever `cloudflare-worker/**` changes on `main`.
 
-Deploy `worker.js` as the ES module entry point and include `language.js` beside it. The latter contains the shared multilingual rules. A single-file dashboard editor requires bundling both files first.
+1. In [Cloudflare Dashboard -> API Tokens](https://dash.cloudflare.com/profile/api-tokens), click **Create Token** → use the **Edit Cloudflare Workers** template scoped to your account and create the token.
+2. In your GitHub repo **Settings → Secrets and variables → Actions**, add a New repository secret named **`CLOUDFLARE_API_TOKEN`** with that token.
 
-Keep the Workers AI binding named `AI` and configure `APPS_SCRIPT_URL` as a Worker secret. The optional `ALLOWED_ORIGIN` defaults to `https://subhadipdatta.github.io`. The optional `AI_MODEL` overrides the default `@cf/google/gemma-4-26b-a4b-it`. Check for old overrides before rollout.
+## Local CLI Deploy (Alternative)
+```sh
+cd cloudflare-worker
+npx wrangler login
+npx wrangler deploy
+```
 
-Keep the public Worker URL in `src/utils/constants.ts` aligned with the deployed Worker. The GitHub Pages workflow publishes the frontend only.
+`keep_vars = true` ensures `wrangler deploy` never overwrites `APPS_SCRIPT_URL` or other variables configured in the Cloudflare Dashboard.
