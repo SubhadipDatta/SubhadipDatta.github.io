@@ -159,12 +159,24 @@
 .blog-prose pre {
   @apply my-6 p-4 sm:p-5 rounded-xl bg-[#1E1B18] text-[#F2EDE9] overflow-x-auto text-sm leading-relaxed border border-[#2E2924] whitespace-pre;
 }
+.blog-code-wrap pre {
+  @apply my-0 pt-10 sm:pt-5 sm:pr-20;
+}
 .blog-prose pre code {
   @apply bg-transparent p-0 text-inherit rounded-none text-[0.875rem] whitespace-pre;
 }
-.blog-prose table {
-  @apply w-full max-w-full my-6 border-collapse text-sm rounded-xl border border-[#EAE8E1] dark:border-[#2E2924] block overflow-x-auto;
+.blog-table-wrap {
+  @apply my-6 w-full max-w-full overflow-x-auto rounded-xl border border-[#EAE8E1] dark:border-[#2E2924];
   -webkit-overflow-scrolling: touch;
+}
+.blog-prose table {
+  @apply w-full border-collapse text-sm my-0;
+  min-width: 560px;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.blog-prose > table {
+  @apply max-w-full my-6 rounded-xl border border-[#EAE8E1] dark:border-[#2E2924] block overflow-x-auto;
 }
 .blog-prose thead {
   @apply bg-[#FFF8EA] dark:bg-[#24201C];

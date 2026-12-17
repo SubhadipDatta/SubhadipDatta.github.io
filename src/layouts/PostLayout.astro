@@ -159,13 +159,25 @@ const blogPostingLd = {
   </article>
 
   <script>
-    // Add copy buttons to all code blocks in blog articles
+    // Wrap prose tables for clean mobile horizontal scrolling without mid-word breaks
+    document.querySelectorAll('.blog-prose > table').forEach((table) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'blog-table-wrap';
+      table.parentNode?.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    });
+
+    // Wrap code blocks cleanly so the Copy button stays pinned without overlapping code lines
     document.querySelectorAll('.blog-prose pre').forEach((pre) => {
-      pre.classList.add('relative', 'group');
+      const wrap = document.createElement('div');
+      wrap.className = 'blog-code-wrap relative group my-6';
+      pre.parentNode?.insertBefore(wrap, pre);
+      wrap.appendChild(pre);
+
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.textContent = 'Copy';
-      btn.className = 'absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg text-xs font-mono bg-[#2E2924] text-[#EAE8E1] border border-[#463B32] hover:bg-[#3A322A] opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity';
+      btn.className = 'absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg text-xs font-mono bg-[#2E2924] text-[#EAE8E1] border border-[#463B32] hover:bg-[#3A322A] opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity z-10';
       btn.addEventListener('click', () => {
         const code = pre.querySelector('code')?.innerText || pre.innerText;
         navigator.clipboard.writeText(code).then(() => {
@@ -173,7 +185,7 @@ const blogPostingLd = {
           setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
         });
       });
-      pre.appendChild(btn);
+      wrap.appendChild(btn);
     });
   </script>
 </BaseLayout>
