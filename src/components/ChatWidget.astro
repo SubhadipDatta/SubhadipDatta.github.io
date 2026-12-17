@@ -32,6 +32,15 @@ function cleanText(raw: string, maxLen = 700): string {
 }
 
 const searchDocs = [
+  {
+    kind: 'Profile',
+    title: 'Subhadip Datta — Academic & Professional Profile',
+    keywords: 'who is subhadip datta background bio about geography geoinformatics machine learning ai phd iit hyderabad gate 2022 bhucognito',
+    body: 'Subhadip Datta is trained in Geography, Geoinformatics, Machine Learning, and AI with 6+ years of experience (GeoEspacio Tech, GAIT Global, freelancing, IIT Patna, FSI), and qualified GATE 2022 (Geomatics, AIR 272). Currently a 4th-year PhD scholar at IIT Hyderabad researching cooling dynamics of urban and peri-urban lakes for planning, and founder of BhuCognito Solutions.',
+    reply: 'Subhadip Datta is trained in Geography, Geoinformatics, Machine Learning, and AI with 6+ years of experience, and qualified GATE 2022 (Geomatics, AIR 272). Currently a 4th-year PhD scholar at IIT Hyderabad researching cooling dynamics of urban and peri-urban lakes for planning.',
+    href: '/profile',
+    linkLabel: 'View Profile →'
+  },
   ...posts.map(p => ({
     kind: 'Blog / Tutorial',
     title: p.data.title,
@@ -276,7 +285,7 @@ const chatFacts = {
         {
           exact: (s) => s.includes('who is') || s.includes('what does subhadip') || s.includes('about subhadip') || s === 'subhadip',
           keys: ['who is subhadip', 'about subhadip'],
-          reply: { text: 'Subhadip Datta is trained in Geography, Geoinformatics, Machine Learning, and AI with 6+ years of experience (GeoEspacio Tech, GAIT Global, freelancing, IIT Patna, FSI), and qualified GATE 2022 (Geomatics, AIR 272). Currently a 4th-year PhD scholar at IIT Hyderabad, his research focuses on cooling dynamics of urban and peri-urban lakes (urban climate & water) for planning.', link: { label: 'View Full Profile →', href: '/profile' } }
+          reply: { text: 'Subhadip Datta is trained in Geography, Geoinformatics, Machine Learning, and AI with 6+ years of experience (GeoEspacio Tech, GAIT Global, freelancing, IIT Patna, FSI), and qualified GATE 2022 (Geomatics, AIR 272). Currently a 4th-year PhD scholar at IIT Hyderabad, his research focuses on cooling dynamics of urban and peri-urban lakes (urban climate & water) for planning.', link: { label: 'View Profile →', href: '/profile' } }
         },
         {
           exact: (s) => s.includes('recent research') || s.includes('phd research') || s.includes('research interest'),
@@ -469,8 +478,10 @@ const chatFacts = {
       const category = window.__classifyQuickGuideQuery(msg);
       const local = this.replyFor(msg);
       // Deterministic answers and obvious trivia need no inference.
+      const normalizedMsg = msg.toLowerCase().replace(/[?!.]+$/, '').trim();
       const direct = category !== 'valid' || this.quickTopics.some(q => q.q.toLowerCase() === msg.toLowerCase())
-        || ['cv','resume','training courses','latest publication','services','tools'].includes(msg.toLowerCase());
+        || ['cv','resume','training courses','latest publication','services','tools','subhadip'].includes(normalizedMsg)
+        || /^((?:who\s+is|what\s+does|about|tell\s+me\s+about)\s+subhadip(?:\s+datta)?|what\s+does\s+subhadip\s+do)$/i.test(normalizedMsg);
       let ans = direct ? local : null;
       const index = this.messages.length;
       this.messages.push({ from: 'bot', query: msg, text: '…', link: null, askContact: false });
