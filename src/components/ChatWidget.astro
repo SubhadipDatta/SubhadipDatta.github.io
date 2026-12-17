@@ -498,15 +498,26 @@ const chatFacts = {
           }
         }
       }
-      // Only prompt contact on unmatched text when the query is genuinely domain-related.
-      if (!ans && local.askContact && !local.link) {
-        if (typeof window.__isDomainQuery === 'function' && window.__isDomainQuery(msg)) {
-          ans = local;
-        } else {
+      // In fallback=true mode: only offer contact for domain queries; if a specific parameter/version/metric/fee/supervisor
+      // query hit a general snippet locally, keep the snippet link AND allow sending the specific question to Subhadip.
+      if (!ans) {
+        const isDomain = typeof window.__isDomainQuery === 'function' && window.__isDomainQuery(msg);
+        if (local.askContact && !local.link && !isDomain) {
           ans = {
             text: "This appears to be an off-topic question. Please ask questions related to Subhadip's professional work, geospatial/AI research, services, or training.",
             link: null,
             askContact: false
+          };
+        } else if (
+          local.link &&
+          !local.askContact &&
+          isDomain &&
+          /\\b(version|metrics?|statistical|rmse|accuracy|supervisor|advisor|libraries|fee|cost|price|corporate|survey|custom|uncertainty)\\b/i.test(msg)
+        ) {
+          ans = {
+            text: local.text + ' Would you like to send your specific question directly to Subhadip?',
+            link: local.link,
+            askContact: true
           };
         }
       }

@@ -264,8 +264,20 @@ async function handleContact(request, env, headers) {
   }
 
   if (!issues.length) {
-    if (!env.AI || !env.APPS_SCRIPT_URL) return unavailable(headers);
-    const modPrompt = `You are a strict yet fair moderation & anti-troll guard for Subhadip Datta's academic & consulting portfolio contact form (Geoinformatics, Geospatial AI, Urban Climate research, GIS consulting, and technical training).
+    if (!env.APPS_SCRIPT_URL) return unavailable(headers);
+
+    const lowerMsg = message.toLowerCase();
+    const obviousSpamOrTrivia =
+      /(?:seo\s+backlink|guest\s+post|casino|betting|poker|crypto\s+pump|forex\s+signal|earn\s+\$?\d+|make\s+money\s+fast|viagra|cialis|porn|xxx|nude|naked|without\s+(?:any\s+)?clothes|hot\s+scenes|romantic\s+movie|erotic|sex\s+chat|loan\s+offer|telegram\s+channel|whatsapp\s+group\s+link)/i.test(lowerMsg) ||
+      /(.)\1{4,}/.test(message) ||
+      (message.match(/https?:\/\/|www\./gi) || []).length >= 2;
+    if (obviousSpamOrTrivia) {
+      fieldErrors.message = 'Please describe a genuine academic, consulting, or training inquiry in plain text.';
+      issues.push('Message: ' + fieldErrors.message);
+    }
+
+    if (!issues.length && env.AI) {
+      const modPrompt = `You are a strict yet fair moderation & anti-troll guard for Subhadip Datta's academic & consulting portfolio contact form (Geoinformatics, Geospatial AI, Urban Climate research, GIS consulting, and technical training).
 
 ${languagePolicy}
 Review all fields, including the topic. Put topic violations under messageViolation. If meaning cannot be evaluated, return allow false with a neutral request for clarification. Respond with short, respectful reasons. Do not repeat private data or insults.
@@ -284,33 +296,33 @@ Policy:
 - "messageViolation": Non-empty reason ONLY if Message is NSFW/sexual/inappropriate (e.g. "romantic movie without clothes"), trolling, spam/SEO promo, gibberish, or completely unrelated trivia. ALLOW brief legitimate academic, government, consulting, training, meeting, or collaboration inquiries (e.g. "Dear Sir, please share your availability for a brief discussion this Friday.").
 - Set "allow" to true ONLY when all three violation strings are empty "".`;
 
-    const parsed = await infer(env, modPrompt, {
-      name, email: email.split('@')[0], topic, message: message.normalize('NFKC').replace(/\p{Cf}/gu, '')
-    }, 240, 9000);
-    if (parsed && parsed.__safetyBlocked) {
-      return jsonResponse(
-        { status: 'rejected', fieldErrors: { ...fieldErrors, message: respect }, combinedError: respect },
-        422,
-        headers
-      );
-    }
-    const fields = ['name', 'email', 'message'];
-    const labels = { name: 'Name', email: 'Email', message: 'Message' };
-    if (!parsed || typeof parsed.allow !== 'boolean') return unavailable(headers);
-    for (const field of fields) {
-      const reason = parsed[field + 'Violation'];
-      if (typeof reason !== 'string') {
-        if (parsed.allow) return unavailable(headers);
-        continue;
+      const parsed = await infer(env, modPrompt, {
+        name, email: email.split('@')[0], topic, message: message.normalize('NFKC').replace(/\p{Cf}/gu, '')
+      }, 240, 9000);
+      if (parsed && parsed.__safetyBlocked) {
+        return jsonResponse(
+          { status: 'rejected', fieldErrors: { ...fieldErrors, message: respect }, combinedError: respect },
+          422,
+          headers
+        );
       }
-      if (reason.trim()) {
-        fieldErrors[field] = directedAbuse(reason) ? respect : reason.trim().slice(0, 200);
-        issues.push(labels[field] + ': ' + fieldErrors[field]);
+      // If AI is temporarily unavailable or timed out, fall back gracefully to deterministic checks
+      // (language.js, MX/disposable email, dummy-phone, name, spam/trivia, and time-trap).
+      if (parsed && typeof parsed.allow === 'boolean') {
+        const fields = ['name', 'email', 'message'];
+        const labels = { name: 'Name', email: 'Email', message: 'Message' };
+        for (const field of fields) {
+          const reason = parsed[field + 'Violation'];
+          if (typeof reason === 'string' && reason.trim()) {
+            fieldErrors[field] = directedAbuse(reason) ? respect : reason.trim().slice(0, 200);
+            issues.push(labels[field] + ': ' + fieldErrors[field]);
+          }
+        }
+        if (!parsed.allow && !issues.length) {
+          fieldErrors.message = 'Please review your inquiry and try again.';
+          issues.push(fieldErrors.message);
+        }
       }
-    }
-    if (!parsed.allow && !issues.length) {
-      fieldErrors.message = 'Please review your inquiry and try again.';
-      issues.push(fieldErrors.message);
     }
   }
 
