@@ -1,5 +1,16 @@
 [
   {
+    "name": "Research Studio Skills",
+    "language": "Agent Skills / Python / JS",
+    "platform": "GitHub (MIT)",
+    "version": "0.4.0-beta.1",
+    "year": 2026,
+    "description": "25 portable, evidence-tracked scientific AI workflows (from literature discovery and scientific review to geospatial intelligence and research writing) built for OpenCode, Claude, Codex, and Agent Skills hosts",
+    "url": "https://github.com/SubhadipDatta/research-studio-skills",
+    "tags": ["AI Agents", "OpenCode", "Scientific Writing", "Literature Review", "MIT"],
+    "badge": "GitHub"
+  },
+  {
     "name": "SatIOpsT",
     "language": "Python",
     "platform": "PyPI / Anaconda",

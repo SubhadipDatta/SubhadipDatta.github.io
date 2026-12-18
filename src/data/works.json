@@ -13,6 +13,19 @@
     "type": "research"
   },
   {
+    "id": "research-studio-skills",
+    "title": "Research Studio Skills (25 AI Workflows)",
+    "description": "Public beta (v0.4.0-beta.1, MIT): 25 portable, evidence-tracked AI workflows spanning literature discovery, scientific review, geospatial intelligence, and research writing for OpenCode and Agent Skills hosts.",
+    "longDescription": "Guides AI assistants through reproducible scientific work—separating verified studies from pending leads, preserving units and spatial scales across handoffs, and connecting ethics and attribution checks across 25 modular skills with optional Python/OpenCode tools.",
+    "tags": ["Open Source", "AI Agents", "OpenCode", "Scientific Writing", "Literature Review", "MIT"],
+    "image": "/images/works/opensource-tools.svg",
+    "link": "https://github.com/SubhadipDatta/research-studio-skills",
+    "linkLabel": "View on GitHub",
+    "year": 2026,
+    "featured": true,
+    "type": "tools"
+  },
+  {
     "id": "urban-forests",
     "title": "Urban Forests Monitoring & Management",
     "description": "Comprehensive study on remote sensing and GIS applications for monitoring and managing urban forests. Published as a book chapter in Springer's Urban Forestry volume.",
