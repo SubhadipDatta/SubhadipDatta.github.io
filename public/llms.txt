@@ -1,9 +1,9 @@
 # Subhadip Datta
 
-> Geoinformatics, AI & Urban Environment Researcher | 3rd-Year PhD Scholar at IIT Hyderabad | GATE 2022 (AIR 272) | Open-Source Geospatial Developer (CRAN, PyPI, QGIS) | Founder of BhuCognito Solutions
+> Geoinformatics, AI & Urban Environment Researcher | 4th-Year PhD Scholar at IIT Hyderabad | GATE 2022 (AIR 272) | Open-Source Geospatial & AI Developer (CRAN, PyPI, QGIS, GitHub) | Founder of BhuCognito Solutions
 
 ## Summary
-Subhadip Datta is trained in Geography, Geoinformatics, Machine Learning, and AI with 6+ years of experience across Earth Observation, Remote Sensing (Optical, SAR, InSAR, Thermal), GIS, Geospatial AI/ML, and environmental modelling (GeoEspacio Tech, GAIT Global, freelancing, IIT Patna, and FSI). He is a 3rd-year PhD scholar at the Indian Institute of Technology (IIT) Hyderabad researching the cooling dynamics of urban and peri-urban lakes (urban climate and water systems) for climate-resilient planning.
+Subhadip Datta is trained in Geography, Geoinformatics, Machine Learning, and AI with 6+ years of experience across Earth Observation, Remote Sensing (Optical, SAR, InSAR, Thermal), GIS, Geospatial AI/ML, and environmental modelling (GeoEspacio Tech, GAIT Global, freelancing, IIT Patna, and FSI). He is a 4th-year PhD scholar at the Indian Institute of Technology (IIT) Hyderabad researching the cooling dynamics of urban and peri-urban lakes (urban climate and water systems) for climate-resilient planning.
 
 ## Key Pages
 - [Home](https://subhadipdatta.github.io/): Overview, research focus, featured works, and latest insights.
@@ -11,7 +11,7 @@ Subhadip Datta is trained in Geography, Geoinformatics, Machine Learning, and AI
 - [Works Showcase](https://subhadipdatta.github.io/works): Selected research projects, applied geospatial work, and open-source software.
 - [BhuCognito Solutions (Services)](https://subhadipdatta.github.io/services): Specialist geospatial consulting, Google Earth Engine scripting, UHI mapping, SAR/InSAR analysis, AI/ML modeling, and 1:1 training.
 - [BhuCognito Training Programs](https://subhadipdatta.github.io/services/training): Online live skill-first courses (no certificate) in Basic GIS with QGIS, Basic Remote Sensing with QGIS, Applied Geospatial Workflows (QGIS Automation, GEE & GeoAI), and a 3-Month Google Earth Engine (GEE) for Earth Observation flagship cohort.
-- [Blogs & Tutorials](https://subhadipdatta.github.io/blog): 19 technical tutorials and research essays on WRF atmospheric modeling, Google Earth Engine, Python/R GIS, Geospatial AI, ESG/Carbon Credits, and scientific writing.
+- [Blogs & Tutorials](https://subhadipdatta.github.io/blog): 20 technical tutorials and research essays on WRF atmospheric modeling, Google Earth Engine, Python/R GIS, Geospatial AI, Research Studio Skills, ESG/Carbon Credits, and scientific writing.
 - [Curriculum Vitae (PDF)](https://subhadipdatta.github.io/cv.pdf): Full 2-page CV.
 - [Contact](https://subhadipdatta.github.io/contact): Project proposal and collaboration inquiry form.
 
@@ -20,7 +20,8 @@ Subhadip Datta is trained in Geography, Geoinformatics, Machine Learning, and AI
 2. Datta, S., Das, P., Dutta, D., & Giri, R. K. (2020). *Estimation of Surface Moisture Content using Sentinel-1 C-band SAR Data Through Machine Learning Models*. Journal of the Indian Society of Remote Sensing (Springer). DOI: https://doi.org/10.1007/s12524-020-01261-x
 3. Datta, S., & Dash, P. K. (2022). *Remote sensing and GIS applications for monitoring and managing urban forests*. In: Urban Forestry - Recent Advances and Applications (Springer).
 
-## Open-Source Geospatial Packages
+## Open-Source Packages & Tools
+- **Research Studio Skills** (GitHub / MIT, v0.4.0-beta.1): 25 portable, evidence-tracked scientific AI workflows for OpenCode, Claude, Codex, and Agent Skills hosts.
 - **GInSARCorW** (R / CRAN): GACOS InSAR atmospheric correction workflow.
 - **ReadDIM** (R / CRAN): Read ESA SNAP processed raster format in R.
 - **ExtractTrainData** (R / CRAN): Extract training values from raster datasets.
