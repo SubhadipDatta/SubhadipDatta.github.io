@@ -238,6 +238,7 @@ const blogPostingLd = {
         x-data={`{
           helpful: 0,
           voted: false,
+          busy: false,
           showCite: false,
           copiedApa: false,
           copiedBib: false,
@@ -248,15 +249,29 @@ const blogPostingLd = {
               .then(d => { if (d && typeof d.value === 'number') this.helpful = d.value; })
               .catch(() => {});
           },
-          markHelpful() {
-            if (this.voted) return;
-            this.voted = true;
-            this.helpful += 1;
-            try { localStorage.setItem('helpful_${helpfulKey}', '1'); } catch {}
-            fetch('https://countapi.mileshilliard.com/api/v1/hit/${helpfulKey}')
-              .then(r => r.ok ? r.json() : null)
-              .then(d => { if (d && typeof d.value === 'number') this.helpful = d.value; })
-              .catch(() => {});
+          toggleHelpful() {
+            if (this.busy) return;
+            this.busy = true;
+            if (!this.voted) {
+              this.voted = true;
+              this.helpful += 1;
+              try { localStorage.setItem('helpful_${helpfulKey}', '1'); } catch {}
+              fetch('https://countapi.mileshilliard.com/api/v1/hit/${helpfulKey}')
+                .then(r => r.ok ? r.json() : null)
+                .then(d => { if (d && typeof d.value === 'number') this.helpful = d.value; })
+                .catch(() => {})
+                .finally(() => { this.busy = false; });
+            } else {
+              this.voted = false;
+              const nextVal = Math.max(0, this.helpful - 1);
+              this.helpful = nextVal;
+              try { localStorage.removeItem('helpful_${helpfulKey}'); } catch {}
+              fetch('https://countapi.mileshilliard.com/api/v1/set/${helpfulKey}?value=' + nextVal)
+                .then(r => r.ok ? r.json() : null)
+                .then(d => { if (d && typeof d.value === 'number') this.helpful = d.value; })
+                .catch(() => {})
+                .finally(() => { this.busy = false; });
+            }
           }
         }`}
       >
@@ -264,8 +279,9 @@ const blogPostingLd = {
           <div class="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
-              @click="markHelpful()"
-              :disabled="voted"
+              @click="toggleHelpful()"
+              :aria-pressed="voted ? 'true' : 'false'"
+              :title="voted ? 'Click to remove Helpful' : 'Mark as Helpful'"
               :class="voted ? 'btn-primary px-3.5 py-1.5 text-xs sm:text-sm' : 'btn-outline px-3.5 py-1.5 text-xs sm:text-sm'"
               class="inline-flex items-center gap-1.5"
             >
@@ -284,7 +300,7 @@ const blogPostingLd = {
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12M8 12h12M8 17h8M4 7h.01M4 12h.01M4 17h.01" />
               </svg>
-              <span>Cite This Article</span>
+              <span>Cite This Blog</span>
             </button>
           </div>
           <ShareButtons title={title} url={postUrl} />
