@@ -1,6 +1,8 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import ShareButtons from '../components/ShareButtons.astro';
+import BlogCard from '../components/BlogCard.astro';
+import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   title: string;
@@ -14,8 +16,9 @@ interface Props {
   coverAlt?: string;
   baseViews?: number;
   canonical?: string;
+  relatedPosts?: CollectionEntry<'blog'>[];
 }
-const { title, description, pubDate, author, categories, tags, readTime, coverImage, coverAlt, baseViews = 0, canonical } = Astro.props;
+const { title, description, pubDate, author, categories, tags, readTime, coverImage, coverAlt, baseViews = 0, canonical, relatedPosts = [] } = Astro.props;
 const { SITE } = await import('../utils/constants.ts');
 const postUrl = canonical || new URL(Astro.url.pathname, SITE.url).href;
 const slug = Astro.url.pathname.replace(/^\/blog\/|\/$/g, '');
@@ -100,7 +103,11 @@ const blogPostingLd = {
 
       <div class="flex flex-wrap items-center gap-2">
         {categories.map(cat => (
-          <span class="badge badge-primary">{cat}</span>
+          <a
+            href={`/blog?category=${encodeURIComponent(cat)}`}
+            class="badge badge-primary hover:opacity-85 transition-opacity"
+            title={`View all posts in ${cat}`}
+          >{cat}</a>
         ))}
       </div>
 
@@ -122,7 +129,11 @@ const blogPostingLd = {
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-xs font-mono uppercase tracking-wider text-[#6B6B6B] dark:text-[#B09785] mr-1">Tags:</span>
           {tags.map(tag => (
-            <span class="badge badge-slate">{tag}</span>
+            <a
+              href={`/blog?tag=${encodeURIComponent(tag)}`}
+              class="badge badge-slate hover:border-[#B09785] dark:hover:border-[#6E523F] hover:text-[#301C0E] dark:hover:text-[#FFF8EA] transition-colors"
+              title={`View all posts tagged ${tag}`}
+            >{tag}</a>
           ))}
         </div>
       )}
@@ -130,6 +141,35 @@ const blogPostingLd = {
       <div class="pt-4 border-t border-[#EAE8E1] dark:border-[#2E2924]">
         <ShareButtons title={title} url={postUrl} />
       </div>
+
+      {relatedPosts.length > 0 && (
+        <section class="pt-6 border-t border-[#EAE8E1] dark:border-[#2E2924]" aria-label="Related Blogs and Tutorials">
+          <div class="flex items-center justify-between gap-4 mb-5">
+            <h2 class="text-xl font-bold text-[#21201E] dark:text-[#F2EDE9]">Related Blogs &amp; Tutorials</h2>
+            <a href="/blog" class="text-sm font-medium text-accent-700 dark:text-accent-400 hover:underline">
+              View all &rarr;
+            </a>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {relatedPosts.map(rel => (
+              <BlogCard
+                title={rel.data.title}
+                description={rel.data.description}
+                pubDate={rel.data.pubDate}
+                author={rel.data.author}
+                categories={rel.data.categories}
+                tags={rel.data.tags}
+                readTime={rel.data.readTime}
+                coverImage={rel.data.coverImage}
+                coverAlt={rel.data.coverAlt}
+                baseViews={rel.data.baseViews}
+                slug={rel.slug}
+                draft={rel.data.draft}
+              />
+            ))}
+          </div>
+        </section>
+      )}
 
       <!-- Comments & Discussion -->
       <section class="card p-6 sm:p-8" aria-label="Comments and Discussion">
