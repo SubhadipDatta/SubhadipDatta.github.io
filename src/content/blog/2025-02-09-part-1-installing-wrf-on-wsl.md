@@ -6,7 +6,7 @@ author: "Subhadip Datta"
 categories: ["Climate & Weather", "Tutorials & Guides", "Python, R & GEE"]
 tags: ["WRF", "WSL", "Climate Modeling", "Tutorial"]
 readTime: "7 min read"
-baseViews: 473
+baseViews: 480
 draft: false
 ---
 The Weather Research and Forecasting (WRF) Model is a sophisticated numerical weather prediction system designed for both atmospheric research and operational forecasting applications. Installing and running WRF in a Debian-based WSL (Windows Subsystem for Linux) environment requires careful attention to system requirements to ensure optimal performance.
