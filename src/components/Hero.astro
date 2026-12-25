@@ -55,9 +55,14 @@ const { SOCIAL } = await import('../utils/constants.ts');
                 href={ctaSecondary.href}
                 target={ctaSecondary.href.startsWith('http') ? '_blank' : undefined}
                 rel={ctaSecondary.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                class="btn-outline"
+                class="btn-outline inline-flex items-center gap-1.5"
               >
-                {ctaSecondary.label}
+                <span>{ctaSecondary.label}</span>
+                {ctaSecondary.href.startsWith('http') && (
+                  <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+                  </svg>
+                )}
               </a>
             )}
           </div>
@@ -109,9 +114,14 @@ const { SOCIAL } = await import('../utils/constants.ts');
                 href={ctaSecondary.href}
                 target={ctaSecondary.href.startsWith('http') ? '_blank' : undefined}
                 rel={ctaSecondary.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                class="btn-outline"
+                class="btn-outline inline-flex items-center gap-1.5"
               >
-                {ctaSecondary.label}
+                <span>{ctaSecondary.label}</span>
+                {ctaSecondary.href.startsWith('http') && (
+                  <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+                  </svg>
+                )}
               </a>
             )}
             {ctaTertiary && (

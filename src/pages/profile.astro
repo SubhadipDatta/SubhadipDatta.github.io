@@ -57,39 +57,53 @@ const testimonials = await import('../data/testimonials.json');
       </div>
 
       <!-- Tab Navigation -->
-      <div class="flex flex-wrap justify-center sm:justify-start gap-2 mb-8 border-b border-[#EAE8E1] dark:border-[#2E2924] pb-4" role="tablist">
-        <button
-          type="button"
-          @click="tab = 'experience'"
-          :class="tab === 'experience' ? 'btn-primary' : 'btn-secondary'"
-          :aria-selected="tab === 'experience' ? 'true' : 'false'"
-          class="px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm"
-          role="tab"
-        >Experience</button>
-        <button
-          type="button"
-          @click="tab = 'education'"
-          :class="tab === 'education' ? 'btn-primary' : 'btn-secondary'"
-          :aria-selected="tab === 'education' ? 'true' : 'false'"
-          class="px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm"
-          role="tab"
-        >Education</button>
-        <button
-          type="button"
-          @click="tab = 'publications'"
-          :class="tab === 'publications' ? 'btn-primary' : 'btn-secondary'"
-          :aria-selected="tab === 'publications' ? 'true' : 'false'"
-          class="px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm"
-          role="tab"
-        >Publications & Tools</button>
-        <button
-          type="button"
-          @click="tab = 'testimonials'"
-          :class="tab === 'testimonials' ? 'btn-primary' : 'btn-secondary'"
-          :aria-selected="tab === 'testimonials' ? 'true' : 'false'"
-          class="px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm"
-          role="tab"
-        >Testimonials</button>
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-8 border-b border-[#EAE8E1] dark:border-[#2E2924] pb-4">
+        <div class="flex flex-wrap justify-center sm:justify-start gap-2" role="tablist">
+          <button
+            type="button"
+            @click="tab = 'experience'"
+            :class="tab === 'experience' ? 'btn-primary' : 'btn-secondary'"
+            :aria-selected="tab === 'experience' ? 'true' : 'false'"
+            class="px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm"
+            role="tab"
+          >Experience</button>
+          <button
+            type="button"
+            @click="tab = 'education'"
+            :class="tab === 'education' ? 'btn-primary' : 'btn-secondary'"
+            :aria-selected="tab === 'education' ? 'true' : 'false'"
+            class="px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm"
+            role="tab"
+          >Education</button>
+          <button
+            type="button"
+            @click="tab = 'publications'"
+            :class="tab === 'publications' ? 'btn-primary' : 'btn-secondary'"
+            :aria-selected="tab === 'publications' ? 'true' : 'false'"
+            class="px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm"
+            role="tab"
+          >Publications & Tools</button>
+          <button
+            type="button"
+            @click="tab = 'testimonials'"
+            :class="tab === 'testimonials' ? 'btn-primary' : 'btn-secondary'"
+            :aria-selected="tab === 'testimonials' ? 'true' : 'false'"
+            class="px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm"
+            role="tab"
+          >Testimonials</button>
+        </div>
+        <a
+          href="https://www.linkedin.com/in/isubhadipdatta/details/certifications/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm inline-flex items-center gap-1.5"
+          title="View certifications, training programs, and courses on LinkedIn"
+        >
+          <span>Certifications</span>
+          <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+          </svg>
+        </a>
       </div>
 
       <!-- Experience Tab -->
