@@ -25,15 +25,50 @@ export async function getStaticPaths() {
       .slice(0, 3)
       .map(item => item.post);
 
+    const getSeriesInfo = (p: typeof post) => {
+      const t = p.data.title;
+      const partMatch = t.match(/Part[- ](\d+)/i);
+      const isWrfSeries =
+        p.data.tags.some(tag => tag.toLowerCase() === 'wrf') &&
+        (partMatch || /complete series/i.test(t));
+      if (isWrfSeries) {
+        const order = partMatch ? Number(partMatch[1]) : 0;
+        const stepLabel = partMatch ? `Part ${order}` : 'Overview';
+        return { seriesKey: 'wrf', seriesTitle: 'WRF Model Complete Series', order, stepLabel };
+      }
+      return null;
+    };
+
+    const currentSeries = getSeriesInfo(post);
+    const seriesPosts = currentSeries
+      ? posts
+          .map(p => ({ p, info: getSeriesInfo(p) }))
+          .filter((x): x is { p: typeof post; info: NonNullable<ReturnType<typeof getSeriesInfo>> } =>
+            Boolean(x.info && x.info.seriesKey === currentSeries.seriesKey)
+          )
+          .sort((a, b) => a.info.order - b.info.order)
+          .map(x => ({
+            title: x.p.data.title,
+            slug: x.p.slug,
+            stepLabel: x.info.stepLabel,
+            isCurrent: x.p.slug === post.slug,
+          }))
+      : [];
+
     return {
       params: { slug: post.slug },
-      props: { post, relatedPosts },
+      props: {
+        post,
+        relatedPosts,
+        seriesTitle: currentSeries?.seriesTitle || '',
+        seriesPosts,
+      },
     };
   });
 }
 
-const { post, relatedPosts } = Astro.props;
-const { Content } = await post.render();
+const { post, relatedPosts, seriesTitle, seriesPosts } = Astro.props;
+const { Content, headings } = await post.render();
 ---
 
 <PostLayout 
@@ -48,6 +83,9 @@ const { Content } = await post.render();
   coverAlt={post.data.coverAlt}
   baseViews={post.data.baseViews}
   relatedPosts={relatedPosts}
+  headings={headings}
+  seriesTitle={seriesTitle}
+  seriesPosts={seriesPosts}
 >
   <Content />
 </PostLayout>

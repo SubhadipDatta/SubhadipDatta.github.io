@@ -4,6 +4,19 @@ import ShareButtons from '../components/ShareButtons.astro';
 import BlogCard from '../components/BlogCard.astro';
 import type { CollectionEntry } from 'astro:content';
 
+interface HeadingItem {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface SeriesPostItem {
+  title: string;
+  slug: string;
+  stepLabel: string;
+  isCurrent: boolean;
+}
+
 interface Props {
   title: string;
   description: string;
@@ -17,12 +30,27 @@ interface Props {
   baseViews?: number;
   canonical?: string;
   relatedPosts?: CollectionEntry<'blog'>[];
+  headings?: HeadingItem[];
+  seriesTitle?: string;
+  seriesPosts?: SeriesPostItem[];
 }
-const { title, description, pubDate, author, categories, tags, readTime, coverImage, coverAlt, baseViews = 0, canonical, relatedPosts = [] } = Astro.props;
+const { title, description, pubDate, author, categories, tags, readTime, coverImage, coverAlt, baseViews = 0, canonical, relatedPosts = [], headings = [], seriesTitle = '', seriesPosts = [] } = Astro.props;
 const { SITE } = await import('../utils/constants.ts');
 const postUrl = canonical || new URL(Astro.url.pathname, SITE.url).href;
 const slug = Astro.url.pathname.replace(/^\/blog\/|\/$/g, '');
 const counterKey = `subhadipdatta_blog_${slug.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
+const helpfulKey = `${counterKey}_helpful`;
+const tocHeadings = headings.filter(h => h.depth === 2 || h.depth === 3);
+const currentSeriesIndex = seriesPosts.findIndex(s => s.isCurrent);
+const prevSeries = currentSeriesIndex > 0 ? seriesPosts[currentSeriesIndex - 1] : null;
+const nextSeries = currentSeriesIndex >= 0 && currentSeriesIndex < seriesPosts.length - 1 ? seriesPosts[currentSeriesIndex + 1] : null;
+const pubDateObj = new Date(pubDate);
+const pubYear = pubDateObj.getFullYear();
+const pubMonthShort = pubDateObj.toLocaleDateString('en-US', { month: 'short' }).toLowerCase();
+const pubDateLong = pubDateObj.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const bibtexKey = `datta${pubYear}_${slug.replace(/[^a-zA-Z0-9]/g, '_').slice(0, 24)}`;
+const apaCitation = `Datta, S. (${pubYear}). ${title}. ${SITE.name}. ${postUrl}`;
+const bibtexCitation = `@online{${bibtexKey},\n  author = {${author}},\n  title = {${title}},\n  year = {${pubYear}},\n  month = {${pubMonthShort}},\n  url = {${postUrl}},\n  note = {Published on ${pubDateLong}}\n}`;
 const blogPostingLd = {
   "@type": "BlogPosting",
   "headline": title,
@@ -38,8 +66,13 @@ const blogPostingLd = {
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical} ogType="article" pubDate={pubDate} tags={tags} jsonLd={blogPostingLd}>
-  <article class="container-custom pt-24 pb-12 lg:pt-28 lg:pb-16">
-    <header class="max-w-4xl mx-auto mb-8 pb-8 border-b border-[#EAE8E1] dark:border-[#2E2924]">
+  <!-- Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-1 z-50 pointer-events-none bg-transparent" aria-hidden="true">
+    <div id="reading-progress-bar" class="h-full w-0 bg-accent-600 dark:bg-accent-400 transition-[width] duration-75"></div>
+  </div>
+
+  <article id="blog-article" class="container-custom pt-24 pb-12 lg:pt-28 lg:pb-16">
+    <header class={`${tocHeadings.length >= 2 ? 'max-w-6xl' : 'max-w-4xl'} mx-auto mb-8 pb-8 border-b border-[#EAE8E1] dark:border-[#2E2924]`}>
       <a href="/blog" class="inline-flex items-center gap-1.5 text-sm font-medium text-[#6B6B6B] dark:text-[#B09785] hover:text-[#301C0E] dark:hover:text-[#FFF8EA] transition-colors mb-5">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
         Back to Blogs & Tutorials
@@ -116,15 +149,77 @@ const blogPostingLd = {
           <img src={coverImage} alt={coverAlt || title} class="w-full h-full object-cover" />
         </div>
       )}
+
+      {seriesPosts.length > 1 && (
+        <nav class="mt-6 p-4 rounded-2xl bg-[#FFF8EA]/70 dark:bg-[#241F1B] border border-[#EAE8E1] dark:border-[#3A322A]" aria-label={seriesTitle || 'Tutorial Series'}>
+          <div class="text-xs font-mono uppercase tracking-wider text-[#6E523F] dark:text-[#C7B9AE] mb-2.5">
+            {seriesTitle} ({currentSeriesIndex + 1} of {seriesPosts.length})
+          </div>
+          <div class="flex flex-wrap gap-2">
+            {seriesPosts.map(step => (
+              <a
+                href={`/blog/${step.slug}`}
+                aria-current={step.isCurrent ? 'page' : undefined}
+                class={step.isCurrent
+                  ? 'badge badge-primary font-semibold'
+                  : 'badge badge-slate hover:border-[#B09785] dark:hover:border-[#6E523F] transition-colors'}
+                title={step.title}
+              >
+                {step.stepLabel}
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
     </header>
 
-    <div class="max-w-4xl mx-auto bg-white dark:bg-[#1E1B18] rounded-2xl border border-[#EAE8E1] dark:border-[#2E2924] p-6 sm:p-10 shadow-sm">
-      <div class="blog-prose">
-        <slot />
+    <div class={tocHeadings.length >= 2 ? 'max-w-6xl mx-auto lg:grid lg:grid-cols-[minmax(0,1fr)_250px] lg:gap-8 lg:items-start' : 'max-w-4xl mx-auto'}>
+      <div class="min-w-0">
+        {tocHeadings.length >= 2 && (
+          <details class="lg:hidden mb-5 card p-4">
+            <summary class="text-sm font-semibold text-[#21201E] dark:text-[#F2EDE9] cursor-pointer select-none">
+              On This Page ({tocHeadings.length})
+            </summary>
+            <nav class="mt-3 space-y-1.5 border-t border-[#EAE8E1] dark:border-[#2E2924] pt-3" aria-label="Table of contents">
+              {tocHeadings.map(h => (
+                <a
+                  href={`#${h.slug}`}
+                  class={`block text-xs leading-snug text-[#6B6B6B] dark:text-[#C7B9AE] hover:text-accent-700 dark:hover:text-accent-400 transition-colors ${h.depth === 3 ? 'pl-3' : 'font-medium'}`}
+                >
+                  {h.text}
+                </a>
+              ))}
+            </nav>
+          </details>
+        )}
+
+        <div class="bg-white dark:bg-[#1E1B18] rounded-2xl border border-[#EAE8E1] dark:border-[#2E2924] p-6 sm:p-10 shadow-sm">
+          <div class="blog-prose">
+            <slot />
+          </div>
+        </div>
       </div>
+
+      {tocHeadings.length >= 2 && (
+        <aside class="hidden lg:block sticky top-24 card p-5 max-h-[calc(100vh-7rem)] overflow-y-auto" aria-label="Table of contents">
+          <h2 class="text-xs font-mono uppercase tracking-wider text-[#6B6B6B] dark:text-[#B09785] mb-3">
+            On This Page
+          </h2>
+          <nav class="space-y-2">
+            {tocHeadings.map(h => (
+              <a
+                href={`#${h.slug}`}
+                class={`block text-xs leading-snug text-[#6B6B6B] dark:text-[#C7B9AE] hover:text-accent-700 dark:hover:text-accent-400 transition-colors ${h.depth === 3 ? 'pl-3 border-l border-[#EAE8E1] dark:border-[#2E2924]' : 'font-medium'}`}
+              >
+                {h.text}
+              </a>
+            ))}
+          </nav>
+        </aside>
+      )}
     </div>
 
-    <footer class="mt-8 max-w-4xl mx-auto space-y-6">
+    <footer class={`mt-8 ${tocHeadings.length >= 2 ? 'max-w-6xl' : 'max-w-4xl'} mx-auto space-y-6`}>
       {tags.length > 0 && (
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-xs font-mono uppercase tracking-wider text-[#6B6B6B] dark:text-[#B09785] mr-1">Tags:</span>
@@ -138,9 +233,109 @@ const blogPostingLd = {
         </div>
       )}
 
-      <div class="pt-4 border-t border-[#EAE8E1] dark:border-[#2E2924]">
-        <ShareButtons title={title} url={postUrl} />
+      <div
+        class="pt-4 border-t border-[#EAE8E1] dark:border-[#2E2924] space-y-4"
+        x-data={`{
+          helpful: 0,
+          voted: false,
+          showCite: false,
+          copiedApa: false,
+          copiedBib: false,
+          init() {
+            try { this.voted = !!localStorage.getItem('helpful_${helpfulKey}'); } catch {}
+            fetch('https://countapi.mileshilliard.com/api/v1/get/${helpfulKey}')
+              .then(r => r.ok ? r.json() : null)
+              .then(d => { if (d && typeof d.value === 'number') this.helpful = d.value; })
+              .catch(() => {});
+          },
+          markHelpful() {
+            if (this.voted) return;
+            this.voted = true;
+            this.helpful += 1;
+            try { localStorage.setItem('helpful_${helpfulKey}', '1'); } catch {}
+            fetch('https://countapi.mileshilliard.com/api/v1/hit/${helpfulKey}')
+              .then(r => r.ok ? r.json() : null)
+              .then(d => { if (d && typeof d.value === 'number') this.helpful = d.value; })
+              .catch(() => {});
+          }
+        }`}
+      >
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              @click="markHelpful()"
+              :disabled="voted"
+              :class="voted ? 'btn-primary px-3.5 py-1.5 text-xs sm:text-sm' : 'btn-outline px-3.5 py-1.5 text-xs sm:text-sm'"
+              class="inline-flex items-center gap-1.5"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3H14zM7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3" />
+              </svg>
+              <span x-text="voted ? 'Helpful (' + helpful + ')' : (helpful > 0 ? 'Helpful (' + helpful + ')' : 'Helpful')">Helpful</span>
+            </button>
+
+            <button
+              type="button"
+              @click="showCite = !showCite"
+              :aria-expanded="showCite ? 'true' : 'false'"
+              class="btn-secondary px-3.5 py-1.5 text-xs sm:text-sm inline-flex items-center gap-1.5"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12M8 12h12M8 17h8M4 7h.01M4 12h.01M4 17h.01" />
+              </svg>
+              <span>Cite This Article</span>
+            </button>
+          </div>
+          <ShareButtons title={title} url={postUrl} />
+        </div>
+
+        <div x-show="showCite" style="display: none;" class="card p-4 sm:p-5 space-y-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-mono uppercase tracking-wider text-[#6B6B6B] dark:text-[#B09785]">APA Citation</span>
+              <button
+                type="button"
+                @click={`navigator.clipboard.writeText(${JSON.stringify(apaCitation)}).then(() => { copiedApa = true; setTimeout(() => copiedApa = false, 2000); })`}
+                class="text-xs font-medium text-accent-700 dark:text-accent-400 hover:underline"
+                x-text="copiedApa ? 'Copied!' : 'Copy APA'"
+              >Copy APA</button>
+            </div>
+            <p class="text-xs font-mono bg-[#FAF8F5] dark:bg-[#161412] p-3 rounded-xl border border-[#EAE8E1] dark:border-[#2E2924] text-[#21201E] dark:text-[#EAE8E1] break-words select-all">
+              {apaCitation}
+            </p>
+          </div>
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-mono uppercase tracking-wider text-[#6B6B6B] dark:text-[#B09785]">BibTeX</span>
+              <button
+                type="button"
+                @click={`navigator.clipboard.writeText(${JSON.stringify(bibtexCitation)}).then(() => { copiedBib = true; setTimeout(() => copiedBib = false, 2000); })`}
+                class="text-xs font-medium text-accent-700 dark:text-accent-400 hover:underline"
+                x-text="copiedBib ? 'Copied!' : 'Copy BibTeX'"
+              >Copy BibTeX</button>
+            </div>
+            <pre class="text-xs font-mono bg-[#FAF8F5] dark:bg-[#161412] p-3 rounded-xl border border-[#EAE8E1] dark:border-[#2E2924] text-[#21201E] dark:text-[#EAE8E1] overflow-x-auto select-all">{bibtexCitation}</pre>
+          </div>
+        </div>
       </div>
+
+      {(prevSeries || nextSeries) && (
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2" aria-label="Series Navigation">
+          {prevSeries ? (
+            <a href={`/blog/${prevSeries.slug}`} class="card card-interactive p-4 flex flex-col justify-between">
+              <span class="text-xs font-mono text-[#6B6B6B] dark:text-[#B09785]">&larr; Previous ({prevSeries.stepLabel})</span>
+              <span class="text-sm font-semibold text-[#21201E] dark:text-[#F2EDE9] mt-1 line-clamp-2">{prevSeries.title}</span>
+            </a>
+          ) : <div class="hidden sm:block"></div>}
+          {nextSeries && (
+            <a href={`/blog/${nextSeries.slug}`} class="card card-interactive p-4 flex flex-col justify-between sm:text-right">
+              <span class="text-xs font-mono text-[#6B6B6B] dark:text-[#B09785]">Next ({nextSeries.stepLabel}) &rarr;</span>
+              <span class="text-sm font-semibold text-[#21201E] dark:text-[#F2EDE9] mt-1 line-clamp-2">{nextSeries.title}</span>
+            </a>
+          )}
+        </nav>
+      )}
 
       {relatedPosts.length > 0 && (
         <section class="pt-6 border-t border-[#EAE8E1] dark:border-[#2E2924]" aria-label="Related Blogs and Tutorials">
@@ -189,6 +384,9 @@ const blogPostingLd = {
             >
               Comment on GitHub
             </a>
+            <a href="/services" class="btn-outline px-4 py-2 text-xs sm:text-sm">
+              Explore Services
+            </a>
             <a href="/contact" class="btn-primary px-4 py-2 text-xs sm:text-sm">
               Send Inquiry
             </a>
@@ -199,6 +397,21 @@ const blogPostingLd = {
   </article>
 
   <script>
+    // Update reading progress bar along the article
+    const progressBar = document.getElementById('reading-progress-bar');
+    const articleEl = document.getElementById('blog-article');
+    if (progressBar && articleEl) {
+      const updateProgress = () => {
+        const rect = articleEl.getBoundingClientRect();
+        const total = Math.max(1, articleEl.offsetHeight - window.innerHeight);
+        const scrolled = Math.min(total, Math.max(0, -rect.top));
+        progressBar.style.width = `${Math.round((scrolled / total) * 100)}%`;
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+      updateProgress();
+    }
+
     // Wrap prose tables for clean mobile horizontal scrolling without mid-word breaks
     document.querySelectorAll('.blog-prose > table').forEach((table) => {
       const wrap = document.createElement('div');
