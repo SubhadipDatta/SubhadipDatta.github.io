@@ -11,8 +11,8 @@ import { SOCIAL, SITE } from '../utils/constants.ts';
   hero={{
     title: "Get in Touch",
     subtitle: "Research collaborations, BhuCognito consulting, training & speaking",
-    ctaPrimary: { label: "View Services", href: "/services" },
-    ctaSecondary: { label: "View Profile", href: "/profile" }
+    ctaPrimary: { label: "View Services", href: "/services/" },
+    ctaSecondary: { label: "View Profile", href: "/profile/" }
   }}
 >
   <Section>
@@ -65,12 +65,12 @@ import { SOCIAL, SITE } from '../utils/constants.ts';
                   <div class="min-w-0">
                     <p class="text-xs text-[#6B6B6B] dark:text-[#B09785]">{platform === 'twitter' ? 'X (Twitter)' : platform === 'github' ? 'GitHub' : platform === 'linkedin' ? 'LinkedIn' : platform.charAt(0).toUpperCase() + platform.slice(1)}</p>
                     <p class="text-xs font-medium text-[#21201E] dark:text-[#F2EDE9] group-hover:text-accent-700 dark:group-hover:text-accent-400 truncate">
-                      @{platform === 'twitter' || platform === 'instagram' || platform === 'facebook' ? 'isubhadipdatta' : platform === 'linkedin' ? 'subhadip-datta' : 'SubhadipDatta'}
+                      @{platform === 'twitter' || platform === 'instagram' || platform === 'facebook' || platform === 'linkedin' ? 'isubhadipdatta' : 'SubhadipDatta'}
                     </p>
                   </div>
                 </a>
               ))}
-              <a href="/profile" class="flex items-center gap-2.5 p-3 rounded-xl bg-[#FAF8F5] dark:bg-[#24201C] border border-[#EAE8E1] dark:border-[#3A322A] hover:border-[#B09785] transition-colors group">
+              <a href="/profile/" class="flex items-center gap-2.5 p-3 rounded-xl bg-[#FAF8F5] dark:bg-[#24201C] border border-[#EAE8E1] dark:border-[#3A322A] hover:border-[#B09785] transition-colors group">
                 <span class="w-8 h-8 rounded-lg bg-white dark:bg-[#1E1B18] border border-[#EAE8E1] dark:border-[#3A322A] flex items-center justify-center text-accent-700 dark:text-accent-400 flex-shrink-0">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                 </span>

@@ -27,14 +27,64 @@ const allTags = Array.from(tagCounts.entries())
   <Section>
     <div
       class="max-w-6xl mx-auto"
-      x-data="{ selected: [], selectedTag: '', showTags: false, query: '' }"
-      x-init={`
-        const params = new URLSearchParams(window.location.search);
-        const cat = params.get('category');
-        const tag = params.get('tag');
-        if (cat) selected = [cat];
-        if (tag) { selectedTag = tag; showTags = true; }
-      `}
+      x-data={`{
+        selected: [],
+        selectedTag: '',
+        showTags: false,
+        query: '',
+        matchCount: ${posts.length},
+        knownCategories: ${JSON.stringify(CATEGORIES)},
+        knownTags: ${JSON.stringify(allTags.map(([t]) => t))},
+        init() {
+          const params = new URLSearchParams(window.location.search);
+          const catParam = params.get('category');
+          const tagParam = params.get('tag');
+          const qParam = params.get('q');
+          if (catParam) {
+            const matchedCat = this.knownCategories.find(c => c.toLowerCase() === catParam.toLowerCase());
+            this.selected = [matchedCat || catParam];
+          }
+          if (tagParam) {
+            const matchedTag = this.knownTags.find(t => t.toLowerCase() === tagParam.toLowerCase());
+            this.selectedTag = matchedTag || tagParam;
+            this.showTags = true;
+          }
+          if (qParam) this.query = qParam;
+          this.$watch('selected', () => { this.syncUrl(); this.$nextTick(() => this.updateMatchCount()); });
+          this.$watch('selectedTag', () => { this.syncUrl(); this.$nextTick(() => this.updateMatchCount()); });
+          this.$watch('query', () => { this.syncUrl(); this.$nextTick(() => this.updateMatchCount()); });
+          this.$nextTick(() => this.updateMatchCount());
+        },
+        matches(el) {
+          const cats = JSON.parse(el.dataset.categories || '[]');
+          const tags = JSON.parse(el.dataset.tags || '[]');
+          const search = el.dataset.search || '';
+          const q = this.query.trim().toLowerCase();
+          const catOk = this.selected.length === 0 || this.selected.some(c => cats.includes(c));
+          const tagOk = !this.selectedTag || tags.some(t => t.toLowerCase() === this.selectedTag.toLowerCase());
+          const qOk = !q || search.includes(q);
+          return catOk && tagOk && qOk;
+        },
+        updateMatchCount() {
+          const items = this.$refs.postsGrid ? Array.from(this.$refs.postsGrid.children) : [];
+          this.matchCount = items.filter(el => this.matches(el)).length;
+        },
+        syncUrl() {
+          const params = new URLSearchParams();
+          if (this.selected.length === 1) params.set('category', this.selected[0]);
+          if (this.selectedTag) params.set('tag', this.selectedTag);
+          if (this.query.trim()) params.set('q', this.query.trim());
+          const qs = params.toString();
+          history.replaceState(null, '', qs ? '/blog/?' + qs : '/blog/');
+        },
+        resetFilters() {
+          this.selected = [];
+          this.selectedTag = '';
+          this.query = '';
+          history.replaceState(null, '', '/blog/');
+          this.$nextTick(() => this.updateMatchCount());
+        }
+      }`}
     >
       <!-- Search & Category Filter -->
       <div class="mb-8 space-y-4">
@@ -51,9 +101,9 @@ const allTags = Array.from(tagCounts.entries())
         <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter posts by category">
           <button 
             type="button"
-            @click="selected = []; selectedTag = ''; history.replaceState(null, '', '/blog')" 
-            :class="selected.length === 0 && !selectedTag ? 'badge badge-primary' : 'badge badge-slate'"
-            :aria-pressed="selected.length === 0 && !selectedTag ? 'true' : 'false'"
+            @click="resetFilters()" 
+            :class="selected.length === 0 && !selectedTag && !query.trim() ? 'badge badge-primary' : 'badge badge-slate'"
+            :aria-pressed="selected.length === 0 && !selectedTag && !query.trim() ? 'true' : 'false'"
             class="transition-colors"
           >All</button>
           {CATEGORIES.map(cat => (
@@ -80,7 +130,7 @@ const allTags = Array.from(tagCounts.entries())
           <span class="text-[#6B6B6B] dark:text-[#B09785] font-mono">Filtered by tag:</span>
           <button
             type="button"
-            @click="selectedTag = ''; history.replaceState(null, '', '/blog')"
+            @click="selectedTag = ''"
             class="badge badge-primary inline-flex items-center gap-1.5"
             title="Clear tag filter"
           >
@@ -104,13 +154,13 @@ const allTags = Array.from(tagCounts.entries())
       </div>
       
       <!-- Posts Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div x-ref="postsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {posts.map(post => (
           <div 
             data-categories={JSON.stringify(post.data.categories)}
             data-tags={JSON.stringify(post.data.tags)}
             data-search={`${post.data.title} ${post.data.description} ${post.data.tags.join(' ')}`.toLowerCase()}
-            x-show="(selected.length === 0 || selected.some(c => JSON.parse($el.dataset.categories).includes(c))) && (!selectedTag || JSON.parse($el.dataset.tags).some(t => t.toLowerCase() === selectedTag.toLowerCase())) && (!query.trim() || $el.dataset.search.includes(query.trim().toLowerCase()))" 
+            x-show="matches($el)" 
             x-transition:enter="transition-opacity duration-300"
             x-transition:leave="transition-opacity duration-300"
           >
@@ -130,6 +180,15 @@ const allTags = Array.from(tagCounts.entries())
             />
           </div>
         ))}
+      </div>
+
+      <!-- Empty Filter State -->
+      <div x-show="matchCount === 0" style="display: none;" class="card text-center py-12 px-6 mt-6">
+        <p class="text-base font-medium text-[#21201E] dark:text-[#F2EDE9] mb-2">No blog posts match your current search or filters.</p>
+        <p class="text-sm text-[#6B6B6B] dark:text-[#B09785] mb-4">Try clearing your filters or searching for another topic like WRF, GEE, SAR, or Python.</p>
+        <button type="button" @click="resetFilters()" class="btn-primary text-xs sm:text-sm px-4 py-2">
+          Reset Filters
+        </button>
       </div>
       
       {posts.length === 0 && (

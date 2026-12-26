@@ -28,15 +28,16 @@ export async function getStaticPaths() {
     const getSeriesInfo = (p: typeof post) => {
       const t = p.data.title;
       const partMatch = t.match(/Part[- ](\d+)/i);
-      const isWrfSeries =
-        p.data.tags.some(tag => tag.toLowerCase() === 'wrf') &&
-        (partMatch || /complete series/i.test(t));
-      if (isWrfSeries) {
-        const order = partMatch ? Number(partMatch[1]) : 0;
-        const stepLabel = partMatch ? `Part ${order}` : 'Overview';
-        return { seriesKey: 'wrf', seriesTitle: 'WRF Model Complete Series', order, stepLabel };
-      }
-      return null;
+      const isOverview = /complete series/i.test(t);
+      if (!partMatch && !isOverview) return null;
+
+      const primaryTag = p.data.tags.find(tag => !['tutorial', 'guide', 'series'].includes(tag.toLowerCase()));
+      if (!primaryTag) return null;
+      const seriesKey = primaryTag.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const seriesTitle = seriesKey === 'wrf' ? 'WRF Model Complete Series' : `${primaryTag} Complete Series`;
+      const order = partMatch ? Number(partMatch[1]) : 0;
+      const stepLabel = partMatch ? `Part ${order}` : 'Overview';
+      return { seriesKey, seriesTitle, order, stepLabel };
     };
 
     const currentSeries = getSeriesInfo(post);

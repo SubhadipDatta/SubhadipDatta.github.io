@@ -21,12 +21,12 @@ const currentYear = new Date().getFullYear();
       <div class="lg:col-span-3">
         <h3 class="text-sm font-semibold uppercase tracking-wider text-[#21201E] dark:text-[#F2EDE9] mb-2.5">Pages</h3>
         <ul class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm max-w-[280px] mx-auto sm:max-w-none sm:mx-0">
-          <li><a href="/profile" class="text-[#6B6B6B] dark:text-[#B09785] hover:text-[#301C0E] dark:hover:text-[#FFF8EA] transition-colors">Profile & CV</a></li>
-          <li><a href="/works" class="text-[#6B6B6B] dark:text-[#B09785] hover:text-[#301C0E] dark:hover:text-[#FFF8EA] transition-colors">Works</a></li>
-          <li><a href="/services" class="text-[#6B6B6B] dark:text-[#B09785] hover:text-[#301C0E] dark:hover:text-[#FFF8EA] transition-colors">BhuCognito</a></li>
-          <li><a href="/services/training" class="text-[#6B6B6B] dark:text-[#B09785] hover:text-[#301C0E] dark:hover:text-[#FFF8EA] transition-colors">Training</a></li>
-          <li><a href="/blog" class="text-[#6B6B6B] dark:text-[#B09785] hover:text-[#301C0E] dark:hover:text-[#FFF8EA] transition-colors">Blogs & Tutorials</a></li>
-          <li><a href="/contact" class="text-[#6B6B6B] dark:text-[#B09785] hover:text-[#301C0E] dark:hover:text-[#FFF8EA] transition-colors">Contact</a></li>
+          <li><a href="/profile/" class="text-[#6B6B6B] dark:text-[#B09785] hover:text-[#301C0E] dark:hover:text-[#FFF8EA] transition-colors">Profile & CV</a></li>
+          <li><a href="/works/" class="text-[#6B6B6B] dark:text-[#B09785] hover:text-[#301C0E] dark:hover:text-[#FFF8EA] transition-colors">Works</a></li>
+          <li><a href="/services/" class="text-[#6B6B6B] dark:text-[#B09785] hover:text-[#301C0E] dark:hover:text-[#FFF8EA] transition-colors">BhuCognito</a></li>
+          <li><a href="/services/training/" class="text-[#6B6B6B] dark:text-[#B09785] hover:text-[#301C0E] dark:hover:text-[#FFF8EA] transition-colors">Training</a></li>
+          <li><a href="/blog/" class="text-[#6B6B6B] dark:text-[#B09785] hover:text-[#301C0E] dark:hover:text-[#FFF8EA] transition-colors">Blogs & Tutorials</a></li>
+          <li><a href="/contact/" class="text-[#6B6B6B] dark:text-[#B09785] hover:text-[#301C0E] dark:hover:text-[#FFF8EA] transition-colors">Contact</a></li>
         </ul>
       </div>
 
@@ -64,7 +64,10 @@ const currentYear = new Date().getFullYear();
 
     <div class="mt-5 pt-4 pb-16 sm:pb-0 sm:pr-40 border-t border-[#EAE8E1] dark:border-[#2E2924] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#6B6B6B] dark:text-[#B09785] text-center sm:text-left">
       <p>© {currentYear} {SITE.name}. Built with Astro, Tailwind CSS & Google Antigravity.</p>
-      <a href="https://github.com/SubhadipDatta/SubhadipDatta.github.io" target="_blank" rel="noopener noreferrer" class="hover:text-[#301C0E] dark:hover:text-[#FFF8EA] transition-colors">View Source on GitHub</a>
+      <a href="https://github.com/SubhadipDatta/SubhadipDatta.github.io" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-[#301C0E] dark:hover:text-[#FFF8EA] transition-colors">
+        <span>View Source on GitHub</span>
+        <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+      </a>
     </div>
   </div>
 </footer>

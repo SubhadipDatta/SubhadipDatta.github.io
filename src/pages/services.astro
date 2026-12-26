@@ -9,7 +9,7 @@ const serviceJsonLd = {
   "@type": "ProfessionalService",
   "name": "BhuCognito Solutions",
   "description": services.default.overview,
-  "url": "https://subhadipdatta.github.io/services",
+  "url": "https://subhadipdatta.github.io/services/",
   "founder": { "@id": "https://subhadipdatta.github.io/#person" },
   "areaServed": "Worldwide",
   "aggregateRating": {
@@ -28,9 +28,9 @@ const serviceJsonLd = {
   hero={{
     title: "BhuCognito Solutions",
     subtitle: "Your Virtual Geospatial Partner for Research and Applied Projects",
-    ctaPrimary: { label: "Request a Proposal", href: "/contact?subject=consulting" },
+    ctaPrimary: { label: "Request a Proposal", href: "/contact/?subject=consulting" },
     ctaSecondary: { label: "LinkedIn Service Page", href: "https://www.linkedin.com/services/page/8a840431b6b9959285/" },
-    ctaTertiary: { label: "Training Programs", href: "/services/training" }
+    ctaTertiary: { label: "Training Programs", href: "/services/training/" }
   }}
 >
   <!-- Overview -->
@@ -138,8 +138,11 @@ const serviceJsonLd = {
     </div>
     <div class="max-w-3xl mx-auto space-y-3 mt-6">
       {services.default.faq.map(faq => (
-        <details class="group card p-5 sm:p-6">
-          <summary class="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden text-base sm:text-lg font-medium text-[#21201E] dark:text-[#F2EDE9]">
+        <details class="group card p-5 sm:p-6" x-data="{ open: false }" @toggle="open = $el.open">
+          <summary
+            :aria-expanded="open ? 'true' : 'false'"
+            class="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden text-base sm:text-lg font-medium text-[#21201E] dark:text-[#F2EDE9]"
+          >
             {faq.question}
             <svg class="w-5 h-5 text-[#6B6B6B] dark:text-[#B09785] transition-transform duration-200 group-open:rotate-180 flex-shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </summary>
@@ -157,7 +160,7 @@ const serviceJsonLd = {
       <h2 class="text-2xl sm:text-3xl font-bold text-[#FFF8EA] mb-3">Let's Discuss Your Project</h2>
       <p class="text-[#EAE8E1] text-base sm:text-lg mb-6 max-w-2xl mx-auto">Initial exploratory discussions are offered at no cost. Share your requirements and we'll assess scope, feasibility, and the best engagement model.</p>
       <div class="flex flex-wrap items-center justify-center gap-3">
-        <a href="/contact?subject=consulting" class="btn bg-[#FFF8EA] text-[#301C0E] hover:bg-white px-7 py-2.5 text-base font-medium">Request a Proposal</a>
+        <a href="/contact/?subject=consulting" class="btn bg-[#FFF8EA] text-[#301C0E] hover:bg-white px-7 py-2.5 text-base font-medium">Request a Proposal</a>
         <a
           href="https://www.linkedin.com/services/page/8a840431b6b9959285/"
           target="_blank"

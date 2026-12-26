@@ -129,9 +129,14 @@ const { SOCIAL } = await import('../utils/constants.ts');
                 href={ctaTertiary.href}
                 target={ctaTertiary.href.startsWith('http') ? '_blank' : undefined}
                 rel={ctaTertiary.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                class="btn-secondary"
+                class="btn-secondary inline-flex items-center gap-1.5"
               >
-                {ctaTertiary.label}
+                <span>{ctaTertiary.label}</span>
+                {ctaTertiary.href.startsWith('http') && (
+                  <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+                  </svg>
+                )}
               </a>
             )}
           </div>

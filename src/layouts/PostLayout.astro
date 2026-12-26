@@ -48,14 +48,30 @@ const pubDateObj = new Date(pubDate);
 const pubYear = pubDateObj.getFullYear();
 const pubMonthShort = pubDateObj.toLocaleDateString('en-US', { month: 'short' }).toLowerCase();
 const pubDateLong = pubDateObj.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-const bibtexKey = `datta${pubYear}_${slug.replace(/[^a-zA-Z0-9]/g, '_').slice(0, 24)}`;
-const apaCitation = `Datta, S. (${pubYear}). ${title}. ${SITE.name}. ${postUrl}`;
-const bibtexCitation = `@online{${bibtexKey},\n  author = {${author}},\n  title = {${title}},\n  year = {${pubYear}},\n  month = {${pubMonthShort}},\n  url = {${postUrl}},\n  note = {Published on ${pubDateLong}}\n}`;
+const slugWords = slug.replace(/^\d{4}-\d{2}-\d{2}-/, '').split(/[^a-zA-Z0-9]+/).filter(Boolean);
+let keySlug = '';
+for (const w of slugWords) {
+  const next = keySlug ? `${keySlug}_${w}` : w;
+  if (keySlug && next.length > 28) break;
+  keySlug = next;
+}
+const bibtexKey = `datta${pubYear}_${keySlug || 'post'}`;
+const formatApaAuthor = (name: string) => {
+  const parts = name.trim().split(/\s+/);
+  if (parts.length < 2) return name;
+  const last = parts[parts.length - 1];
+  const initials = parts.slice(0, -1).map(p => `${p[0].toUpperCase()}.`).join(' ');
+  return `${last}, ${initials}`;
+};
+const texEscape = (s: string) => s.replace(/([&%$_#{}])/g, '\\$1');
+const apaCitation = `${formatApaAuthor(author)} (${pubYear}). ${title}. ${SITE.name}. ${postUrl}`;
+const bibtexCitation = `@misc{${bibtexKey},\n  author = {${texEscape(author)}},\n  title = {{${texEscape(title)}}},\n  year = {${pubYear}},\n  month = {${pubMonthShort}},\n  howpublished = {\\url{${postUrl}}},\n  url = {${postUrl}},\n  note = {Published on ${pubDateLong}}\n}`;
 const blogPostingLd = {
   "@type": "BlogPosting",
   "headline": title,
   "description": description,
   "datePublished": new Date(pubDate).toISOString(),
+  ...(coverImage ? { "image": new URL(coverImage, SITE.url).href } : {}),
   "author": { "@id": `${SITE.url}/#person` },
   "publisher": { "@id": `${SITE.url}/#person` },
   "mainEntityOfPage": postUrl,
@@ -67,13 +83,21 @@ const blogPostingLd = {
 
 <BaseLayout title={title} description={description} canonical={canonical} ogType="article" pubDate={pubDate} tags={tags} jsonLd={blogPostingLd}>
   <!-- Reading Progress Bar -->
-  <div class="fixed top-0 left-0 right-0 h-1 z-50 pointer-events-none bg-transparent" aria-hidden="true">
-    <div id="reading-progress-bar" class="h-full w-0 bg-accent-600 dark:bg-accent-400 transition-[width] duration-75"></div>
+  <div class="fixed top-0 left-0 right-0 h-1 z-50 pointer-events-none bg-transparent">
+    <div
+      id="reading-progress-bar"
+      role="progressbar"
+      aria-label="Reading progress"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+      class="h-full w-0 bg-accent-600 dark:bg-accent-400 transition-[width] duration-75"
+    ></div>
   </div>
 
   <article id="blog-article" class="container-custom pt-24 pb-12 lg:pt-28 lg:pb-16">
     <header class={`${tocHeadings.length >= 2 ? 'max-w-6xl' : 'max-w-4xl'} mx-auto mb-8 pb-8 border-b border-[#EAE8E1] dark:border-[#2E2924]`}>
-      <a href="/blog" class="inline-flex items-center gap-1.5 text-sm font-medium text-[#6B6B6B] dark:text-[#B09785] hover:text-[#301C0E] dark:hover:text-[#FFF8EA] transition-colors mb-5">
+      <a href="/blog/" class="inline-flex items-center gap-1.5 text-sm font-medium text-[#6B6B6B] dark:text-[#B09785] hover:text-[#301C0E] dark:hover:text-[#FFF8EA] transition-colors mb-5">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
         Back to Blogs & Tutorials
       </a>
@@ -90,10 +114,11 @@ const blogPostingLd = {
           x-init={`
             const k = '${counterKey}';
             const base = ${baseViews};
-            fetch('https://countapi.mileshilliard.com/api/v1/get/' + k)
-              .then(r => r.ok ? r.json() : null)
+            const fetchViews = (retry) => fetch('https://countapi.mileshilliard.com/api/v1/get/' + k)
+              .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
               .then(d => { if (d && typeof d.value === 'number') views = base + d.value; })
-              .catch(() => {});
+              .catch(() => { if (retry) setTimeout(() => fetchViews(false), 1200); });
+            fetchViews(true);
 
             // If storage is blocked, show the count but skip untrackable increments.
             let eligible = false;
@@ -205,10 +230,11 @@ const blogPostingLd = {
           <h2 class="text-xs font-mono uppercase tracking-wider text-[#6B6B6B] dark:text-[#B09785] mb-3">
             On This Page
           </h2>
-          <nav class="space-y-2">
+          <nav id="desktop-toc-nav" class="space-y-2">
             {tocHeadings.map(h => (
               <a
                 href={`#${h.slug}`}
+                data-toc-link={h.slug}
                 class={`block text-xs leading-snug text-[#6B6B6B] dark:text-[#C7B9AE] hover:text-accent-700 dark:hover:text-accent-400 transition-colors ${h.depth === 3 ? 'pl-3 border-l border-[#EAE8E1] dark:border-[#2E2924]' : 'font-medium'}`}
               >
                 {h.text}
@@ -244,33 +270,40 @@ const blogPostingLd = {
           copiedBib: false,
           init() {
             try { this.voted = !!localStorage.getItem('helpful_${helpfulKey}'); } catch {}
-            fetch('https://countapi.mileshilliard.com/api/v1/get/${helpfulKey}')
-              .then(r => r.ok ? r.json() : null)
+            const loadHelpful = (retry) => fetch('https://countapi.mileshilliard.com/api/v1/get/${helpfulKey}')
+              .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
               .then(d => { if (d && typeof d.value === 'number') this.helpful = d.value; })
-              .catch(() => {});
+              .catch(() => { if (retry) setTimeout(() => loadHelpful(false), 1200); });
+            loadHelpful(true);
           },
-          toggleHelpful() {
+          async toggleHelpful() {
             if (this.busy) return;
             this.busy = true;
-            if (!this.voted) {
-              this.voted = true;
-              this.helpful += 1;
-              try { localStorage.setItem('helpful_${helpfulKey}', '1'); } catch {}
-              fetch('https://countapi.mileshilliard.com/api/v1/hit/${helpfulKey}')
-                .then(r => r.ok ? r.json() : null)
-                .then(d => { if (d && typeof d.value === 'number') this.helpful = d.value; })
-                .catch(() => {})
-                .finally(() => { this.busy = false; });
-            } else {
-              this.voted = false;
-              const nextVal = Math.max(0, this.helpful - 1);
-              this.helpful = nextVal;
-              try { localStorage.removeItem('helpful_${helpfulKey}'); } catch {}
-              fetch('https://countapi.mileshilliard.com/api/v1/set/${helpfulKey}?value=' + nextVal)
-                .then(r => r.ok ? r.json() : null)
-                .then(d => { if (d && typeof d.value === 'number') this.helpful = d.value; })
-                .catch(() => {})
-                .finally(() => { this.busy = false; });
+            try {
+              if (!this.voted) {
+                this.voted = true;
+                this.helpful += 1;
+                try { localStorage.setItem('helpful_${helpfulKey}', '1'); } catch {}
+                const r = await fetch('https://countapi.mileshilliard.com/api/v1/hit/${helpfulKey}');
+                const d = r.ok ? await r.json() : null;
+                if (d && typeof d.value === 'number') this.helpful = d.value;
+              } else {
+                this.voted = false;
+                try { localStorage.removeItem('helpful_${helpfulKey}'); } catch {}
+                let current = this.helpful;
+                try {
+                  const gr = await fetch('https://countapi.mileshilliard.com/api/v1/get/${helpfulKey}');
+                  const gd = gr.ok ? await gr.json() : null;
+                  if (gd && typeof gd.value === 'number') current = gd.value;
+                } catch {}
+                const nextVal = Math.max(0, current - 1);
+                this.helpful = nextVal;
+                const sr = await fetch('https://countapi.mileshilliard.com/api/v1/set/${helpfulKey}?value=' + nextVal);
+                const sd = sr.ok ? await sr.json() : null;
+                if (sd && typeof sd.value === 'number') this.helpful = sd.value;
+              }
+            } catch {} finally {
+              this.busy = false;
             }
           }
         }`}
@@ -337,15 +370,15 @@ const blogPostingLd = {
       </div>
 
       {(prevSeries || nextSeries) && (
-        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2" aria-label="Series Navigation">
-          {prevSeries ? (
+        <nav class={`grid grid-cols-1 ${prevSeries && nextSeries ? 'sm:grid-cols-2' : ''} gap-4 pt-2`} aria-label="Series Navigation">
+          {prevSeries && (
             <a href={`/blog/${prevSeries.slug}`} class="card card-interactive p-4 flex flex-col justify-between">
               <span class="text-xs font-mono text-[#6B6B6B] dark:text-[#B09785]">&larr; Previous ({prevSeries.stepLabel})</span>
               <span class="text-sm font-semibold text-[#21201E] dark:text-[#F2EDE9] mt-1 line-clamp-2">{prevSeries.title}</span>
             </a>
-          ) : <div class="hidden sm:block"></div>}
+          )}
           {nextSeries && (
-            <a href={`/blog/${nextSeries.slug}`} class="card card-interactive p-4 flex flex-col justify-between sm:text-right">
+            <a href={`/blog/${nextSeries.slug}`} class={`card card-interactive p-4 flex flex-col justify-between ${prevSeries ? 'sm:text-right' : ''}`}>
               <span class="text-xs font-mono text-[#6B6B6B] dark:text-[#B09785]">Next ({nextSeries.stepLabel}) &rarr;</span>
               <span class="text-sm font-semibold text-[#21201E] dark:text-[#F2EDE9] mt-1 line-clamp-2">{nextSeries.title}</span>
             </a>
@@ -359,7 +392,7 @@ const blogPostingLd = {
           <div>
             <h2 class="text-lg font-bold text-[#21201E] dark:text-[#F2EDE9]">Questions or Feedback?</h2>
             <p class="text-sm text-[#6B6B6B] dark:text-[#B09785] mt-1">
-              Have a question about this article or want to collaborate on related work?
+              Have a question about this blog or want to collaborate on related work?
             </p>
           </div>
           <div class="flex flex-wrap gap-2.5 flex-shrink-0">
@@ -367,14 +400,15 @@ const blogPostingLd = {
               href={`https://github.com/SubhadipDatta/SubhadipDatta.github.io/issues/new?title=${encodeURIComponent(`Comment on: ${title}`)}&body=${encodeURIComponent(`Post: ${postUrl}\n\n`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-outline px-4 py-2 text-xs sm:text-sm"
+              class="btn-outline inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm"
             >
-              Comment on GitHub
+              <span>Comment on GitHub</span>
+              <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
             </a>
-            <a href="/services" class="btn-outline px-4 py-2 text-xs sm:text-sm">
+            <a href="/services/" class="btn-outline px-4 py-2 text-xs sm:text-sm">
               Explore Services
             </a>
-            <a href="/contact" class="btn-primary px-4 py-2 text-xs sm:text-sm">
+            <a href="/contact/" class="btn-primary px-4 py-2 text-xs sm:text-sm">
               Send Inquiry
             </a>
           </div>
@@ -385,7 +419,7 @@ const blogPostingLd = {
         <section class="pt-6 border-t border-[#EAE8E1] dark:border-[#2E2924]" aria-label="Related Blogs and Tutorials">
           <div class="flex items-center justify-between gap-4 mb-5">
             <h2 class="text-xl font-bold text-[#21201E] dark:text-[#F2EDE9]">Related Blogs &amp; Tutorials</h2>
-            <a href="/blog" class="text-sm font-medium text-accent-700 dark:text-accent-400 hover:underline">
+            <a href="/blog/" class="text-sm font-medium text-accent-700 dark:text-accent-400 hover:underline">
               View all &rarr;
             </a>
           </div>
@@ -421,12 +455,77 @@ const blogPostingLd = {
         const rect = articleEl.getBoundingClientRect();
         const total = Math.max(1, articleEl.offsetHeight - window.innerHeight);
         const scrolled = Math.min(total, Math.max(0, -rect.top));
-        progressBar.style.width = `${Math.round((scrolled / total) * 100)}%`;
+        const pct = Math.round((scrolled / total) * 100);
+        progressBar.style.width = `${pct}%`;
+        progressBar.setAttribute('aria-valuenow', String(pct));
       };
       window.addEventListener('scroll', updateProgress, { passive: true });
       window.addEventListener('resize', updateProgress, { passive: true });
       updateProgress();
     }
+
+    // Highlight active section in desktop "On This Page" TOC
+    const tocNav = document.getElementById('desktop-toc-nav');
+    if (tocNav) {
+      const tocLinks = Array.from(tocNav.querySelectorAll<HTMLAnchorElement>('a[data-toc-link]'));
+      const headingEls = tocLinks
+        .map(a => document.getElementById(a.dataset.tocLink || ''))
+        .filter((el): el is HTMLElement => Boolean(el));
+      if (headingEls.length > 0) {
+        const setActiveToc = (activeId: string) => {
+          tocLinks.forEach(a => {
+            const active = a.dataset.tocLink === activeId;
+            if (active) {
+              a.setAttribute('aria-current', 'location');
+              a.classList.remove('text-[#6B6B6B]', 'dark:text-[#C7B9AE]');
+              a.classList.add('text-accent-700', 'dark:text-accent-400', 'font-semibold');
+            } else {
+              a.removeAttribute('aria-current');
+              a.classList.remove('text-accent-700', 'dark:text-accent-400', 'font-semibold');
+              a.classList.add('text-[#6B6B6B]', 'dark:text-[#C7B9AE]');
+            }
+          });
+        };
+        const updateActiveToc = () => {
+          let current = headingEls[0].id;
+          for (const h of headingEls) {
+            if (h.getBoundingClientRect().top <= 130) current = h.id;
+            else break;
+          }
+          setActiveToc(current);
+        };
+        window.addEventListener('scroll', updateActiveToc, { passive: true });
+        updateActiveToc();
+      }
+    }
+
+    // Open external inline blog prose links safely in new tabs with NE arrow indicator
+    document.querySelectorAll<HTMLAnchorElement>('.blog-prose a[href^="http"]').forEach((a) => {
+      try {
+        const u = new URL(a.href);
+        if (u.hostname === 'subhadipdatta.github.io') return;
+      } catch {
+        return;
+      }
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      if (!a.querySelector('svg[data-ext-arrow]')) {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('data-ext-arrow', '1');
+        svg.setAttribute('class', 'inline-block w-3 h-3 ml-0.5 align-text-top flex-shrink-0');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('aria-hidden', 'true');
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('stroke-linejoin', 'round');
+        path.setAttribute('d', 'M7 17L17 7M17 7H8M17 7v9');
+        svg.appendChild(path);
+        a.appendChild(svg);
+      }
+    });
 
     // Wrap prose tables for clean mobile horizontal scrolling without mid-word breaks
     document.querySelectorAll('.blog-prose > table').forEach((table) => {

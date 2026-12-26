@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#FFF8EA"/>
+  <rect x="40" y="40" width="720" height="370" rx="24" fill="#1E1B18" stroke="#3A322A" stroke-width="2"/>
+  <!-- Window header dots -->
+  <circle cx="92" cy="82" r="6.5" fill="#B09785"/>
+  <circle cx="116" cy="82" r="6.5" fill="#14B8A6"/>
+  <circle cx="140" cy="82" r="6.5" fill="#9A5B32"/>
+  <!-- Evidence flow connections -->
+  <path d="M235 190 H345 M455 190 H565 M235 280 H345 M455 280 H565 M400 225 V245" stroke="#14B8A6" stroke-width="2.5" stroke-opacity="0.7" stroke-dasharray="5 4"/>
+  <!-- Skill cards -->
+  <rect x="115" y="145" width="120" height="70" rx="12" fill="#2A241E" stroke="#463B32" stroke-width="2"/>
+  <rect x="133" y="165" width="64" height="10" rx="5" fill="#F2EDE9"/>
+  <rect x="133" y="185" width="84" height="8" rx="4" fill="#14B8A6" fill-opacity="0.75"/>
+  <rect x="340" y="145" width="120" height="70" rx="12" fill="#0F766E" fill-opacity="0.28" stroke="#14B8A6" stroke-width="2"/>
+  <rect x="358" y="165" width="76" height="10" rx="5" fill="#FFF8EA"/>
+  <rect x="358" y="185" width="54" height="8" rx="4" fill="#B09785"/>
+  <rect x="565" y="145" width="120" height="70" rx="12" fill="#2A241E" stroke="#463B32" stroke-width="2"/>
+  <rect x="583" y="165" width="70" height="10" rx="5" fill="#F2EDE9"/>
+  <rect x="583" y="185" width="84" height="8" rx="4" fill="#9A5B32"/>
+  <!-- Bottom skill cards -->
+  <rect x="115" y="255" width="120" height="70" rx="12" fill="#2A241E" stroke="#463B32" stroke-width="2"/>
+  <rect x="133" y="275" width="80" height="10" rx="5" fill="#B09785"/>
+  <rect x="133" y="295" width="60" height="8" rx="4" fill="#463B32"/>
+  <rect x="340" y="255" width="120" height="70" rx="12" fill="#2A241E" stroke="#9A5B32" stroke-width="2"/>
+  <rect x="358" y="275" width="68" height="10" rx="5" fill="#F2EDE9"/>
+  <rect x="358" y="295" width="84" height="8" rx="4" fill="#14B8A6"/>
+  <rect x="565" y="255" width="120" height="70" rx="12" fill="#0F766E" fill-opacity="0.2" stroke="#14B8A6" stroke-width="2"/>
+  <path d="M608 290 L620 302 L644 276" stroke="#14B8A6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

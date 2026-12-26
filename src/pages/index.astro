@@ -18,8 +18,8 @@ const topVisitedPosts = [...posts].sort((a, b) => (b.data.baseViews ?? 0) - (a.d
   hero={{
     title: "Subhadip Datta",
     subtitle: "Geoinformatics, AI & Urban Environment Researcher",
-    ctaPrimary: { label: "View My Works", href: "/works" },
-    ctaSecondary: { label: "Contact Me", href: "/contact" },
+    ctaPrimary: { label: "View My Works", href: "/works/" },
+    ctaSecondary: { label: "Contact Me", href: "/contact/" },
     showSocial: true,
     isHome: true
   }}
@@ -97,7 +97,7 @@ const topVisitedPosts = [...posts].sort((a, b) => (b.data.baseViews ?? 0) - (a.d
         <h2 class="section-title">Featured Works</h2>
         <p class="section-subtitle mx-auto sm:mx-0">Selected projects showcasing research, applied geospatial work, and open-source tools</p>
       </div>
-      <a href="/works" class="btn-outline whitespace-nowrap flex-shrink-0 self-center sm:self-auto">View All Works</a>
+      <a href="/works/" class="btn-outline whitespace-nowrap flex-shrink-0 self-center sm:self-auto">View All Works</a>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {works.default.filter(w => w.featured).slice(0, 3).map(w => (
@@ -114,7 +114,7 @@ const topVisitedPosts = [...posts].sort((a, b) => (b.data.baseViews ?? 0) - (a.d
     </div>
     <TestimonialCarousel />
     <div class="text-center mt-8">
-      <a href="/profile#testimonials" class="btn-outline">View All Reviews</a>
+      <a href="/profile/#testimonials" class="btn-outline">View All Reviews</a>
     </div>
   </Section>
   
@@ -125,7 +125,7 @@ const topVisitedPosts = [...posts].sort((a, b) => (b.data.baseViews ?? 0) - (a.d
         <h2 class="section-title">Trending Guides & Fresh Dispatches</h2>
         <p class="section-subtitle mx-auto sm:mx-0">Tutorials, research summaries, and technical guides</p>
       </div>
-      <a href="/blog" class="btn-outline whitespace-nowrap flex-shrink-0 self-center sm:self-auto">All Blogs & Tutorials</a>
+      <a href="/blog/" class="btn-outline whitespace-nowrap flex-shrink-0 self-center sm:self-auto">All Blogs & Tutorials</a>
     </div>
 
     <!-- Top 3 Most-Visited -->
@@ -164,7 +164,7 @@ const topVisitedPosts = [...posts].sort((a, b) => (b.data.baseViews ?? 0) - (a.d
           <svg class="w-4 h-4 text-accent-700 dark:text-accent-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           Most Recent
         </h3>
-        <span class="badge badge-primary">Latest 3 Articles</span>
+        <span class="badge badge-primary">Latest 3 Blogs</span>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {recentPosts.map(post => (
@@ -193,8 +193,8 @@ const topVisitedPosts = [...posts].sort((a, b) => (b.data.baseViews ?? 0) - (a.d
       <h2 class="text-2xl sm:text-3xl font-bold text-[#FFF8EA] mb-3">Looking for Research & Geospatial Collaborators</h2>
       <p class="text-[#EAE8E1] text-base sm:text-lg mb-6 max-w-2xl mx-auto">Looking for academic co-authors, urban climate researchers, data scientists, and institutional partners for joint publications, Earth observation studies, open-source tools, and applied projects.</p>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="/contact?subject=research-collaboration" class="btn bg-[#FFF8EA] text-[#301C0E] hover:bg-white px-7 py-2.5 w-full sm:w-auto">Propose a Collaboration</a>
-        <a href="/services" class="btn border border-[#B09785] text-[#FFF8EA] hover:bg-white/10 px-7 py-2.5 w-full sm:w-auto">Explore Services</a>
+        <a href="/contact/?subject=research-collaboration" class="btn bg-[#FFF8EA] text-[#301C0E] hover:bg-white px-7 py-2.5 w-full sm:w-auto">Propose a Collaboration</a>
+        <a href="/services/" class="btn border border-[#B09785] text-[#FFF8EA] hover:bg-white/10 px-7 py-2.5 w-full sm:w-auto">Explore Services</a>
       </div>
     </div>
   </Section>

@@ -16,7 +16,7 @@ const testimonials = await import('../data/testimonials.json');
   hero={{
     title: "Academic & Professional Profile",
     subtitle: "Geoinformatics, AI & Urban Environment Researcher | 4th-Year PhD Scholar, IIT Hyderabad",
-    ctaPrimary: { label: "View Works", href: "/works" },
+    ctaPrimary: { label: "View Works", href: "/works/" },
     ctaSecondary: { label: "Recent Activity", href: "https://www.linkedin.com/in/isubhadipdatta/recent-activity/all/" }
   }}
 >
@@ -192,13 +192,15 @@ const testimonials = await import('../data/testimonials.json');
                 </p>
                 <div class="flex flex-wrap items-center gap-3">
                   {pub.doi && (
-                    <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-accent-700 dark:text-accent-400 hover:underline">
-                      DOI: {pub.doi}
+                    <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-xs text-accent-700 dark:text-accent-400 hover:underline">
+                      <span>DOI: {pub.doi}</span>
+                      <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
                     </a>
                   )}
                   {!pub.doi && pub.url && (
-                    <a href={pub.url} target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-accent-700 dark:text-accent-400 hover:underline">
-                      View Chapter →
+                    <a href={pub.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-xs text-accent-700 dark:text-accent-400 hover:underline">
+                      <span>View Chapter</span>
+                      <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
                     </a>
                   )}
                   {pub.impactFactor && (
@@ -226,8 +228,8 @@ const testimonials = await import('../data/testimonials.json');
                   <p class="text-sm text-[#6B6B6B] dark:text-[#C7B9AE] mb-3">{tool.description}</p>
                 </div>
                 <a href={tool.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sm font-medium text-accent-700 dark:text-accent-400 hover:underline">
-                  View Package
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                  <span>View Package</span>
+                  <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
                 </a>
               </article>
             ))}

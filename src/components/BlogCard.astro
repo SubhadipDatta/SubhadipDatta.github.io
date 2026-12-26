@@ -41,8 +41,17 @@ const counterKey = `subhadipdatta_blog_${slug.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
           <span>{readTime}</span>
           <span
             class="inline-flex items-center gap-1.5"
-            x-data={`{ views: ${baseViews} }`}
-            x-init={`fetch('https://countapi.mileshilliard.com/api/v1/get/${counterKey}').then(r => r.ok ? r.json() : null).then(d => { if (d && typeof d.value === 'number') views = ${baseViews} + d.value; }).catch(() => {})`}
+            x-data={`{
+              views: ${baseViews},
+              init() {
+                const url = 'https://countapi.mileshilliard.com/api/v1/get/${counterKey}';
+                const load = (retry) => fetch(url)
+                  .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
+                  .then(d => { if (d && typeof d.value === 'number') this.views = ${baseViews} + d.value; })
+                  .catch(() => { if (retry) setTimeout(() => load(false), 1200 + Math.random() * 800); });
+                load(true);
+              }
+            }`}
           >
             <span>•</span>
             <span x-text="views === 1 ? '1 view' : views + ' views'">{baseViews === 1 ? '1 view' : `${baseViews} views`}</span>
@@ -67,7 +76,7 @@ const counterKey = `subhadipdatta_blog_${slug.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
         </div>
 
         <span class="inline-flex items-center gap-1.5 text-sm font-medium text-accent-700 dark:text-accent-400 group-hover:underline">
-          Read article
+          Read blog
           <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
         </span>
       </div>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#FFF8EA"/>
+  <rect x="40" y="40" width="720" height="370" rx="24" fill="#FAF8F5" stroke="#EAE8E1" stroke-width="2"/>
+  <path d="M90 120 H710 M90 185 H710 M90 250 H710 M90 315 H710" stroke="#EAE8E1" stroke-width="1" stroke-dasharray="4 4"/>
+  <path d="M180 75 V375 M325 75 V375 M470 75 V375 M615 75 V375" stroke="#EAE8E1" stroke-width="1" stroke-dasharray="4 4"/>
+  <!-- SAR interferometric settlement fringes -->
+  <ellipse cx="420" cy="235" rx="220" ry="110" stroke="#B09785" stroke-width="2.5" stroke-dasharray="8 5"/>
+  <ellipse cx="420" cy="235" rx="165" ry="82" fill="#9A5B32" fill-opacity="0.08" stroke="#9A5B32" stroke-width="2.5"/>
+  <ellipse cx="420" cy="235" rx="112" ry="54" fill="#0F766E" fill-opacity="0.14" stroke="#0F766E" stroke-width="2.5"/>
+  <ellipse cx="420" cy="235" rx="58" ry="28" fill="#14B8A6" fill-opacity="0.22" stroke="#115E59" stroke-width="2.5"/>
+  <!-- Subsidence waveform & C-band radar beam -->
+  <path d="M115 340 Q255 340 330 290 T420 235 T510 295 Q595 340 685 340" stroke="#301C0E" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="420" cy="235" r="7" fill="#301C0E"/>
+  <path d="M145 95 L205 145 M145 95 L180 155" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.7"/>
+  <rect x="122" y="78" width="46" height="22" rx="6" fill="#301C0E"/>
+  <rect x="555" y="88" width="135" height="44" rx="10" fill="#FFF8EA" stroke="#EAE8E1" stroke-width="2"/>
+  <rect x="572" y="102" width="60" height="8" rx="4" fill="#0F766E"/>
+  <rect x="572" y="116" width="96" height="6" rx="3" fill="#B09785" fill-opacity="0.7"/>
+</svg>

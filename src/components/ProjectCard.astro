@@ -13,6 +13,7 @@ interface Props {
   type: 'research' | 'project' | 'tools';
 }
 const { id, title, description, longDescription, tags, image, link, linkLabel, year, featured, type } = Astro.props;
+const isExternal = link.startsWith('http');
 
 const typeConfig = {
   research: { label: 'Research', color: 'primary', icon: 'flask' },
@@ -57,9 +58,18 @@ const config = typeConfig[type];
       </div>
     </div>
     
-    <a href={link} class="inline-flex items-center gap-1.5 text-sm font-medium text-accent-700 dark:text-accent-400 hover:underline transition-colors group">
-      {linkLabel}
-      <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+    <a
+      href={link}
+      target={isExternal ? '_blank' : undefined}
+      rel={isExternal ? 'noopener noreferrer' : undefined}
+      class="inline-flex items-center gap-1.5 text-sm font-medium text-accent-700 dark:text-accent-400 hover:underline transition-colors group"
+    >
+      <span>{linkLabel}</span>
+      {isExternal ? (
+        <svg class="w-3.5 h-3.5 flex-shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+      ) : (
+        <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      )}
     </a>
   </div>
 </article>

@@ -11,7 +11,7 @@ export const SITE = {
 
 export const SOCIAL = {
   github: 'https://github.com/SubhadipDatta',
-  linkedin: 'https://www.linkedin.com/in/subhadip-datta',
+  linkedin: 'https://www.linkedin.com/in/isubhadipdatta',
   instagram: 'https://www.instagram.com/isubhadipdatta/',
   twitter: 'https://x.com/isubhadipdatta',
   facebook: 'https://www.facebook.com/isubhadipdatta/'
@@ -19,11 +19,11 @@ export const SOCIAL = {
 
 export const NAV_ITEMS = [
   { label: 'Home', href: '/' },
-  { label: 'Profile', href: '/profile' },
-  { label: 'Works', href: '/works' },
-  { label: 'Services', href: '/services' },
-  { label: 'Blogs & Tutorials', href: '/blog' },
-  { label: 'Contact', href: '/contact' }
+  { label: 'Profile', href: '/profile/' },
+  { label: 'Works', href: '/works/' },
+  { label: 'Services', href: '/services/' },
+  { label: 'Blogs & Tutorials', href: '/blog/' },
+  { label: 'Contact', href: '/contact/' }
 ];
 
 export const CATEGORIES = [
